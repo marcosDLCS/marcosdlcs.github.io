@@ -1,0 +1,97 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  variant?: 'mobile' | 'desktop';
+}
+
+const { headings, variant = 'desktop' } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{tocHeadings.length >= 2 && variant === 'mobile' && (
+  <details class="mb-8 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 xl:hidden">
+    <summary class="cursor-pointer list-none text-sm font-semibold text-[var(--ink)] select-none">
+      📑 Tabla de contenidos
+    </summary>
+    <nav aria-label="Tabla de contenidos" class="mt-3 border-t border-[var(--border)] pt-3">
+      <ul class="space-y-1.5 text-sm">
+        {tocHeadings.map((heading) => (
+          <li class={heading.depth === 3 ? 'pl-4' : ''}>
+            <a
+              href={`#${heading.slug}`}
+              class="block py-0.5 text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+)}
+
+{tocHeadings.length >= 2 && variant === 'desktop' && (
+  <>
+    <aside
+      aria-label="Tabla de contenidos"
+      data-pagefind-ignore
+      class="hidden w-64 shrink-0 xl:block"
+    >
+      <div class="sticky top-24 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
+        <p class="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+          En este artículo
+        </p>
+        <nav>
+          <ul class="space-y-1.5 text-xs leading-relaxed">
+            {tocHeadings.map((heading) => (
+              <li class={heading.depth === 3 ? 'pl-3' : ''}>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link={heading.slug}
+                  class="block rounded px-2 py-1 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <script is:inline>
+      (() => {
+        const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+        if (!links.length) return;
+        const slugs = links.map((l) => l.getAttribute('data-toc-link')).filter(Boolean);
+        const targets = slugs
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+        if (!targets.length) return;
+
+        const setActive = (id) => {
+          links.forEach((link) => {
+            const active = link.getAttribute('data-toc-link') === id;
+            link.classList.toggle('bg-[var(--surface-subtle)]', active);
+            link.classList.toggle('font-semibold', active);
+            link.classList.toggle('text-[var(--accent)]', active);
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting);
+            if (visible.length > 0) {
+              setActive(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-80px 0px -65% 0px', threshold: 0.1 },
+        );
+
+        targets.forEach((el) => observer.observe(el));
+      })();
+    </script>
+  </>
+)}

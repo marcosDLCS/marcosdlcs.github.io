@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `DES-2` | `P2` | Design | Long-form reading polish (sticky ToC, reading time, progress bar & lightbox) | `src/layouts/PostLayout.astro`, `src/components/TableOfContents.astro`, `src/utils/readingTime.ts` |
 | `FEAT-1` | `P2` | Features | Interactive *Club de lectura* (`/books`) filterable library | `src/data/books.yaml`, `src/content.config.ts`, `src/pages/books.astro`, `src/components/` |
 | `FEAT-2` | `P2` | Features | Instant static search (`⌘K`) with Pagefind & post series navigation | `src/components/SearchModal.astro`, `src/pages/search.astro`, `src/components/SeriesNav.astro` |
 | `COH-1` | `P2` | Cohesion | Automated build-time Open Graph (OG) cards & unified SEO metadata | `src/components/SEOHead.astro`, `src/pages/og/[slug].png.ts` |
@@ -137,10 +136,4 @@ _No pending tasks._
 
 ## 🎨 Design
 
-### `DES-2` `[P2]` — Long-Form Reading Polish (Sticky ToC, Reading Time, Progress Bar & Lightbox)
-- **Goal:** Elevate the reading experience for long-form Spanish technical essays and diagrams without cluttering the interface.
-- **Target Components:**
-  - `src/layouts/PostLayout.astro`, `src/components/TableOfContents.astro`, `src/components/Lightbox.astro`, `src/utils/readingTime.ts`
-- **Acceptance Criteria:**
-  1. Display computed Spanish reading time (`X min de lectura`), publication/update dates, a subtle top scroll progress bar, and a sticky desktop Table of Contents (collapsible on mobile) highlighting the active section.
-  2. Style `<figure>` images and captions consistently and attach a lightweight, keyboard-accessible (`Esc` to close) lightbox for inspecting diagrams and memes at full resolution.
+_No pending tasks._

@@ -1,5 +1,6 @@
 ---
 import { formatDateEs, type PostEntry } from '../utils/posts';
+import { formatReadingTimeEs } from '../utils/readingTime';
 
 interface Props {
   post: PostEntry;
@@ -7,11 +8,14 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, date, slug, tags, series, seriesOrder } = post.data;
+const readingTime = formatReadingTimeEs(post.body);
 ---
 
 <article class="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-sm">
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--ink-muted)]">
     <time datetime={date.toISOString()}>{formatDateEs(date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{readingTime}</span>
     {series && seriesOrder && (
       <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
         {series} · Parte {seriesOrder}

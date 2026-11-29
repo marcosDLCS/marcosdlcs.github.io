@@ -89,6 +89,24 @@
 .prose-editorial img {
   border-radius: 0.75rem;
   border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.prose-editorial img:hover {
+  transform: scale(1.005);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+}
+
+.prose-editorial figure {
+  margin-block: 2rem;
+}
+
+.prose-editorial figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
 }
 
 .prose-editorial pre {
