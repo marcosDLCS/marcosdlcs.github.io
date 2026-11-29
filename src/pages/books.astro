@@ -1,12 +1,245 @@
 ---
-import { getEntry, render } from 'astro:content';
-import PageLayout from '../layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCard from '../components/BookCard.astro';
 
-const page = await getEntry('pages', 'books');
-if (!page) throw new Error('Missing pages/books entry');
-const { Content } = await render(page);
+const bookEntries = await getCollection('books');
+const books = bookEntries.map((b) => b.data);
+
+const categories = Array.from(new Set(books.map((b) => b.category)));
+const topBooks = books.filter((b) => b.topPick);
+
+const counts = {
+  total: books.length,
+  finished: books.filter((b) => b.status === 'finished').length,
+  reading: books.filter((b) => b.status === 'reading').length,
+  pending: books.filter((b) => b.status === 'pending').length,
+};
 ---
 
-<PageLayout title={page.data.title} description={page.data.description}>
-  <Content />
-</PageLayout>
+<BaseLayout
+  title="Club de lectura"
+  description="Selección subjetiva de libros técnicos, de gestión, economía y divulgación que he leído, estoy leyendo o tengo pendientes."
+>
+  <section data-pagefind-body>
+    <header class="mb-8 border-b border-[var(--border)] pb-6">
+      <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+        Club de lectura
+      </h1>
+      <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--ink-muted)]">
+        Aquí hallarás una <strong class="text-[var(--ink)]">breve selección</strong> de los libros que estoy leyendo actualmente, aquellos que tengo en mente para el futuro y los que ya he terminado. Esta lista refleja mis preferencias y necesidades, por lo que es <strong class="text-[var(--ink)]">subjetiva</strong>. Si tienes alguna recomendación o comentario, no dudes en contactarme en redes sociales.
+      </p>
+
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+          <p class="text-xs text-[var(--ink-muted)]">Total en lista</p>
+          <p class="mt-0.5 text-2xl font-bold text-[var(--ink)]">{counts.total}</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+          <p class="text-xs text-[var(--ink-muted)]">Terminados</p>
+          <p class="mt-0.5 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{counts.finished}</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+          <p class="text-xs text-[var(--ink-muted)]">En progreso</p>
+          <p class="mt-0.5 text-2xl font-bold text-amber-600 dark:text-amber-400">{counts.reading}</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
+          <p class="text-xs text-[var(--ink-muted)]">Pendientes</p>
+          <p class="mt-0.5 text-2xl font-bold text-[var(--ink-muted)]">{counts.pending}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-[var(--ink)]">⭐ Top 5 estrellas</h2>
+          <p class="text-xs text-[var(--ink-muted)]">Mis imprescindibles hasta la fecha</p>
+        </div>
+        <button
+          type="button"
+          id="toggle-top-filter"
+          aria-pressed="false"
+          class="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          Filtrar solo Top 5
+        </button>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {topBooks.map((book) => (
+          <a
+            href={book.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            {book.title}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div
+      data-pagefind-ignore
+      class="mb-8 flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
+        {[
+          { value: 'all', label: 'Todos' },
+          { value: 'finished', label: 'Terminados' },
+          { value: 'reading', label: 'En progreso' },
+          { value: 'pending', label: 'Pendientes' },
+        ].map((item, idx) => (
+          <button
+            type="button"
+            data-status-filter={item.value}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
+              idx === 0
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]',
+            ]}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="book-category-filter" class="sr-only">Categoría</label>
+        <select
+          id="book-category-filter"
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)]"
+        >
+          <option value="all">Todas las categorías ({categories.length})</option>
+          {categories.map((cat) => (
+            <option value={cat}>{cat}</option>
+          ))}
+        </select>
+        <span id="books-result-count" class="text-xs font-medium text-[var(--ink-muted)]">
+          Mostrando {books.length} de {books.length} libros
+        </span>
+      </div>
+    </div>
+
+    <div class="space-y-10" id="books-sections">
+      {categories.map((category) => {
+        const categoryBooks = books.filter((b) => b.category === category);
+        return (
+          <section data-category-section={category}>
+            <div class="mb-4 flex items-baseline justify-between border-b border-[var(--border)] pb-2">
+              <h2 class="text-xl font-bold tracking-tight text-[var(--ink)]">{category}</h2>
+              <span class="text-xs font-medium text-[var(--ink-muted)]" data-category-count>
+                {categoryBooks.length}
+              </span>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categoryBooks.map((book) => (
+                <BookCard book={book} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <p
+      id="books-empty-state"
+      class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center text-sm text-[var(--ink-muted)]"
+    >
+      No hay libros que coincidan con los filtros seleccionados.
+    </p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const statusButtons = Array.from(document.querySelectorAll('[data-status-filter]'));
+      const categorySelect = document.getElementById('book-category-filter');
+      const topToggle = document.getElementById('toggle-top-filter');
+      const resultCount = document.getElementById('books-result-count');
+      const emptyState = document.getElementById('books-empty-state');
+      const sections = Array.from(document.querySelectorAll('[data-category-section]'));
+      const cards = Array.from(document.querySelectorAll('[data-book-card]'));
+
+      if (!cards.length) return;
+
+      let activeStatus = 'all';
+      let activeCategory = 'all';
+      let onlyTop = false;
+
+      const syncButtonStyles = () => {
+        statusButtons.forEach((btn) => {
+          const selected = btn.getAttribute('data-status-filter') === activeStatus;
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.classList.toggle('border-[var(--accent)]', selected);
+          btn.classList.toggle('bg-[var(--accent-soft)]', selected);
+          btn.classList.toggle('text-[var(--accent)]', selected);
+          btn.classList.toggle('border-[var(--border)]', !selected);
+          btn.classList.toggle('bg-[var(--surface)]', !selected);
+          btn.classList.toggle('text-[var(--ink-muted)]', !selected);
+        });
+
+        if (topToggle) {
+          topToggle.setAttribute('aria-pressed', String(onlyTop));
+          topToggle.classList.toggle('border-[var(--accent)]', onlyTop);
+          topToggle.classList.toggle('bg-[var(--accent-soft)]', onlyTop);
+          topToggle.classList.toggle('text-[var(--accent)]', onlyTop);
+        }
+      };
+
+      const applyFilters = () => {
+        let visibleTotal = 0;
+
+        sections.forEach((section) => {
+          const sectionCat = section.getAttribute('data-category-section');
+          const sectionCards = Array.from(section.querySelectorAll('[data-book-card]'));
+          let sectionVisible = 0;
+
+          sectionCards.forEach((card) => {
+            const matchesStatus =
+              activeStatus === 'all' || card.getAttribute('data-status') === activeStatus;
+            const matchesCategory = activeCategory === 'all' || sectionCat === activeCategory;
+            const matchesTop = !onlyTop || card.getAttribute('data-top') === 'true';
+
+            const show = matchesStatus && matchesCategory && matchesTop;
+            card.classList.toggle('hidden', !show);
+            if (show) {
+              sectionVisible += 1;
+              visibleTotal += 1;
+            }
+          });
+
+          section.classList.toggle('hidden', sectionVisible === 0);
+          const countEl = section.querySelector('[data-category-count]');
+          if (countEl) countEl.textContent = String(sectionVisible);
+        });
+
+        if (resultCount) {
+          resultCount.textContent = `Mostrando ${visibleTotal} de ${cards.length} libros`;
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleTotal > 0);
+        }
+        syncButtonStyles();
+      };
+
+      statusButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.getAttribute('data-status-filter') || 'all';
+          applyFilters();
+        });
+      });
+
+      categorySelect?.addEventListener('change', (e) => {
+        activeCategory = e.target.value || 'all';
+        applyFilters();
+      });
+
+      topToggle?.addEventListener('click', () => {
+        onlyTop = !onlyTop;
+        applyFilters();
+      });
+    })();
+  </script>
+</BaseLayout>

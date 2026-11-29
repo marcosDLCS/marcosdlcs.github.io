@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `FEAT-1` | `P2` | Features | Interactive *Club de lectura* (`/books`) filterable library | `src/data/books.yaml`, `src/content.config.ts`, `src/pages/books.astro`, `src/components/` |
 | `FEAT-2` | `P2` | Features | Instant static search (`⌘K`) with Pagefind & post series navigation | `src/components/SearchModal.astro`, `src/pages/search.astro`, `src/components/SeriesNav.astro` |
 | `COH-1` | `P2` | Cohesion | Automated build-time Open Graph (OG) cards & unified SEO metadata | `src/components/SEOHead.astro`, `src/pages/og/[slug].png.ts` |
 | `SEC-1` | `P2` | Security | Supply-chain hardening, Dependabot & static security hygiene | `.github/workflows/gh-pages.yml`, `.github/dependabot.yml`, `astro.config.mjs` |
@@ -39,15 +38,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🚀 Features
-
-### `FEAT-1` `[P2]` — Interactive *Club de lectura* (`/books`) Filterable Library
-- **Goal:** Transform the static emoji Markdown tables in `content/books.md` (~45 books across 8 categories plus *Top 5 estrellas*) into a structured, filterable reading library at `/books/` while keeping book additions as simple as appending a short YAML entry.
-- **Target Components:**
-  - `src/data/books.yaml`, `src/content.config.ts`, `src/pages/books.astro`, `src/components/BookCard.astro`
-- **Acceptance Criteria:**
-  1. Migrate 100% of books, categories, status values (`Terminado`, `En progreso`, `Pendiente`), star ratings, and Goodreads/Leanpub links from `content/books.md` into a Zod-validated `src/data/books.yaml` collection.
-  2. Render crisp status badges, star ratings, category groupings, and client-side zero-dependency filters (by status, category, and *Top 5 estrellas*) with live result counts in Spanish.
-  3. Preserve `/books/` URL parity and clean progressive enhancement (all books remain visible if JS is disabled).
 
 ### `FEAT-2` `[P2]` — Instant Static Search (`⌘K`) with Pagefind & Post Series Navigation
 - **Goal:** Replace Fuse.js + `index.json` with build-time **Pagefind** static search and add first-class multi-part series navigation for the *No te olvides de la documentación* trilogy.

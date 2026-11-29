@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const posts = defineCollection({
@@ -27,4 +27,18 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+const books = defineCollection({
+  loader: file('src/data/books.yaml'),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    author: z.string(),
+    url: z.url(),
+    category: z.string(),
+    status: z.enum(['finished', 'reading', 'pending']),
+    rating: z.number().int().min(1).max(5).nullable(),
+    topPick: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, pages, books };
