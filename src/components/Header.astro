@@ -1,0 +1,141 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/posts/', label: 'Blog' },
+  { href: '/books/', label: 'Club de lectura' },
+  { href: '/mentoring/', label: 'Mentoría' },
+  { href: '/more-content/', label: '+ Contenido' },
+];
+
+function isActive(href: string): boolean {
+  return pathname === href || pathname.startsWith(href);
+}
+---
+
+<header
+  data-pagefind-ignore
+  class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 font-mono text-base font-bold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+    >
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      <span>mdlcs.dev</span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
+              : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/search/"
+        data-open-search
+        aria-label="Buscar en el blog"
+        title="Buscar (⌘K)"
+        class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+      >
+        <svg
+          class="h-4 w-4"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="hidden sm:inline">Buscar</span>
+        <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] sm:inline">
+          ⌘K
+        </kbd>
+      </a>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        data-mobile-menu-btn
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Abrir menú de navegación"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] md:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    aria-label="Menú móvil"
+    class="hidden border-t border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 md:hidden"
+  >
+    <div class="flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
+              : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('[data-mobile-menu-btn]');
+    const nav = document.getElementById('mobile-nav');
+    if (!btn || !nav || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('hidden');
+    });
+  })();
+</script>

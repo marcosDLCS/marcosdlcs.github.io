@@ -10,8 +10,13 @@ const { title, description } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="prose prose-stone max-w-none">
-    <h1>{title}</h1>
-    <slot />
+  <section data-pagefind-body class="mx-auto max-w-[65ch]">
+    <header class="mb-8 border-b border-[var(--border)] pb-5">
+      <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{title}</h1>
+      {description && <p class="mt-2 text-base text-[var(--ink-muted)]">{description}</p>}
+    </header>
+    <div class="prose prose-stone dark:prose-invert prose-editorial">
+      <slot />
+    </div>
   </section>
 </BaseLayout>

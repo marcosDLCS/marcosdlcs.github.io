@@ -1,2 +1,97 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #fafaf9;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f5f5f4;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --border: #e7e5e4;
+}
+
+.dark {
+  --surface: #0b1120;
+  --surface-elevated: #111827;
+  --surface-subtle: #1e293b;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-soft: #134e4a;
+  --border: #1e293b;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+}
+
+/* Shiki dual-theme support */
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Editorial prose tuning */
+.prose-editorial {
+  max-width: 65ch;
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-bullets: var(--ink-muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--ink-muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-bg: var(--surface-subtle);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.prose-editorial a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose-editorial a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose-editorial blockquote {
+  background-color: var(--surface-subtle);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1.25rem;
+  font-style: normal;
+}
+
+.prose-editorial img {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.prose-editorial pre {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}

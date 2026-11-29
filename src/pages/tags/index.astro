@@ -7,14 +7,16 @@ const tags = collectTaxonomyCounts(posts, 'tags');
 ---
 
 <BaseLayout title="Etiquetas" description="Explora artículos por etiqueta.">
-  <h1 class="mb-8 text-3xl font-bold tracking-tight">Etiquetas</h1>
+  <header class="mb-8 border-b border-[var(--border)] pb-5">
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">Etiquetas</h1>
+  </header>
   <div class="flex flex-wrap gap-3">
     {tags.map(({ name, count }) => (
       <a
         href={`/tags/${name}/`}
-        class="rounded-full border border-stone-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-stone-100"
+        class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
-        #{name} <span class="text-stone-500">({count})</span>
+        #{name} <span class="text-[var(--ink-muted)]">({count})</span>
       </a>
     ))}
   </div>

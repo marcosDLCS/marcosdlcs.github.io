@@ -1,0 +1,36 @@
+---
+const year = new Date().getFullYear();
+
+const socialLinks = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marcosdlcs/' },
+  { name: 'GitHub', url: 'https://github.com/marcosDLCS' },
+  { name: 'Telegram', url: 'https://t.me/marcosDLCS' },
+  { name: 'X / Twitter', url: 'https://twitter.com/marcosDLCS' },
+];
+---
+
+<footer
+  data-pagefind-ignore
+  class="mt-16 border-t border-[var(--border)] bg-[var(--surface)] py-8 text-sm text-[var(--ink-muted)]"
+>
+  <div class="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+    <p>
+      © {year} <a href="/" class="font-medium text-[var(--ink)] hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      {socialLinks.map((item) => (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[var(--accent)]"
+        >
+          {item.name}
+        </a>
+      ))}
+      <a href="/index.xml" class="font-mono text-xs transition-colors hover:text-[var(--accent)]">
+        RSS
+      </a>
+    </div>
+  </div>
+</footer>

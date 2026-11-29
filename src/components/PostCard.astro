@@ -1,0 +1,41 @@
+---
+import { formatDateEs, type PostEntry } from '../utils/posts';
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const { title, description, date, slug, tags, series, seriesOrder } = post.data;
+---
+
+<article class="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-sm">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--ink-muted)]">
+    <time datetime={date.toISOString()}>{formatDateEs(date)}</time>
+    {series && seriesOrder && (
+      <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+        {series} · Parte {seriesOrder}
+      </span>
+    )}
+  </div>
+  <h3 class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+    <a href={`/posts/${slug}/`} class="focus:outline-none">
+      {title}
+    </a>
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+    {description}
+  </p>
+  {tags.length > 0 && (
+    <div class="mt-4 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <a
+          href={`/tags/${tag}/`}
+          class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          #{tag}
+        </a>
+      ))}
+    </div>
+  )}
+</article>

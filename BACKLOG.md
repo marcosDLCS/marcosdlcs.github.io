@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `DES-1` | `P1` | Design | Bespoke editorial design system, dark/light theme & redesigned home hero | `src/styles/global.css`, `src/layouts/`, `src/components/`, `src/pages/index.astro` |
 | `SIMP-1` | `P1` | Simplicity | Decommission Hugo legacy artifacts & unused Git submodules | `.gitmodules`, `themes/`, `config.yml`, `archetypes/`, `layouts/`, `.gitignore` |
 | `DES-2` | `P2` | Design | Long-form reading polish (sticky ToC, reading time, progress bar & lightbox) | `src/layouts/PostLayout.astro`, `src/components/TableOfContents.astro`, `src/utils/readingTime.ts` |
 | `FEAT-1` | `P2` | Features | Interactive *Club de lectura* (`/books`) filterable library | `src/data/books.yaml`, `src/content.config.ts`, `src/pages/books.astro`, `src/components/` |
@@ -147,15 +146,6 @@ _No pending tasks._
 ---
 
 ## 🎨 Design
-
-### `DES-1` `[P1]` — Bespoke Editorial Design System, Dark/Light Theme & Redesigned Home Hero
-- **Goal:** Craft a clean, distinctive editorial aesthetic for `mdlcs.dev` using Tailwind CSS v4 semantic tokens, zero-FOUC dark/light switching, and a modern Home hero replacing the current indented emoji bio block.
-- **Target Components:**
-  - `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/ThemeToggle.astro`, `src/pages/index.astro`
-- **Acceptance Criteria:**
-  1. Define semantic Tailwind CSS v4 tokens (warm light surface + crisp slate dark surface), clean typography (`Inter` / `Plus Jakarta Sans` + `JetBrains Mono` for Shiki code blocks, `65ch` prose measure), and a zero-FOUC inline theme boot script honoring `prefers-color-scheme` and persisting user choice.
-  2. Redesign the Home page with a crisp author hero preserving Marcos's exact Spanish bio and social icons (LinkedIn, GitHub, Telegram, X/Twitter), followed by a clean post list showing date, reading time, tags, and description.
-  3. Achieve Lighthouse scores `>= 95` across Performance, Accessibility, and Best Practices on both mobile (`375px`) and desktop (`1280px`) viewports.
 
 ### `DES-2` `[P2]` — Long-Form Reading Polish (Sticky ToC, Reading Time, Progress Bar & Lightbox)
 - **Goal:** Elevate the reading experience for long-form Spanish technical essays and diagrams without cluttering the interface.
