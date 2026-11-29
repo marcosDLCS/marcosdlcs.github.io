@@ -27,6 +27,6 @@
     "pagefind": "^1.6.0",
     "rehype-external-links": "^3.0.0",
     "satori": "^0.63.2",
-    "typescript": "^5.7.0"
+    "typescript": "^7.0.2"
   }
 }
