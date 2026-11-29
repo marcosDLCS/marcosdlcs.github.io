@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `DOC-1` | `P2` | Documentation | Update `README.md` for Astro + Tailwind CSS workflow | `README.md` |
 | `COH-2` | `P3` | Cohesion | Optional GitHub Discussions comments (Giscus) & cohesive post footer | `src/components/Giscus.astro`, `src/components/PostFooter.astro`, `src/layouts/PostLayout.astro` |
 | `DOC-2` | `P3` | Documentation | Add `AGENTS.md` operational guide for autonomous AI agents | `AGENTS.md`, `README.md` |
 
@@ -65,15 +64,6 @@ _No pending tasks._
 ---
 
 ## 📚 Documentation
-
-### `DOC-1` `[P2]` — Update `README.md` for Astro + Tailwind CSS Workflow
-- **Goal:** Synchronize `README.md` with the completed Astro + Tailwind CSS v4 architecture, replacing legacy Hugo commands and links.
-- **Target Components:**
-  - `README.md`
-- **Acceptance Criteria:**
-  1. Document the Astro + Tailwind CSS v4 stack, project structure, local commands (`npm run dev`, `npm run build`, `npx astro check`), and GitHub Pages deployment flow.
-  2. Include a concise reference for post frontmatter fields and adding entries to `src/data/books.yaml`.
-  3. Preserve Marcos's Spanish-content disclaimer and contact links with zero stale Hugo references.
 
 ### `DOC-2` `[P3]` — Add `AGENTS.md` Operational Guide for Autonomous AI Agents
 - **Goal:** Provide a concise (~70–90 lines) `AGENTS.md` manual enabling autonomous AI agents to contribute safely and consistently to `mdlcs.dev`.

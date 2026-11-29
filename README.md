@@ -1,8 +1,8 @@
 # ✍️ `marcosdlcs.github.io` (`mdlcs.dev`)
 
-> Personal software engineering blog hosted on **GitHub Pages** at [mdlcs.dev](https://mdlcs.dev/).
+> Personal software engineering blog built with **Astro 7**, **Tailwind CSS v4**, **TypeScript**, and **Pagefind**, deployed natively to **GitHub Pages** at [mdlcs.dev](https://mdlcs.dev/).
 
-📚 **Documentation & Roadmap:**
+📚 **Documentation & Links:**
 - [🌐 Live Site (`mdlcs.dev`)](https://mdlcs.dev/)
 - [📋 Project Improvement Backlog](BACKLOG.md)
 
@@ -10,28 +10,94 @@
 
 ## 👋 Personal Blog
 
-Personal blog project hosted on GitHub Pages. It is currently built with **Hugo** (`PaperModX`) and is scheduled to migrate to **Astro + Tailwind CSS v4 + TypeScript** — see [BACKLOG.md](BACKLOG.md) for the prioritized migration roadmap.
+Personal blog project hosted on GitHub Pages featuring technical articles, an interactive reading club (`/books/`), mentoring info (`/mentoring/`), and community links (`/more-content/`).
 
 > [!NOTE]
-> The content of the site is written in **Spanish (`es-ES`)**, and all opinions reflected are my own and independent from those of my employers.
+> The user-facing content of the site is written in **Spanish (`es-ES`)**, and all opinions reflected are my own and independent from those of my employers.
 
 ---
 
-## 🛠️ Current Setup (Hugo)
+## 🛠️ Tech Stack & Architecture
 
-Until the Astro migration is completed, the site is built with Hugo:
+- **Framework:** [Astro](https://astro.build/) (`src/content.config.ts` with Zod-validated Content Collections)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite` + `@tailwindcss/typography`) with dark/light theme support
+- **Search:** [Pagefind](https://pagefind.app/) static index (`⌘K` modal + `/search/`)
+- **Social Cards & Syndication:** Build-time PNG OG images (`satori` + `@resvg/resvg-js`), RSS (`/index.xml`), and Sitemap (`/sitemap-index.xml`)
+- **CI/CD:** GitHub Actions native Pages artifact deployment ([`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml))
 
-```bash
-# Preview locally (including drafts)
-hugo server -D
+### Project Structure
 
-# Build minified static site
-hugo --minify
+```text
+├── public/                 # Static files served at root (CNAME, favicons)
+├── scripts/                # Authoring helpers (new-post.mjs)
+├── src/
+│   ├── components/         # Header, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
+│   ├── content/
+│   │   ├── pages/          # Standalone Markdown pages (mentoring.md, more-content.md)
+│   │   └── posts/          # Colocated post bundles (YYYY_MM-slug/index.md + images/)
+│   ├── data/books.yaml     # Club de lectura catalog
+│   ├── layouts/            # BaseLayout, PostLayout, PageLayout
+│   ├── pages/              # File-based routes, RSS (/index.xml), OG (/og/[slug].png)
+│   ├── styles/global.css   # Tailwind CSS v4 tokens & editorial prose rules
+│   └── utils/              # Post helpers & Spanish reading-time estimator
+└── astro.config.mjs        # Site URL, Sitemap, Shiki & rehype-external-links config
 ```
 
-### Hugo Reference Links
-- **Basic Usage:** https://gohugo.io/getting-started/usage/
-- **Front Matter:** https://gohugobrasil.netlify.app/content-management/front-matter/
+---
+
+## ⚡ Local Development
+
+Requires **Node.js >= 22.23.4** (CI runs Node 24 LTS).
+
+```bash
+npm install                    # Install dependencies
+npm run dev                    # Start dev server at http://localhost:4321
+npm run check                  # Run Astro + TypeScript diagnostics
+npm run build                  # Build static site to dist/ and index with Pagefind
+npm run preview                # Preview production build (required to test Pagefind locally)
+```
+
+---
+
+## 📝 Authoring Content
+
+### New Blog Post
+Scaffold a new draft bundle with today's date and valid Zod frontmatter:
+
+```bash
+npm run new-post -- mi-nuevo-post
+```
+
+Supported frontmatter fields in `src/content/posts/<folder>/index.md`:
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :---: | :--- |
+| `title` | `string` | Yes | Article title |
+| `description` | `string` | Yes | Summary shown on cards, RSS, and OG/SEO meta tags |
+| `date` | `YYYY-MM-DD` | Yes | Publication date |
+| `lastmod` | `YYYY-MM-DD` | No | Last updated date |
+| `slug` | `string` | Yes | URL slug served at `/posts/<slug>/` |
+| `tags` | `string[]` | No | Tag pills (`/tags/<tag>/`) |
+| `categories` | `string[]` | No | Category pills (`/categories/<category>/`) |
+| `draft` | `boolean` | No | Set `true` to exclude from production builds |
+| `series` / `seriesOrder` | `string` / `number` | No | Renders automatic multi-part series navigation |
+| `comments` | `boolean` | No | Defaults to `true` |
+
+Place images inside the post's `images/` folder and reference them with standard Markdown (`![alt](./images/file.png)`) so Astro optimizes them automatically.
+
+### Club de lectura
+Add or update books directly in [`src/data/books.yaml`](src/data/books.yaml):
+
+```yaml
+- id: unique-slug
+  title: Book Title
+  author: Author Name
+  url: https://www.goodreads.com/...
+  category: Ingeniería, arquitectura y buenas prácticas
+  status: finished   # finished | reading | pending
+  rating: 5          # 1..5 or null
+  topPick: true      # highlights in Top 5 estrellas
+```
 
 ---
 
