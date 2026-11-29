@@ -7,6 +7,8 @@ date: 2024-04-27
 categories:
   - "technology"
 slug: "2024-04-documentation-i"
+series: "No te olvides de la documentación"
+seriesOrder: 1
 draft: false
 ---
 

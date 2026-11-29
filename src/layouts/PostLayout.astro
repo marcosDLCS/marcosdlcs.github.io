@@ -4,6 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import Lightbox from '../components/Lightbox.astro';
+import SeriesNav from '../components/SeriesNav.astro';
 import { formatDateEs, type PostEntry } from '../utils/posts';
 import { formatReadingTimeEs } from '../utils/readingTime';
 
@@ -13,7 +14,8 @@ interface Props {
 }
 
 const { post, headings = [] } = Astro.props;
-const { title, description, date, lastmod, tags, categories } = post.data;
+const { title, description, date, lastmod, slug, tags, categories, series, seriesOrder } =
+  post.data;
 const readingTime = formatReadingTimeEs(post.body);
 ---
 
@@ -68,6 +70,10 @@ const readingTime = formatReadingTimeEs(post.body);
           </div>
         )}
       </header>
+
+      {series && (
+        <SeriesNav series={series} currentSlug={slug} currentOrder={seriesOrder} />
+      )}
 
       <TableOfContents headings={headings} variant="mobile" />
 

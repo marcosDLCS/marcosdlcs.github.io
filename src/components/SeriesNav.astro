@@ -1,0 +1,62 @@
+---
+import { getPublishedPosts } from '../utils/posts';
+
+interface Props {
+  series: string;
+  currentSlug: string;
+  currentOrder?: number;
+}
+
+const { series, currentSlug, currentOrder } = Astro.props;
+
+const allPosts = await getPublishedPosts();
+const seriesPosts = allPosts
+  .filter((p) => p.data.series === series)
+  .sort((a, b) => (a.data.seriesOrder ?? 999) - (b.data.seriesOrder ?? 999));
+
+const activeIndex =
+  currentOrder ?? seriesPosts.findIndex((p) => p.data.slug === currentSlug) + 1;
+---
+
+{seriesPosts.length > 1 && (
+  <aside
+    aria-label={`Serie ${series}`}
+    data-pagefind-ignore
+    class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+        📚 Serie · {series}
+      </p>
+      <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+        Parte {activeIndex} de {seriesPosts.length}
+      </span>
+    </div>
+
+    <ol class="mt-3 space-y-1.5 text-sm">
+      {seriesPosts.map((item, idx) => {
+        const isCurrent = item.data.slug === currentSlug;
+        const partNum = item.data.seriesOrder ?? idx + 1;
+        return (
+          <li>
+            {isCurrent ? (
+              <span class="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 font-semibold text-[var(--ink)]">
+                <span class="font-mono text-xs text-[var(--accent)]">{partNum}.</span>
+                <span>{item.data.title}</span>
+                <span class="ml-auto text-[11px] font-medium text-[var(--accent)]">Leyendo</span>
+              </span>
+            ) : (
+              <a
+                href={`/posts/${item.data.slug}/`}
+                class="flex items-center gap-2 rounded-lg px-3 py-1.5 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+              >
+                <span class="font-mono text-xs">{partNum}.</span>
+                <span>{item.data.title}</span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </aside>
+)}

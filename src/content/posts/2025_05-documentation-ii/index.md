@@ -7,6 +7,8 @@ date: 2025-05-11
 categories:
   - "technology"
 slug: "2025-05-documentation-ii"
+series: "No te olvides de la documentación"
+seriesOrder: 2
 draft: false
 ---
 

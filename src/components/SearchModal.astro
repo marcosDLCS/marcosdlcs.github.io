@@ -1,0 +1,190 @@
+---
+---
+
+<div
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Buscar en el blog"
+  data-pagefind-ignore
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+>
+  <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
+      <svg
+        class="h-4 w-4 shrink-0 text-[var(--ink-muted)]"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="search-modal-input"
+        type="search"
+        placeholder="Buscar artículos, libros o temas..."
+        autocomplete="off"
+        class="w-full bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+      />
+      <button
+        type="button"
+        data-search-close
+        class="cursor-pointer rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+      >
+        Esc
+      </button>
+    </div>
+
+    <div id="search-modal-results" class="max-h-[60vh] overflow-y-auto p-3 text-sm">
+      <p class="px-2 py-4 text-center text-xs text-[var(--ink-muted)]">
+        Escribe al menos 2 caracteres para buscar en todo el sitio.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
+      <span>↑↓ navegar · ↵ abrir</span>
+      <a href="/search/" class="text-[var(--accent)] hover:underline">Búsqueda avanzada →</a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-modal-input');
+    const resultsBox = document.getElementById('search-modal-results');
+    const closeBtn = modal?.querySelector('[data-search-close]');
+    if (!modal || !input || !resultsBox || !closeBtn) return;
+
+    let pagefindPromise = null;
+    let debounceTimer = null;
+    let selectedIndex = -1;
+    let lastFocused = null;
+
+    const loadPagefind = async () => {
+      if (!pagefindPromise) {
+        pagefindPromise = (async () => {
+          const pf = await import('/pagefind/pagefind.js');
+          if (typeof pf.init === 'function') await pf.init();
+          return pf;
+        })();
+      }
+      return pagefindPromise;
+    };
+
+    const setMessage = (msg) => {
+      resultsBox.innerHTML = `<p class="px-2 py-4 text-center text-xs text-[var(--ink-muted)]">${msg}</p>`;
+      selectedIndex = -1;
+    };
+
+    const updateSelection = () => {
+      const items = Array.from(resultsBox.querySelectorAll('[data-search-result]'));
+      items.forEach((el, i) => {
+        const active = i === selectedIndex;
+        el.classList.toggle('bg-[var(--surface-subtle)]', active);
+        el.classList.toggle('border-[var(--accent)]', active);
+      });
+    };
+
+    const runQuery = async (query) => {
+      const trimmed = query.trim();
+      if (trimmed.length < 2) {
+        setMessage('Escribe al menos 2 caracteres para buscar en todo el sitio.');
+        return;
+      }
+
+      try {
+        const pf = await loadPagefind();
+        const search = await pf.search(trimmed);
+        if (!search.results.length) {
+          setMessage(`Sin resultados para «${trimmed.replace(/</g, '&lt;')}».`);
+          return;
+        }
+        const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+        resultsBox.innerHTML = top
+          .map(
+            (item) => `
+              <a
+                href="${item.url}"
+                data-search-result
+                class="block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]"
+              >
+                <div class="font-semibold text-[var(--ink)]">${item.meta?.title || item.url}</div>
+                <p class="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">${item.excerpt || ''}</p>
+              </a>
+            `,
+          )
+          .join('');
+        selectedIndex = 0;
+        updateSelection();
+      } catch {
+        setMessage('El índice de búsqueda se genera al ejecutar npm run build.');
+      }
+    };
+
+    const openModal = () => {
+      lastFocused = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      input.focus();
+      input.select();
+    };
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    };
+
+    document.querySelectorAll('[data-open-search]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => runQuery(input.value), 160);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      const items = Array.from(resultsBox.querySelectorAll('[data-search-result]'));
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        selectedIndex = (selectedIndex + 1) % items.length;
+        updateSelection();
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+        updateSelection();
+      } else if (e.key === 'Enter' && selectedIndex >= 0 && items[selectedIndex]) {
+        e.preventDefault();
+        items[selectedIndex].click();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) openModal();
+        else closeModal();
+      } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

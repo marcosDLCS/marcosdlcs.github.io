@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `FEAT-2` | `P2` | Features | Instant static search (`⌘K`) with Pagefind & post series navigation | `src/components/SearchModal.astro`, `src/pages/search.astro`, `src/components/SeriesNav.astro` |
 | `COH-1` | `P2` | Cohesion | Automated build-time Open Graph (OG) cards & unified SEO metadata | `src/components/SEOHead.astro`, `src/pages/og/[slug].png.ts` |
 | `SEC-1` | `P2` | Security | Supply-chain hardening, Dependabot & static security hygiene | `.github/workflows/gh-pages.yml`, `.github/dependabot.yml`, `astro.config.mjs` |
 | `SIMP-2` | `P2` | Simplicity | Refresh `+ Contenido` page & streamline new-post authoring | `src/content/pages/more-content.md`, `scripts/new-post.*`, `package.json` |
@@ -39,14 +38,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 ## 🚀 Features
 
-### `FEAT-2` `[P2]` — Instant Static Search (`⌘K`) with Pagefind & Post Series Navigation
-- **Goal:** Replace Fuse.js + `index.json` with build-time **Pagefind** static search and add first-class multi-part series navigation for the *No te olvides de la documentación* trilogy.
-- **Target Components:**
-  - `package.json`, `src/pages/search.astro`, `src/components/SearchModal.astro`, `src/components/SeriesNav.astro`, `src/content.config.ts`
-- **Acceptance Criteria:**
-  1. Index built HTML via Pagefind post-build (`es` language stemming) and power both `/search/` and a header-triggered `⌘K` / `Ctrl+K` modal with keyboard navigation (`↑`/`↓`, `Enter`, `Esc`).
-  2. Add optional `series` and `seriesOrder` fields to the posts schema and wire them to `2024_04-documentation`, `2025_05-documentation-ii`, and `2026_01-documentation-iii`.
-  3. Render an automatic *"Parte X de Y"* series navigation card inside multi-part posts linking cleanly to sibling parts.
+_No pending tasks._
 
 ---
 

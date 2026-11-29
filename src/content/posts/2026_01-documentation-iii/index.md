@@ -7,6 +7,8 @@ date: 2026-01-04
 categories:
   - "technology"
 slug: "2026-01-documentation-iii"
+series: "No te olvides de la documentación"
+seriesOrder: 3
 draft: false
 ---
 
