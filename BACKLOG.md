@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `SEC-1` | `P2` | Security | Supply-chain hardening, Dependabot & static security hygiene | `.github/workflows/gh-pages.yml`, `.github/dependabot.yml`, `astro.config.mjs` |
 | `SIMP-2` | `P2` | Simplicity | Refresh `+ Contenido` page & streamline new-post authoring | `src/content/pages/more-content.md`, `scripts/new-post.*`, `package.json` |
 | `DOC-1` | `P2` | Documentation | Update `README.md` for Astro + Tailwind CSS workflow | `README.md` |
 | `COH-2` | `P3` | Cohesion | Optional GitHub Discussions comments (Giscus) & cohesive post footer | `src/components/Giscus.astro`, `src/components/PostFooter.astro`, `src/layouts/PostLayout.astro` |
@@ -62,14 +61,7 @@ _No pending tasks._
 
 ## 🛡️ Security
 
-### `SEC-1` `[P2]` — Supply-Chain Hardening, Dependabot & Static Security Hygiene
-- **Goal:** Harden GitHub Actions permissions, automate dependency updates, and enforce static output security best practices.
-- **Target Components:**
-  - `.github/workflows/gh-pages.yml`, `.github/dependabot.yml`, `astro.config.mjs`
-- **Acceptance Criteria:**
-  1. Scope `GITHUB_TOKEN` permissions in `.github/workflows/gh-pages.yml` to least-privilege (`contents: read`, `pages: write`, `id-token: write`) and pin third-party actions to major versions or commit SHAs.
-  2. Add `.github/dependabot.yml` for weekly `npm` and `github-actions` updates.
-  3. Ensure external links generated from Markdown include `rel="noopener noreferrer"`, ship zero third-party analytics/trackers, and verify `npm audit --omit=dev` passes with zero high/critical vulnerabilities.
+_No pending tasks._
 
 ---
 
