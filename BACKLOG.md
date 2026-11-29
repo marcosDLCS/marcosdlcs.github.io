@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `SIMP-1` | `P1` | Simplicity | Decommission Hugo legacy artifacts & unused Git submodules | `.gitmodules`, `themes/`, `config.yml`, `archetypes/`, `layouts/`, `.gitignore` |
 | `DES-2` | `P2` | Design | Long-form reading polish (sticky ToC, reading time, progress bar & lightbox) | `src/layouts/PostLayout.astro`, `src/components/TableOfContents.astro`, `src/utils/readingTime.ts` |
 | `FEAT-1` | `P2` | Features | Interactive *Club de lectura* (`/books`) filterable library | `src/data/books.yaml`, `src/content.config.ts`, `src/pages/books.astro`, `src/components/` |
 | `FEAT-2` | `P2` | Features | Instant static search (`⌘K`) with Pagefind & post series navigation | `src/components/SearchModal.astro`, `src/pages/search.astro`, `src/components/SeriesNav.astro` |
@@ -125,15 +124,6 @@ _No pending tasks._
 ---
 
 ## 🧹 Simplicity
-
-### `SIMP-1` `[P1]` — Decommission Hugo Legacy Artifacts & Unused Git Submodules
-- **Goal:** Eliminate all Hugo configuration, templates, and the 3 Git submodules (`PaperMod`, `PaperModX`, `paper`) once the Astro site achieves full URL and content parity.
-- **Target Components:**
-  - `.gitmodules`, `themes/`, `config.yml`, `archetypes/`, `layouts/`, `.gitignore`
-- **Acceptance Criteria:**
-  1. Remove `themes/PaperMod`, `themes/PaperModX`, `themes/paper`, `.gitmodules`, `config.yml`, `archetypes/`, and `layouts/shortcodes/toc.html` cleanly from Git index and working tree.
-  2. Update `.gitignore` for Astro (`dist/`, `.astro/`, `node_modules/`), removing Hugo-only rules (`hugo_stats.json`, `resources/_gen/`, `.hugo_build.lock`).
-  3. `git submodule status` outputs nothing and a fresh clone without `--recursive` builds cleanly.
 
 ### `SIMP-2` `[P2]` — Refresh `+ Contenido` Page & Streamline New-Post Authoring
 - **Goal:** Clean up outdated event banners in `more-content.md` and replace the legacy `2022_11-base-post` / Hugo archetype with a fast new-post scaffold.

@@ -1,16 +1,10 @@
-# Generated files by hugo
-/resources/_gen/
-/assets/jsconfig.json
-hugo_stats.json
-.hugo_build.lock
-
 # Astro & Node
 dist/
 .astro/
 node_modules/
 .env*
 
-# OSX
+# macOS
 .DS_Store
 
 # IDE
