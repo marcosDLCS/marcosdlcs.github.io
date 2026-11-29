@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `ARCH-1` | `P1` | Architecture | Scaffold Astro + Tailwind CSS v4 project & migrate Content Collections | `package.json`, `astro.config.mjs`, `src/content.config.ts`, `src/content/`, `public/` |
 | `ARCH-2` | `P1` | Architecture | Modernize GitHub Pages CI/CD, RSS (`/index.xml`) & sitemap | `.github/workflows/gh-pages.yml`, `src/pages/index.xml.ts`, `astro.config.mjs` |
 | `DES-1` | `P1` | Design | Bespoke editorial design system, dark/light theme & redesigned home hero | `src/styles/global.css`, `src/layouts/`, `src/components/`, `src/pages/index.astro` |
 | `SIMP-1` | `P1` | Simplicity | Decommission Hugo legacy artifacts & unused Git submodules | `.gitmodules`, `themes/`, `config.yml`, `archetypes/`, `layouts/`, `.gitignore` |
@@ -66,15 +65,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🏗️ Architecture
-
-### `ARCH-1` `[P1]` — Scaffold Astro + Tailwind CSS v4 Project & Migrate Content Collections
-- **Goal:** Bootstrap a clean Astro (latest stable, strict TypeScript) + Tailwind CSS v4 project and migrate all existing Hugo posts, pages, images, and custom domain configuration with full URL parity.
-- **Target Components:**
-  - `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts`, `src/content/posts/`, `src/content/pages/`, `public/`
-- **Acceptance Criteria:**
-  1. Define Zod-validated Content Collections for posts (`title`, `description`, `date`, `lastmod`, `slug`, `tags`, `categories`, `draft`, optional `series`/`seriesOrder`/`comments`) and migrate all 5 published posts, the draft template, `mentoring.md`, `more-content.md`, favicons, and `static/CNAME` → `public/CNAME`.
-  2. Convert all 12 Hugo `{{< figure src="images/..." alt="..." >}}` shortcodes to standard Markdown images processed by `astro:assets` (WebP/AVIF, explicit dimensions, lazy loading).
-  3. Preserve exact URL parity for `/posts/<slug>/`, `/books/`, `/mentoring/`, `/more-content/`, `/search/`, `/tags/<tag>/`, and `/categories/<category>/`, excluding `draft: true` posts from production builds; `npx astro check && npm run build` passes cleanly.
 
 ### `ARCH-2` `[P1]` — Modernize GitHub Pages CI/CD, RSS (`/index.xml`) & Sitemap
 - **Goal:** Replace the unpinned Hugo + `peaceiris/actions-gh-pages` workflow with GitHub's native Pages artifact deployment and generate standard syndication feeds at existing URLs.

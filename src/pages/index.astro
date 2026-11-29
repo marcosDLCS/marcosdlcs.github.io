@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDateEs, getPublishedPosts } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="mdlcs.dev">
+  <section class="mb-12 rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
+    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+      ¡Hola! 👋🏻 Soy Marcos
+    </h1>
+    <p class="mt-1 font-mono text-sm text-stone-500">{'{y soy desarrollador de software}'}</p>
+    <div class="mt-4 space-y-3 text-sm leading-relaxed text-stone-700 sm:text-base">
+      <p>☕ He desarrollado mi carrera con Java / Spring y ahora trabajo con lenguajes como Kotlin y tecnologías como Postgres, Kafka o Redis.</p>
+      <p>🧰 La automatización, el CI/CD y el cloud me encantan; por ello me escucharás a menudo hablar de GitHub Actions, Sonar o proveedores como AWS.</p>
+      <p>🦄 Me gustan mucho los temas relacionados con arquitectura y buenas prácticas, así que no dudes en charlar conmigo sobre arquitecturas limpias, SOLID o DDD.</p>
+      <p>🤯 Soy un apasionado de la tecnología, aparte de ávido lector y profesional del sarcasmo.</p>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-medium">
+      <a href="https://www.linkedin.com/in/marcosdlcs/" target="_blank" rel="noopener noreferrer" class="underline">LinkedIn</a>
+      <a href="https://github.com/marcosDLCS" target="_blank" rel="noopener noreferrer" class="underline">GitHub</a>
+      <a href="https://t.me/marcosDLCS" target="_blank" rel="noopener noreferrer" class="underline">Telegram</a>
+      <a href="https://twitter.com/marcosDLCS" target="_blank" rel="noopener noreferrer" class="underline">X / Twitter</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-6 text-xl font-bold tracking-tight">Últimas entradas</h2>
+    <ul class="space-y-6">
+      {posts.map((post) => (
+        <li class="rounded-xl border border-stone-200 bg-white p-6">
+          <a href={`/posts/${post.data.slug}/`} class="block">
+            <time datetime={post.data.date.toISOString()} class="text-xs font-medium text-stone-500">
+              {formatDateEs(post.data.date)}
+            </time>
+            <h3 class="mt-1 text-xl font-semibold hover:underline">{post.data.title}</h3>
+            <p class="mt-2 text-sm text-stone-600">{post.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
