@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `ARCH-2` | `P1` | Architecture | Modernize GitHub Pages CI/CD, RSS (`/index.xml`) & sitemap | `.github/workflows/gh-pages.yml`, `src/pages/index.xml.ts`, `astro.config.mjs` |
 | `DES-1` | `P1` | Design | Bespoke editorial design system, dark/light theme & redesigned home hero | `src/styles/global.css`, `src/layouts/`, `src/components/`, `src/pages/index.astro` |
 | `SIMP-1` | `P1` | Simplicity | Decommission Hugo legacy artifacts & unused Git submodules | `.gitmodules`, `themes/`, `config.yml`, `archetypes/`, `layouts/`, `.gitignore` |
 | `DES-2` | `P2` | Design | Long-form reading polish (sticky ToC, reading time, progress bar & lightbox) | `src/layouts/PostLayout.astro`, `src/components/TableOfContents.astro`, `src/utils/readingTime.ts` |
@@ -66,14 +65,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 ## 🏗️ Architecture
 
-### `ARCH-2` `[P1]` — Modernize GitHub Pages CI/CD, RSS (`/index.xml`) & Sitemap
-- **Goal:** Replace the unpinned Hugo + `peaceiris/actions-gh-pages` workflow with GitHub's native Pages artifact deployment and generate standard syndication feeds at existing URLs.
-- **Target Components:**
-  - `.github/workflows/gh-pages.yml`, `astro.config.mjs`, `src/pages/index.xml.ts`
-- **Acceptance Criteria:**
-  1. Configure `.github/workflows/gh-pages.yml` using `actions/checkout@v4`, pinned Node.js LTS with `npm` lockfile caching, `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` (plus `astro check && npm run build` verification on pull requests).
-  2. Generate the RSS feed at `/index.xml` via `@astrojs/rss` (preserving existing subscriber URLs) with full Spanish metadata (`es-ES`).
-  3. Generate `sitemap-index.xml` via `@astrojs/sitemap` configured with `site: 'https://mdlcs.dev'`.
+_No pending tasks._
 
 ---
 
