@@ -107,4 +107,4 @@ Add or update books directly in [`src/data/books.yaml`](src/data/books.yaml):
 - **LinkedIn:** https://www.linkedin.com/in/marcosdlcs/
 - **GitHub:** https://github.com/marcosDLCS
 - **Telegram:** https://t.me/marcosDLCS
-- **X / Twitter:** https://twitter.com/marcosDLCS
+- **Bluesky:** https://bsky.app/profile/marcosdlcs.bsky.social
