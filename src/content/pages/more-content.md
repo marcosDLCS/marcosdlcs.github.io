@@ -4,12 +4,6 @@ title: "Más contenido"
 
 ## 🐑 LechazoConf
 
----
-
-**Nueva edición el próximo 15 de Junio. LechazoConf 2024: [consigue tus entradas](https://lechazoconf.com/)**
-
----
-
 En el pasado colaboré como voluntario durante las jornadas de la conferencia técnica **LechazoConf** que tiene lugar en Valladolid. Se trata de un evento que sirve como encuentro de profesionales del emprendimiento, tecnología, negocio y _startups_. Los ponentes que han pasado por el evento han sido de primer orden. Si tienes la oportunidad de asistir, no lo dudes.
 
 ### Ediciones pasadas
@@ -19,12 +13,6 @@ En el pasado colaboré como voluntario durante las jornadas de la conferencia t�
 - [Pantomima LechazoConf](https://www.youtube.com/playlist?list=PL5Gftzmh1mO6iuWbsVU9cbzzszjcebKoj)
 
 ## 📙 TeachTech
-
----
-
-**No habrá edición de TeachTech 2024: [anuncio](https://www.teacht3ch.com/blog/no-edicion-2024)** 😢
-
----
 
 TeachTech es una **iniciativa sin ánimo de lucro** en la que varios profesionales del sector nos reunimos y organizamos para **enseñar a programar desde cero** a personas con pocos o nulos conocimientos en la materia que buscan nuevos retos. Los contenidos del curso están relacionados con el ecosistema web: HTML, CSS y Javascript.
 

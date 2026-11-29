@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `SIMP-2` | `P2` | Simplicity | Refresh `+ Contenido` page & streamline new-post authoring | `src/content/pages/more-content.md`, `scripts/new-post.*`, `package.json` |
 | `DOC-1` | `P2` | Documentation | Update `README.md` for Astro + Tailwind CSS workflow | `README.md` |
 | `COH-2` | `P3` | Cohesion | Optional GitHub Discussions comments (Giscus) & cohesive post footer | `src/components/Giscus.astro`, `src/components/PostFooter.astro`, `src/layouts/PostLayout.astro` |
 | `DOC-2` | `P3` | Documentation | Add `AGENTS.md` operational guide for autonomous AI agents | `AGENTS.md`, `README.md` |
@@ -88,13 +87,7 @@ _No pending tasks._
 
 ## 🧹 Simplicity
 
-### `SIMP-2` `[P2]` — Refresh `+ Contenido` Page & Streamline New-Post Authoring
-- **Goal:** Clean up outdated event banners in `more-content.md` and replace the legacy `2022_11-base-post` / Hugo archetype with a fast new-post scaffold.
-- **Target Components:**
-  - `src/content/pages/more-content.md`, `scripts/new-post.mjs` (or `.ts`), `package.json`, `src/content/posts/2022_11-base-post/`
-- **Acceptance Criteria:**
-  1. Refresh `more-content.md` by removing obsolete 2024 time-sensitive announcement banners while preserving all LechazoConf and TeachTech descriptions, playlists, posts, and repositories.
-  2. Replace `2022_11-base-post` with a lightweight `npm run new-post -- <slug>` script (or template) generating a valid Content Collection folder (`YYYY_MM-<slug>/index.md` + `images/`) with today's ISO date and `draft: true`.
+_No pending tasks._
 
 ---
 
