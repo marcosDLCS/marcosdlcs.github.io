@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `COH-2` | `P3` | Cohesion | Optional GitHub Discussions comments (Giscus) & cohesive post footer | `src/components/Giscus.astro`, `src/components/PostFooter.astro`, `src/layouts/PostLayout.astro` |
 | `DOC-2` | `P3` | Documentation | Add `AGENTS.md` operational guide for autonomous AI agents | `AGENTS.md`, `README.md` |
 
 ---
@@ -46,14 +45,7 @@ _No pending tasks._
 
 ## 🔗 Cohesion
 
-### `COH-2` `[P3]` — Optional GitHub Discussions Comments (Giscus) & Cohesive Post Footer
-- **Goal:** Enable lightweight, ad-free reader discussion via GitHub Discussions and standardize the end-of-post navigation and discovery footer.
-- **Target Components:**
-  - `src/components/Giscus.astro`, `src/components/PostFooter.astro`, `src/layouts/PostLayout.astro`
-- **Acceptance Criteria:**
-  1. Integrate lazy-loaded Spanish **Giscus** comments (`data-lang="es"`) synced live with the site's light/dark theme toggle via `postMessage` and configurable per post via `comments: false`.
-  2. Group clickable tag/category pills, previous/next post navigation cards, and a direct RSS (`/index.xml`) link into `PostFooter.astro`.
-  3. Zero third-party scripts load when `comments: false` or before the comments container approaches the viewport.
+_No pending tasks._
 
 ---
 

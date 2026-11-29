@@ -5,17 +5,30 @@ import ReadingProgress from '../components/ReadingProgress.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import Lightbox from '../components/Lightbox.astro';
 import SeriesNav from '../components/SeriesNav.astro';
+import PostFooter from '../components/PostFooter.astro';
 import { formatDateEs, type PostEntry } from '../utils/posts';
 import { formatReadingTimeEs } from '../utils/readingTime';
 
 interface Props {
   post: PostEntry;
   headings?: MarkdownHeading[];
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
 }
 
-const { post, headings = [] } = Astro.props;
-const { title, description, date, lastmod, slug, tags, categories, series, seriesOrder } =
-  post.data;
+const { post, headings = [], prevPost, nextPost } = Astro.props;
+const {
+  title,
+  description,
+  date,
+  lastmod,
+  slug,
+  tags,
+  categories,
+  series,
+  seriesOrder,
+  comments,
+} = post.data;
 const readingTime = formatReadingTimeEs(post.body);
 ---
 
@@ -88,6 +101,14 @@ const readingTime = formatReadingTimeEs(post.body);
       <div data-lightbox-scope class="prose prose-stone dark:prose-invert prose-editorial">
         <slot />
       </div>
+
+      <PostFooter
+        tags={tags}
+        categories={categories}
+        comments={comments}
+        prevPost={prevPost}
+        nextPost={nextPost}
+      />
     </article>
 
     <TableOfContents headings={headings} variant="desktop" />

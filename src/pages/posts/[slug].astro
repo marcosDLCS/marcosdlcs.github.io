@@ -5,20 +5,26 @@ import { getPublishedPosts, type PostEntry } from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({
+  return posts.map((post, index) => ({
     params: { slug: post.data.slug },
-    props: { post },
+    props: {
+      post,
+      prevPost: posts[index + 1],
+      nextPost: posts[index - 1],
+    },
   }));
 }
 
 interface Props {
   post: PostEntry;
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
 }
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<PostLayout post={post} headings={headings}>
+<PostLayout post={post} headings={headings} prevPost={prevPost} nextPost={nextPost}>
   <Content />
 </PostLayout>
