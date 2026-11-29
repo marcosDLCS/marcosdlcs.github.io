@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | ID | Priority | Category | Title | Target Components |
 | :--- | :---: | :--- | :--- | :--- |
-| `COH-1` | `P2` | Cohesion | Automated build-time Open Graph (OG) cards & unified SEO metadata | `src/components/SEOHead.astro`, `src/pages/og/[slug].png.ts` |
 | `SEC-1` | `P2` | Security | Supply-chain hardening, Dependabot & static security hygiene | `.github/workflows/gh-pages.yml`, `.github/dependabot.yml`, `astro.config.mjs` |
 | `SIMP-2` | `P2` | Simplicity | Refresh `+ Contenido` page & streamline new-post authoring | `src/content/pages/more-content.md`, `scripts/new-post.*`, `package.json` |
 | `DOC-1` | `P2` | Documentation | Update `README.md` for Astro + Tailwind CSS workflow | `README.md` |
@@ -49,15 +48,6 @@ _No pending tasks._
 ---
 
 ## 🔗 Cohesion
-
-### `COH-1` `[P2]` — Automated Build-Time Open Graph (OG) Cards & Unified SEO Metadata
-- **Goal:** Centralize page `<head>` metadata and generate branded PNG social preview cards at build time so shared links on LinkedIn, Telegram, and X stand out.
-- **Target Components:**
-  - `src/components/SEOHead.astro`, `src/pages/og/[slug].png.ts`, `src/layouts/BaseLayout.astro`
-- **Acceptance Criteria:**
-  1. Consolidate canonical URLs, `<meta name="description">`, Open Graph, Twitter/X cards, `lang="es"`, and JSON-LD `BlogPosting` structured data into `src/components/SEOHead.astro`.
-  2. Generate 1200×630 PNG cards at `/og/<slug>.png` using `satori` + `@resvg/resvg-js` showing post title, tags, reading time, and `mdlcs.dev` branding (plus a default site card for static pages).
-  3. Every built HTML page includes valid non-empty `og:title`, `og:description`, `og:image`, and `canonical` tags.
 
 ### `COH-2` `[P3]` — Optional GitHub Discussions Comments (Giscus) & Cohesive Post Footer
 - **Goal:** Enable lightweight, ad-free reader discussion via GitHub Discussions and standardize the end-of-post navigation and discovery footer.

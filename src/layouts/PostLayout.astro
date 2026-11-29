@@ -19,7 +19,15 @@ const { title, description, date, lastmod, slug, tags, categories, series, serie
 const readingTime = formatReadingTimeEs(post.body);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={`/og/${slug}.png`}
+  type="article"
+  publishedTime={date}
+  modifiedTime={lastmod}
+  tags={tags}
+>
   <ReadingProgress />
 
   <div class="xl:flex xl:items-start xl:justify-between xl:gap-10">
