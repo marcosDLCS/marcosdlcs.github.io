@@ -25,9 +25,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 ## 📊 Prioritized Task Overview
 
-| ID | Priority | Category | Title | Target Components |
-| :--- | :---: | :--- | :--- | :--- |
-| `DOC-2` | `P3` | Documentation | Add `AGENTS.md` operational guide for autonomous AI agents | `AGENTS.md`, `README.md` |
+_All prioritized tasks completed._
 
 ---
 
@@ -57,13 +55,7 @@ _No pending tasks._
 
 ## 📚 Documentation
 
-### `DOC-2` `[P3]` — Add `AGENTS.md` Operational Guide for Autonomous AI Agents
-- **Goal:** Provide a concise (~70–90 lines) `AGENTS.md` manual enabling autonomous AI agents to contribute safely and consistently to `mdlcs.dev`.
-- **Target Components:**
-  - `AGENTS.md`, `README.md`
-- **Acceptance Criteria:**
-  1. Document repository layout, Astro Content Collections & Tailwind CSS v4 conventions, Spanish content / English codebase standards, URL/`CNAME` invariants, verification gates (`npx astro check && npm run build`), and `BACKLOG.md` sync rules.
-  2. Link `AGENTS.md` from the Documentation & Roadmap section of `README.md`.
+_No pending tasks._
 
 ---
 

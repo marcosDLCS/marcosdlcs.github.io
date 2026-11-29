@@ -5,6 +5,7 @@
 📚 **Documentation & Links:**
 - [🌐 Live Site (`mdlcs.dev`)](https://mdlcs.dev/)
 - [📋 Project Improvement Backlog](BACKLOG.md)
+- [🤖 Autonomous AI Agent Guide](AGENTS.md)
 
 ---
 
