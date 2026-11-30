@@ -28,5 +28,10 @@
     "rehype-external-links": "^3.0.0",
     "satori": "^0.63.2",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
   }
 }
