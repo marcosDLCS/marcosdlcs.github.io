@@ -4,6 +4,7 @@ import ThemeToggle from './ThemeToggle.astro';
 const pathname = Astro.url.pathname;
 
 const navLinks = [
+  { href: '/cv/', label: 'CV' },
   { href: '/posts/', label: 'Blog' },
   { href: '/books/', label: 'Club de lectura' },
   { href: '/mentoring/', label: 'Mentoría' },
@@ -34,7 +35,7 @@ function isActive(href: string): boolean {
           href={link.href}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class:list={[
-            'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+            'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
             isActive(link.href)
               ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
               : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
