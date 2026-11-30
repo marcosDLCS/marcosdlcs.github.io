@@ -10,7 +10,7 @@ const posts = await getPublishedPosts();
   <header class="mb-8 border-b border-[var(--border)] pb-5">
     <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">Entradas</h1>
     <p class="mt-2 text-sm text-[var(--ink-muted)]">
-      {posts.length} artículos publicados · <a href="/tags/" class="text-[var(--accent)] hover:underline">Etiquetas</a> · <a href="/categories/" class="text-[var(--accent)] hover:underline">Categorías</a>
+      {posts.length} artículos publicados · <a href="/tags/" class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">Etiquetas</a> · <a href="/categories/" class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">Categorías</a>
     </p>
   </header>
   <div class="grid gap-5">

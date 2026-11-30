@@ -1,11 +1,7 @@
 ---
-import '@fontsource/plus-jakarta-sans/400.css';
-import '@fontsource/plus-jakarta-sans/500.css';
-import '@fontsource/plus-jakarta-sans/600.css';
-import '@fontsource/plus-jakarta-sans/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
+import jakarta400Url from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import jakarta700Url from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
 import SEOHead from '../components/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -35,6 +31,8 @@ const {
 <!doctype html>
 <html lang="es">
   <head>
+    <link rel="preload" as="font" type="font/woff2" href={jakarta400Url} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jakarta700Url} crossorigin />
     <SEOHead
       title={title}
       description={description}
@@ -92,8 +90,14 @@ const {
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--surface)] focus:shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
     <Header />
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+    <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <slot />
     </main>
     <Footer />

@@ -7,6 +7,9 @@ import rehypeExternalLinks from 'rehype-external-links';
 export default defineConfig({
   site: 'https://mdlcs.dev',
   trailingSlash: 'ignore',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [sitemap()],
   markdown: {
     processor: unified({

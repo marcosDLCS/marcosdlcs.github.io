@@ -37,11 +37,11 @@ const counts = {
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
           <p class="text-xs text-[var(--ink-muted)]">Terminados</p>
-          <p class="mt-0.5 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{counts.finished}</p>
+          <p class="mt-0.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400">{counts.finished}</p>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
           <p class="text-xs text-[var(--ink-muted)]">En progreso</p>
-          <p class="mt-0.5 text-2xl font-bold text-amber-600 dark:text-amber-400">{counts.reading}</p>
+          <p class="mt-0.5 text-2xl font-bold text-amber-700 dark:text-amber-400">{counts.reading}</p>
         </div>
         <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
           <p class="text-xs text-[var(--ink-muted)]">Pendientes</p>
@@ -75,7 +75,7 @@ const counts = {
               class="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[var(--accent)]"
             >
               <span class="flex min-w-0 items-baseline gap-2.5">
-                <span class="shrink-0 text-xs text-amber-500" aria-hidden="true">★</span>
+                <span class="shrink-0 text-xs text-amber-600 dark:text-amber-400" aria-hidden="true">★</span>
                 <span class="min-w-0">
                   <span class="font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] group-hover:underline">
                     {book.title}

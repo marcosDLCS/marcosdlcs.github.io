@@ -1,4 +1,6 @@
 ---
+import audit from '../data/audit.json';
+
 const year = new Date().getFullYear();
 
 const socialLinks = [
@@ -31,6 +33,15 @@ const socialLinks = [
       <a href="/index.xml" class="font-mono text-xs transition-colors hover:text-[var(--accent)]">
         RSS
       </a>
+      <span aria-hidden="true" class="text-[var(--border)]">·</span>
+      <span
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-muted)]"
+        title={`Lighthouse verificado en CI: ${audit.performance} rendimiento · ${audit.accessibility} accesibilidad`}
+        aria-label={`Puntuación Lighthouse verificada: ${audit.performance} en rendimiento y ${audit.accessibility} en accesibilidad`}
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
+        <span>LH {audit.performance}/{audit.accessibility}</span>
+      </span>
     </div>
   </div>
 </footer>

@@ -8,7 +8,9 @@
     "build": "astro build && npx pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
-    "new-post": "node scripts/new-post.mjs"
+    "new-post": "node scripts/new-post.mjs",
+    "test:audit": "node --test tests/audit.test.mjs",
+    "test": "npm run test:audit"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -24,6 +26,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@resvg/resvg-js": "^2.6.2",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.6.0",
     "pagefind": "^1.6.0",
     "rehype-external-links": "^3.0.0",
     "satori": "^0.63.2",

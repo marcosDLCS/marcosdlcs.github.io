@@ -4,9 +4,11 @@ import { formatReadingTimeEs } from '../utils/readingTime';
 
 interface Props {
   post: PostEntry;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { post } = Astro.props;
+const { post, headingLevel = 'h2' } = Astro.props;
+const HeadingTag = headingLevel;
 const { title, description, date, slug, tags, series, seriesOrder } = post.data;
 const readingTime = formatReadingTimeEs(post.body);
 ---
@@ -22,11 +24,11 @@ const readingTime = formatReadingTimeEs(post.body);
       </span>
     )}
   </div>
-  <h3 class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
-    <a href={`/posts/${slug}/`} class="focus:outline-none">
+  <HeadingTag class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+    <a href={`/posts/${slug}/`} class="rounded-sm">
       {title}
     </a>
-  </h3>
+  </HeadingTag>
   <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
     {description}
   </p>
