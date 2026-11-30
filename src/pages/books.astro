@@ -65,18 +65,36 @@ const counts = {
           Filtrar solo Top 5
         </button>
       </div>
-      <div class="mt-3 flex flex-wrap gap-2">
+      <ul class="mt-4 divide-y divide-[var(--border)] border-t border-[var(--border)]">
         {topBooks.map((book) => (
-          <a
-            href={book.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            {book.title}
-          </a>
+          <li class="last:[&>a]:pb-0">
+            <a
+              href={book.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[var(--accent)]"
+            >
+              <span class="flex min-w-0 items-baseline gap-2.5">
+                <span class="shrink-0 text-xs text-amber-500" aria-hidden="true">★</span>
+                <span class="min-w-0">
+                  <span class="font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] group-hover:underline">
+                    {book.title}
+                  </span>
+                  <span class="block text-xs text-[var(--ink-muted)] sm:ml-1.5 sm:inline">
+                    <span class="hidden sm:inline" aria-hidden="true">·</span> {book.author}
+                  </span>
+                </span>
+              </span>
+              <span
+                class="shrink-0 text-xs text-[var(--ink-muted)] transition-colors group-hover:text-[var(--accent)]"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <div
