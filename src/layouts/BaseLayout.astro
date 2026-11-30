@@ -46,13 +46,48 @@ const {
     />
     <script is:inline>
       (() => {
-        try {
-          const saved = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
+        const VALID = ['light', 'dark', 'system', 'high-contrast'];
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const applyTheme = (rawPref, persist = false) => {
+          const pref = VALID.includes(rawPref) ? rawPref : 'system';
+          const resolved =
+            pref === 'system' ? (media.matches ? 'dark' : 'light') : pref;
+
+          const root = document.documentElement;
+          root.classList.toggle('dark', resolved === 'dark' || resolved === 'high-contrast');
+          root.classList.toggle('high-contrast', resolved === 'high-contrast');
+          root.style.colorScheme = resolved === 'light' ? 'light' : 'dark';
+          root.dataset.themePref = pref;
+          root.dataset.theme = resolved;
+
+          if (persist) {
+            try {
+              localStorage.setItem('theme', pref);
+            } catch {}
+            window.dispatchEvent(
+              new CustomEvent('theme-change', { detail: { pref, theme: resolved } }),
+            );
           }
+          return { pref, theme: resolved };
+        };
+
+        window.__applyTheme = applyTheme;
+
+        let saved = 'system';
+        try {
+          const stored = localStorage.getItem('theme');
+          if (stored && VALID.includes(stored)) saved = stored;
         } catch {}
+
+        applyTheme(saved, false);
+
+        media.addEventListener('change', () => {
+          if (document.documentElement.dataset.themePref === 'system') {
+            const next = applyTheme('system', false);
+            window.dispatchEvent(new CustomEvent('theme-change', { detail: next }));
+          }
+        });
       })();
     </script>
   </head>

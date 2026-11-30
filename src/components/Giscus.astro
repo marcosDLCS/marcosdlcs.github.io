@@ -31,8 +31,12 @@ const isConfigured = Boolean(enabled && site.giscus.categoryId && site.giscus.ca
         const container = document.getElementById('giscus-container');
         if (!container) return;
 
-        const getGiscusTheme = () =>
-          document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light';
+        const getGiscusTheme = () => {
+          const theme = document.documentElement.dataset.theme;
+          if (theme === 'high-contrast') return 'dark_high_contrast';
+          if (theme === 'dark') return 'dark_dimmed';
+          return 'light';
+        };
 
         let loaded = false;
         const loadScript = () => {

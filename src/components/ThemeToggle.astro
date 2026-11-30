@@ -1,56 +1,268 @@
 ---
+const options = [
+  { value: 'light', label: 'Claro' },
+  { value: 'dark', label: 'Oscuro' },
+  { value: 'system', label: 'Sistema' },
+  { value: 'high-contrast', label: 'Alto contraste' },
+] as const;
 ---
 
-<button
-  type="button"
-  data-theme-toggle
-  aria-label="Cambiar tema claro u oscuro"
-  title="Cambiar tema"
-  class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
->
-  <svg
-    class="hidden h-4 w-4 dark:block"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
+<div class="relative" data-theme-selector>
+  <button
+    type="button"
+    data-theme-menu-btn
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="theme-menu"
+    aria-label="Seleccionar tema"
+    title="Seleccionar tema"
+    class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
   >
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-  </svg>
-  <svg
-    class="block h-4 w-4 dark:hidden"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
+    {/* Light (Sun) */}
+    <svg
+      data-theme-icon="light"
+      class="h-4 w-4"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+
+    {/* Dark (Moon) */}
+    <svg
+      data-theme-icon="dark"
+      class="h-4 w-4"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+
+    {/* System (Monitor) */}
+    <svg
+      data-theme-icon="system"
+      class="h-4 w-4"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="14" x="2" y="3" rx="2" />
+      <line x1="8" x2="16" y1="21" y2="21" />
+      <line x1="12" x2="12" y1="17" y2="21" />
+    </svg>
+
+    {/* High contrast (Contrast circle) */}
+    <svg
+      data-theme-icon="high-contrast"
+      class="h-4 w-4"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none" />
+    </svg>
+
+    <svg
+      class="h-3 w-3 opacity-70"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  <div
+    id="theme-menu"
+    role="menu"
+    aria-label="Opciones de tema"
+    class="absolute right-0 z-40 mt-2 hidden w-44 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-1.5 shadow-lg"
   >
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-  </svg>
-</button>
+    {options.map((option) => (
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        data-theme-option={option.value}
+        class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+      >
+        <span class="flex items-center gap-2">
+          {option.value === 'light' && (
+            <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          )}
+          {option.value === 'dark' && (
+            <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          )}
+          {option.value === 'system' && (
+            <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="14" x="2" y="3" rx="2" />
+              <line x1="8" x2="16" y1="21" y2="21" />
+              <line x1="12" x2="12" y1="17" y2="21" />
+            </svg>
+          )}
+          {option.value === 'high-contrast' && (
+            <svg class="h-3.5 w-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none" />
+            </svg>
+          )}
+          <span>{option.label}</span>
+        </span>
+        <svg
+          data-theme-check
+          class="hidden h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </button>
+    ))}
+  </div>
+</div>
 
 <script is:inline>
   (() => {
-    const buttons = document.querySelectorAll('[data-theme-toggle]');
-    buttons.forEach((btn) => {
-      if (btn.dataset.bound === 'true') return;
-      btn.dataset.bound = 'true';
-      btn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        const nextTheme = isDark ? 'dark' : 'light';
-        try {
-          localStorage.setItem('theme', nextTheme);
-        } catch {}
-        window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: nextTheme } }));
+    const root = document.querySelector('[data-theme-selector]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const btn = root.querySelector('[data-theme-menu-btn]');
+    const menu = root.querySelector('#theme-menu');
+    const items = Array.from(root.querySelectorAll('[data-theme-option]'));
+    if (!btn || !menu || !items.length) return;
+
+    const syncUI = () => {
+      const currentPref = document.documentElement.dataset.themePref || 'system';
+      items.forEach((item) => {
+        const selected = item.getAttribute('data-theme-option') === currentPref;
+        item.setAttribute('aria-checked', String(selected));
+        item.classList.toggle('bg-[var(--surface-subtle)]', selected);
+        item.classList.toggle('text-[var(--accent)]', selected);
+        item.classList.toggle('font-semibold', selected);
+        item.classList.toggle('text-[var(--ink-muted)]', !selected);
+        const check = item.querySelector('[data-theme-check]');
+        if (check) check.classList.toggle('hidden', !selected);
+      });
+    };
+
+    const isOpen = () => !menu.classList.contains('hidden');
+
+    const openMenu = (focusActive = false) => {
+      syncUI();
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      if (focusActive) {
+        const active = items.find((i) => i.getAttribute('aria-checked') === 'true') || items[0];
+        active?.focus();
+      }
+    };
+
+    const closeMenu = (restoreFocus = false) => {
+      if (!isOpen()) return;
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btn.focus();
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isOpen()) closeMenu(false);
+      else openMenu(false);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMenu(true);
+      }
+    });
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        const pref = item.getAttribute('data-theme-option') || 'system';
+        if (typeof window.__applyTheme === 'function') {
+          window.__applyTheme(pref, true);
+        }
+        syncUI();
+        closeMenu(true);
+      });
+
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          items[(index + 1) % items.length]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          items[(index - 1 + items.length) % items.length]?.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          items[0]?.focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          items[items.length - 1]?.focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closeMenu(true);
+        } else if (e.key === 'Tab') {
+          closeMenu(false);
+        }
       });
     });
+
+    document.addEventListener('click', (e) => {
+      if (isOpen() && e.target instanceof Node && !root.contains(e.target)) {
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        closeMenu(true);
+      }
+    });
+
+    window.addEventListener('theme-change', syncUI);
+    syncUI();
   })();
 </script>
