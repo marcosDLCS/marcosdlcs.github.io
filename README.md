@@ -11,7 +11,7 @@
 
 ## 👋 Personal Blog
 
-Personal blog project hosted on GitHub Pages featuring technical articles, an interactive reading club (`/books/`), mentoring info (`/mentoring/`), and community links (`/more-content/`).
+Personal blog project hosted on GitHub Pages featuring technical articles, an interactive reading club (`/books/`), and mentoring info (`/mentoring/`).
 
 > [!NOTE]
 > The user-facing content of the site is written in **Spanish (`es-ES`)**, and all opinions reflected are my own and independent from those of my employers.
@@ -34,7 +34,7 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an in
 ├── src/
 │   ├── components/         # Header, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
 │   ├── content/
-│   │   ├── pages/          # Standalone Markdown pages (mentoring.md, more-content.md)
+│   │   ├── pages/          # Standalone Markdown pages (mentoring.md)
 │   │   └── posts/          # Colocated post bundles (YYYY_MM-slug/index.md + images/)
 │   ├── data/books.yaml     # Club de lectura catalog
 │   ├── layouts/            # BaseLayout, PostLayout, PageLayout

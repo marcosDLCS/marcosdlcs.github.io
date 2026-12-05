@@ -18,10 +18,10 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 
 ## 2. 🧩 Architecture & Directory Boundaries
 
-- **Content & Data (`src/content/`, `src/data/`, `src/content.config.ts`):** Posts live in `src/content/posts/YYYY_MM-slug/index.md` (+ `images/`); standalone pages (`mentoring.md`, `more-content.md`) live in `src/content/pages/`; reading club data lives in `src/data/books.yaml`.
+- **Content & Data (`src/content/`, `src/data/`, `src/content.config.ts`):** Posts live in `src/content/posts/YYYY_MM-slug/index.md` (+ `images/`); standalone pages (`mentoring.md`) live in `src/content/pages/`; reading club data lives in `src/data/books.yaml`.
 - **Configuration & Utilities (`src/config/site.ts`, `src/utils/`):** Site/Giscus metadata (`site.ts`), post filtering/sorting/taxonomies (`posts.ts`), and Spanish reading-time estimator (`readingTime.ts`).
 - **Layouts & Components (`src/layouts/`, `src/components/`):** `BaseLayout`, `PostLayout`, `PageLayout`, plus modular UI (`Header`, `Footer`, `ThemeToggle`, `SearchModal`, `SEOHead`, `TableOfContents`, `SeriesNav`, `PostFooter`, `Giscus`, `BookCard`, `Lightbox`).
-- **Routes & Endpoints (`src/pages/`):** File-based static routes (`/`, `/cv/`, `/posts/[slug]/`, `/books/`, `/mentoring/`, `/more-content/`, `/search/`, `/tags/`, `/categories/`), `/index.xml`, and `/og/[slug].png`.
+- **Routes & Endpoints (`src/pages/`):** File-based static routes (`/`, `/cv/`, `/posts/[slug]/`, `/books/`, `/mentoring/`, `/search/`, `/tags/`, `/categories/`), `/index.xml`, and `/og/[slug].png`.
 - **Static & Scripts (`public/`, `scripts/`):** Root static files (`public/CNAME`, favicons) and `scripts/new-post.mjs`.
 
 ---
@@ -40,7 +40,7 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 
 ## 4. 📐 Non-Negotiable Invariants
 
-1. **100% URL & `CNAME` Parity:** Preserve `/cv/`, `/posts/<slug>/` (routed by frontmatter `slug`, never folder name), `/books/`, `/mentoring/`, `/more-content/`, `/search/`, `/tags/`, `/categories/`, `/index.xml`, `/sitemap-index.xml`, and `public/CNAME` (`mdlcs.dev`).
+1. **100% URL & `CNAME` Parity:** Preserve `/cv/`, `/posts/<slug>/` (routed by frontmatter `slug`, never folder name), `/books/`, `/mentoring/`, `/search/`, `/tags/`, `/categories/`, `/index.xml`, `/sitemap-index.xml`, and `public/CNAME` (`mdlcs.dev`).
 2. **Draft Isolation:** Entries with `draft: true` must never appear in production routes, RSS feeds, taxonomies, OG images, or Pagefind search.
 3. **Bilingual Boundary:** All user-facing blog prose, UI labels, and `<html lang="es">` metadata are in **Spanish (`es-ES`)**; all code, comments, config, documentation, and commit messages are in **English**.
 4. **Zero Bloat & Zero Trackers:** Ship zero third-party analytics/tracking scripts, preserve zero-FOUC 4-mode theme booting (`light`, `dark`, `system`, `high-contrast`), and load `.woff` (never `.woff2`) fonts in Satori OG generation.
