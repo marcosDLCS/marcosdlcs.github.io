@@ -27,7 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@resvg/resvg-js": "^2.6.2",
     "chrome-launcher": "^1.2.3",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.7.0",
     "pagefind": "^1.6.0",
     "rehype-external-links": "^3.0.0",
     "satori": "^0.63.2",
