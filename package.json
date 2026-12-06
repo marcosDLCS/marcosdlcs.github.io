@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@tailwindcss/typography": "^0.5.20",
