@@ -3,6 +3,7 @@
   author: Andy Hunt y David Thomas
   url: https://www.goodreads.com/book/show/60633459-the-pragmatic-programmer-20th-anniversary-edition-your-journey-to-maste
   category: Ingeniería del software
+  language: en
   status: finished
   rating: 5
   topPick: true
@@ -12,6 +13,7 @@
   author: David Farley
   url: https://www.goodreads.com/book/show/57345270-modern-software-engineering
   category: Ingeniería del software
+  language: en
   status: finished
   rating: 4
   topPick: false
@@ -21,6 +23,7 @@
   author: Tom Hombergs
   url: https://leanpub.com/get-your-hands-dirty-on-clean-architecture/
   category: Ingeniería del software
+  language: en
   status: finished
   rating: 4
   topPick: false
@@ -30,6 +33,7 @@
   author: John Ousterhout
   url: https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design
   category: Ingeniería del software
+  language: en
   status: finished
   rating: 4
   topPick: false
@@ -39,6 +43,7 @@
   author: Vaughn Vernon
   url: https://www.goodreads.com/book/show/28602719-domain-driven-design-distilled
   category: Ingeniería del software
+  language: en
   status: finished
   rating: 4
   topPick: false
@@ -48,6 +53,7 @@
   author: Joshua Bloch
   url: https://www.goodreads.com/book/show/105099.Effective_Java_
   category: Ingeniería del software
+  language: en
   status: pending
   rating: 5
   topPick: true
@@ -57,6 +63,7 @@
   author: Kent Beck
   url: https://www.goodreads.com/book/show/171691901-tidy-first
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -66,6 +73,7 @@
   author: Martin Fowler
   url: https://www.refactoring.com/
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -75,6 +83,7 @@
   author: Will Larson y Tanya Reilly
   url: https://www.goodreads.com/book/show/56481725-staff-engineer
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -84,6 +93,7 @@
   author: Bruce Eckel y Svetlana Isakova
   url: https://leanpub.com/AtomicKotlin
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -93,6 +103,7 @@
   author: Marcin Moskala
   url: https://leanpub.com/effectivekotlin
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -102,6 +113,7 @@
   author: Scott Millett y Nick Tune
   url: https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -111,6 +123,7 @@
   author: Gwen Shapira y más
   url: https://www.goodreads.com/book/show/61215962-kafka
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -120,6 +133,7 @@
   author: Martin Kleppmann
   url: https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -129,6 +143,7 @@
   author: Unmesh Joshi
   url: https://www.goodreads.com/book/show/123018982-patterns-of-distributed-systems-addison-wesley-signature-series
   category: Ingeniería del software
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -138,6 +153,7 @@
   author: Melanie Mitchell
   url: https://www.goodreads.com/book/show/210808890-inteligencia-artificial
   category: IA
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -147,6 +163,7 @@
   author: Cathy O'Neil
   url: https://www.goodreads.com/book/show/38338491-armas-de-destrucci-n-matem-tica
   category: IA
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -156,6 +173,7 @@
   author: Nickas Modig
   url: https://www.goodreads.com/book/show/17060202-this-is-lean
   category: Agile, XP, Lean
+  language: en
   status: finished
   rating: 5
   topPick: true
@@ -165,6 +183,7 @@
   author: Tobias Mayer y Alan Cyment
   url: https://www.goodreads.com/book/show/24606269-por-un-scrum-popular
   category: Agile, XP, Lean
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -174,6 +193,7 @@
   author: Kent Beck y Cynthia Andres
   url: https://www.goodreads.com/book/show/67833.Extreme_Programming_Explained
   category: Agile, XP, Lean
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -183,6 +203,7 @@
   author: Jonathan Rasmusson
   url: https://www.goodreads.com/book/show/8248700-the-agile-samurai
   category: Agile, XP, Lean
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -192,6 +213,7 @@
   author: Daniel H. Pink
   url: https://www.goodreads.com/book/show/6452796-drive
   category: Management y psicología
+  language: en
   status: finished
   rating: 4
   topPick: false
@@ -201,6 +223,7 @@
   author: Noah J. Goldstein, Steve J. Martin y Robert B. Cialdini
   url: https://www.goodreads.com/book/show/13226702-s
   category: Management y psicología
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -210,6 +233,7 @@
   author: Helena Matute
   url: https://www.goodreads.com/book/show/51107412-nuestra-mente-nos-enga-a
   category: Management y psicología
+  language: es
   status: finished
   rating: 3
   topPick: false
@@ -219,6 +243,7 @@
   author: John Doerr
   url: https://www.goodreads.com/book/show/42419870-mide-lo-que-importa
   category: Management y psicología
+  language: es
   status: finished
   rating: 3
   topPick: false
@@ -228,6 +253,7 @@
   author: Carol S. Dweck
   url: https://www.goodreads.com/book/show/31392820-mindset-la-actitud-del-xito
   category: Management y psicología
+  language: es
   status: finished
   rating: 3
   topPick: false
@@ -237,6 +263,7 @@
   author: Adam M. Grant
   url: https://www.goodreads.com/book/show/16158498-give-and-take
   category: Management y psicología
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -246,6 +273,7 @@
   author: Dale Carnegie
   url: https://www.goodreads.com/book/show/730797.C_mo_ganar_amigos_y_influir_sobre_las_personas
   category: Management y psicología
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -255,6 +283,7 @@
   author: Daniel Kahneman
   url: https://www.goodreads.com/book/show/38228086-pensar-r-pido-pensar-despacio
   category: Management y psicología
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -264,6 +293,7 @@
   author: Sarah Drasner
   url: https://www.goodreads.com/book/show/58502800-engineering-management-for-the-rest-of-us
   category: Management y psicología
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -273,6 +303,7 @@
   author: Claire Hughes Johnson
   url: https://www.goodreads.com/book/show/63063173-scaling-people
   category: Management y psicología
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -282,6 +313,7 @@
   author: Rutger Bregman
   url: https://www.goodreads.com/book/show/34651610-utop-a-para-realistas
   category: Historia, economía y finanzas, política
+  language: es
   status: finished
   rating: 5
   topPick: true
@@ -291,6 +323,7 @@
   author: Jason Hickel y Clara Mistral
   url: https://www.goodreads.com/book/show/144573181-menos-es-m-s
   category: Historia, economía y finanzas, política
+  language: es
   status: finished
   rating: 5
   topPick: true
@@ -300,6 +333,7 @@
   author: Naiara Puertas
   url: https://www.goodreads.com/book/show/49656893-al-menos-tienes-trabajo
   category: Historia, economía y finanzas, política
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -309,6 +343,7 @@
   author: Tim Harford
   url: https://www.goodreads.com/book/show/42102458-el-economista-camuflado-la-economia-de-las-peque-as-cosas
   category: Historia, economía y finanzas, política
+  language: es
   status: finished
   rating: 3
   topPick: false
@@ -318,6 +353,7 @@
   author: Manfred B. Steger y Ravi K. Roy
   url: https://www.goodreads.com/book/show/60041272-neoliberalismo
   category: Historia, economía y finanzas, política
+  language: es
   status: finished
   rating: 3
   topPick: false
@@ -327,6 +363,7 @@
   author: Ellen Meiksins Wood
   url: https://www.goodreads.com/book/show/57667005-el-origen-del-capitalismo-una-mirada-de-largo-plazo
   category: Historia, economía y finanzas, política
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -336,6 +373,7 @@
   author: Juan Eslava Galán
   url: https://www.goodreads.com/book/show/6922282-historia-de-espa-a-contada-para-esc-pticos
   category: Historia, economía y finanzas, política
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -345,6 +383,7 @@
   author: Matthew Hongoltz-Hetling
   url: https://www.goodreads.com/book/show/50358538-a-libertarian-walks-into-a-bear
   category: Historia, economía y finanzas, política
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -354,6 +393,7 @@
   author: Antonio Turiel
   url: https://www.goodreads.com/book/show/218169167-el-futuro-de-europa
   category: Historia, economía y finanzas, política
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -363,6 +403,7 @@
   author: Donella H. Meadows
   url: https://www.goodreads.com/book/show/60861368-pensar-en-sistemas-un-manual-de-iniciaci-n
   category: Varios
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -372,6 +413,7 @@
   author: M. Quintana y D. Alayón
   url: https://www.goodreads.com/book/show/61211996
   category: Varios
+  language: es
   status: finished
   rating: 4
   topPick: false
@@ -381,6 +423,7 @@
   author: John D. Kelleher y Brendan Tierney
   url: https://www.goodreads.com/book/show/36722689-data-science
   category: Varios
+  language: en
   status: finished
   rating: 3
   topPick: false
@@ -390,6 +433,7 @@
   author: David Spiegelhalter
   url: https://www.goodreads.com/book/show/43722897-the-art-of-statistics
   category: Varios
+  language: en
   status: finished
   rating: 3
   topPick: false
@@ -399,6 +443,7 @@
   author: Jancovici
   url: https://www.goodreads.com/book/show/63882950-el-mundo-sin-fin
   category: Varios
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -408,6 +453,7 @@
   author: Duane C. Wilson
   url: https://www.goodreads.com/book/show/59706156-cybersecurity
   category: Varios
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -417,6 +463,7 @@
   author: Richard P. Rumelt
   url: https://www.goodreads.com/book/show/11721966-good-strategy-bad-strategy
   category: Varios
+  language: en
   status: pending
   rating: null
   topPick: false
@@ -426,6 +473,7 @@
   author: Richard P. Feynman
   url: https://www.goodreads.com/book/show/17697251-est-usted-de-broma-sr-feynman
   category: Varios
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -435,6 +483,7 @@
   author: Oliver Sacks
   url: https://www.goodreads.com/book/show/80051.Despertares
   category: Varios
+  language: es
   status: pending
   rating: null
   topPick: false

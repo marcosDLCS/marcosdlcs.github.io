@@ -35,6 +35,7 @@ const books = defineCollection({
     author: z.string(),
     url: z.url(),
     category: z.string(),
+    language: z.enum(['es', 'en']),
     status: z.enum(['finished', 'reading', 'pending']),
     rating: z.number().int().min(1).max(5).nullable(),
     topPick: z.boolean().default(false),

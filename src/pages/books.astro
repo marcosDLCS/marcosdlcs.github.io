@@ -24,7 +24,10 @@ const categories = [
   ...extraCategories,
   'Varios',
 ];
-const topBooks = books.filter((b) => b.topPick);
+const languageCounts = {
+  es: books.filter((b) => b.language === 'es').length,
+  en: books.filter((b) => b.language === 'en').length,
+};
 
 const counts = {
   total: books.length,
@@ -67,56 +70,9 @@ const counts = {
       </div>
     </header>
 
-    <section class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-bold text-[var(--ink)]">⭐ Top 5 estrellas</h2>
-          <p class="text-xs text-[var(--ink-muted)]">Mis imprescindibles hasta la fecha</p>
-        </div>
-        <button
-          type="button"
-          id="toggle-top-filter"
-          aria-pressed="false"
-          class="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-        >
-          Filtrar solo Top 5
-        </button>
-      </div>
-      <ul class="mt-4 divide-y divide-[var(--border)] border-t border-[var(--border)]">
-        {topBooks.map((book) => (
-          <li class="last:[&>a]:pb-0">
-            <a
-              href={book.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[var(--accent)]"
-            >
-              <span class="flex min-w-0 items-baseline gap-2.5">
-                <span class="shrink-0 text-xs text-amber-600 dark:text-amber-400" aria-hidden="true">★</span>
-                <span class="min-w-0">
-                  <span class="font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] group-hover:underline">
-                    {book.title}
-                  </span>
-                  <span class="block text-xs text-[var(--ink-muted)] sm:ml-1.5 sm:inline">
-                    <span class="hidden sm:inline" aria-hidden="true">·</span> {book.author}
-                  </span>
-                </span>
-              </span>
-              <span
-                class="shrink-0 text-xs text-[var(--ink-muted)] transition-colors group-hover:text-[var(--accent)]"
-                aria-hidden="true"
-              >
-                ↗
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <div
       data-pagefind-ignore
-      class="mb-8 flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:flex-row sm:items-center sm:justify-between"
+      class="mb-8 flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 lg:flex-row lg:items-center lg:justify-between"
     >
       <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
         {[
@@ -142,6 +98,15 @@ const counts = {
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
+        <label for="book-language-filter" class="sr-only">Idioma</label>
+        <select
+          id="book-language-filter"
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)]"
+        >
+          <option value="all">Todos los idiomas</option>
+          <option value="es">Español ({languageCounts.es})</option>
+          <option value="en">Inglés ({languageCounts.en})</option>
+        </select>
         <label for="book-category-filter" class="sr-only">Categoría</label>
         <select
           id="book-category-filter"
@@ -196,8 +161,8 @@ const counts = {
   <script is:inline>
     (() => {
       const statusButtons = Array.from(document.querySelectorAll('[data-status-filter]'));
+      const languageSelect = document.getElementById('book-language-filter');
       const categorySelect = document.getElementById('book-category-filter');
-      const topToggle = document.getElementById('toggle-top-filter');
       const resultCount = document.getElementById('books-result-count');
       const emptyState = document.getElementById('books-empty-state');
       const sections = Array.from(document.querySelectorAll('[data-category-section]'));
@@ -206,8 +171,8 @@ const counts = {
       if (!cards.length) return;
 
       let activeStatus = 'all';
+      let activeLanguage = 'all';
       let activeCategory = 'all';
-      let onlyTop = false;
 
       const syncButtonStyles = () => {
         statusButtons.forEach((btn) => {
@@ -220,19 +185,12 @@ const counts = {
           btn.classList.toggle('bg-[var(--surface)]', !selected);
           btn.classList.toggle('text-[var(--ink-muted)]', !selected);
         });
-
-        if (topToggle) {
-          topToggle.setAttribute('aria-pressed', String(onlyTop));
-          topToggle.classList.toggle('border-[var(--accent)]', onlyTop);
-          topToggle.classList.toggle('bg-[var(--accent-soft)]', onlyTop);
-          topToggle.classList.toggle('text-[var(--accent)]', onlyTop);
-        }
       };
 
       const applyFilters = () => {
         let visibleTotal = 0;
         let visibleSections = 0;
-        const hasBookFilters = activeStatus !== 'all' || onlyTop;
+        const hasBookFilters = activeStatus !== 'all' || activeLanguage !== 'all';
 
         sections.forEach((section) => {
           const sectionCat = section.getAttribute('data-category-section');
@@ -243,9 +201,10 @@ const counts = {
           sectionCards.forEach((card) => {
             const matchesStatus =
               activeStatus === 'all' || card.getAttribute('data-status') === activeStatus;
-            const matchesTop = !onlyTop || card.getAttribute('data-top') === 'true';
+            const matchesLanguage =
+              activeLanguage === 'all' || card.getAttribute('data-language') === activeLanguage;
 
-            const show = matchesStatus && matchesCategory && matchesTop;
+            const show = matchesStatus && matchesCategory && matchesLanguage;
             card.classList.toggle('hidden', !show);
             if (show) {
               sectionVisible += 1;
@@ -279,13 +238,13 @@ const counts = {
         });
       });
 
-      categorySelect?.addEventListener('change', (e) => {
-        activeCategory = e.target.value || 'all';
+      languageSelect?.addEventListener('change', (e) => {
+        activeLanguage = e.target.value || 'all';
         applyFilters();
       });
 
-      topToggle?.addEventListener('click', () => {
-        onlyTop = !onlyTop;
+      categorySelect?.addEventListener('change', (e) => {
+        activeCategory = e.target.value || 'all';
         applyFilters();
       });
     })();
