@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import LanguageFlag from './LanguageFlag.astro';
 
 interface Props {
   book: CollectionEntry<'books'>['data'];
@@ -55,29 +56,7 @@ const languageLabel = book.language === 'es' ? 'Español' : 'Inglés';
         )}
         <span title={`Idioma: ${languageLabel}`} class="inline-flex items-center">
           <span class="sr-only">Idioma: {languageLabel}</span>
-          {book.language === 'es' ? (
-            <svg
-              viewBox="0 0 18 12"
-              aria-hidden="true"
-              class="h-3 w-[18px] shrink-0 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15"
-            >
-              <rect width="18" height="3" y="0" fill="#AA151B" />
-              <rect width="18" height="6" y="3" fill="#F1BF00" />
-              <rect width="18" height="3" y="9" fill="#AA151B" />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 60 40"
-              aria-hidden="true"
-              class="h-3 w-[18px] shrink-0 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15"
-            >
-              <rect width="60" height="40" fill="#012169" />
-              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="8" />
-              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
-              <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
-              <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
-            </svg>
-          )}
+          <LanguageFlag language={book.language} />
         </span>
       </div>
     </div>

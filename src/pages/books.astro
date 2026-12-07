@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookCard from '../components/BookCard.astro';
+import LanguageFlag from '../components/LanguageFlag.astro';
 
 const bookEntries = await getCollection('books');
 const books = bookEntries.map((b) => b.data);
@@ -72,54 +73,137 @@ const counts = {
 
     <div
       data-pagefind-ignore
-      class="mb-8 flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 lg:flex-row lg:items-center lg:justify-between"
+      class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:p-5"
     >
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
-        {[
-          { value: 'all', label: 'Todos' },
-          { value: 'finished', label: 'Terminados' },
-          { value: 'reading', label: 'En progreso' },
-          { value: 'pending', label: 'Pendientes' },
-        ].map((item, idx) => (
-          <button
-            type="button"
-            data-status-filter={item.value}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class:list={[
-              'cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
-              idx === 0
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]',
-            ]}
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span
+            id="filter-status-label"
+            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
           >
-            {item.label}
-          </button>
-        ))}
+            Estado
+          </span>
+          <div
+            class="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
+            role="group"
+            aria-labelledby="filter-status-label"
+          >
+            {[
+              { value: 'all', label: 'Todos' },
+              { value: 'finished', label: 'Terminados' },
+              { value: 'reading', label: 'En progreso' },
+              { value: 'pending', label: 'Pendientes' },
+            ].map((item, idx) => (
+              <button
+                type="button"
+                data-status-filter={item.value}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors',
+                  idx === 0
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+                ]}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <span
+            id="filter-language-label"
+            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
+          >
+            Idioma
+          </span>
+          <div
+            class="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
+            role="group"
+            aria-labelledby="filter-language-label"
+          >
+            <button
+              type="button"
+              data-language-filter="all"
+              aria-pressed="true"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/30 transition-colors"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              data-language-filter="es"
+              aria-pressed="false"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+            >
+              <LanguageFlag language="es" />
+              <span>Español</span>
+              <span class="hidden sm:inline">({languageCounts.es})</span>
+            </button>
+            <button
+              type="button"
+              data-language-filter="en"
+              aria-pressed="false"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+            >
+              <LanguageFlag language="en" />
+              <span>Inglés</span>
+              <span class="hidden sm:inline">({languageCounts.en})</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <label for="book-language-filter" class="sr-only">Idioma</label>
-        <select
-          id="book-language-filter"
-          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)]"
-        >
-          <option value="all">Todos los idiomas</option>
-          <option value="es">Español ({languageCounts.es})</option>
-          <option value="en">Inglés ({languageCounts.en})</option>
-        </select>
-        <label for="book-category-filter" class="sr-only">Categoría</label>
-        <select
-          id="book-category-filter"
-          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)]"
-        >
-          <option value="all">Todas las categorías ({categories.length})</option>
-          {categories.map((cat) => (
-            <option value={cat}>{cat}</option>
-          ))}
-        </select>
-        <span id="books-result-count" class="text-xs font-medium text-[var(--ink-muted)]">
-          Mostrando {books.length} de {books.length} libros
-        </span>
+      <div class="mt-4 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="w-full sm:max-w-sm">
+          <label
+            for="book-category-filter"
+            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
+          >
+            Categoría
+          </label>
+          <div class="relative">
+            <select
+              id="book-category-filter"
+              class="w-full cursor-pointer appearance-none truncate rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pr-9 pl-3 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]/60"
+            >
+              <option value="all">Todas las categorías ({categories.length})</option>
+              {categories.map((cat) => (
+                <option value={cat}>{cat}</option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+              class="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 sm:justify-end sm:pb-1.5">
+          <span
+            id="books-result-count"
+            aria-live="polite"
+            class="text-xs font-medium text-[var(--ink-muted)]"
+          >
+            Mostrando <strong id="books-visible-count" class="font-semibold text-[var(--ink)]">{books.length}</strong> de {books.length} libros
+          </span>
+          <button
+            type="button"
+            id="books-reset-filters"
+            class="hidden cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+          >
+            Limpiar filtros
+          </button>
+        </div>
       </div>
     </div>
 
@@ -150,20 +234,31 @@ const counts = {
       })}
     </div>
 
-    <p
+    <div
       id="books-empty-state"
-      class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center text-sm text-[var(--ink-muted)]"
+      class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center"
     >
-      No hay libros que coincidan con los filtros seleccionados.
-    </p>
+      <p class="text-sm text-[var(--ink-muted)]">
+        No hay libros que coincidan con los filtros seleccionados.
+      </p>
+      <button
+        type="button"
+        id="books-empty-reset"
+        class="mt-3 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+      >
+        Restablecer filtros
+      </button>
+    </div>
   </section>
 
   <script is:inline>
     (() => {
       const statusButtons = Array.from(document.querySelectorAll('[data-status-filter]'));
-      const languageSelect = document.getElementById('book-language-filter');
+      const languageButtons = Array.from(document.querySelectorAll('[data-language-filter]'));
       const categorySelect = document.getElementById('book-category-filter');
-      const resultCount = document.getElementById('books-result-count');
+      const visibleCountEl = document.getElementById('books-visible-count');
+      const resetButton = document.getElementById('books-reset-filters');
+      const emptyResetButton = document.getElementById('books-empty-reset');
       const emptyState = document.getElementById('books-empty-state');
       const sections = Array.from(document.querySelectorAll('[data-category-section]'));
       const cards = Array.from(document.querySelectorAll('[data-book-card]'));
@@ -174,16 +269,16 @@ const counts = {
       let activeLanguage = 'all';
       let activeCategory = 'all';
 
-      const syncButtonStyles = () => {
-        statusButtons.forEach((btn) => {
-          const selected = btn.getAttribute('data-status-filter') === activeStatus;
+      const syncSegmentedButtons = (buttons, attr, activeValue) => {
+        buttons.forEach((btn) => {
+          const selected = btn.getAttribute(attr) === activeValue;
           btn.setAttribute('aria-pressed', String(selected));
-          btn.classList.toggle('border-[var(--accent)]', selected);
           btn.classList.toggle('bg-[var(--accent-soft)]', selected);
           btn.classList.toggle('text-[var(--accent)]', selected);
-          btn.classList.toggle('border-[var(--border)]', !selected);
-          btn.classList.toggle('bg-[var(--surface)]', !selected);
+          btn.classList.toggle('ring-1', selected);
+          btn.classList.toggle('ring-[var(--accent)]/30', selected);
           btn.classList.toggle('text-[var(--ink-muted)]', !selected);
+          btn.classList.toggle('hover:text-[var(--ink)]', !selected);
         });
       };
 
@@ -191,6 +286,7 @@ const counts = {
         let visibleTotal = 0;
         let visibleSections = 0;
         const hasBookFilters = activeStatus !== 'all' || activeLanguage !== 'all';
+        const hasAnyFilter = hasBookFilters || activeCategory !== 'all';
 
         sections.forEach((section) => {
           const sectionCat = section.getAttribute('data-category-section');
@@ -222,13 +318,27 @@ const counts = {
           if (countEl) countEl.textContent = String(sectionVisible);
         });
 
-        if (resultCount) {
-          resultCount.textContent = `Mostrando ${visibleTotal} de ${cards.length} libros`;
+        if (visibleCountEl) {
+          visibleCountEl.textContent = String(visibleTotal);
+        }
+        if (resetButton) {
+          resetButton.classList.toggle('hidden', !hasAnyFilter);
         }
         if (emptyState) {
           emptyState.classList.toggle('hidden', visibleSections > 0);
         }
-        syncButtonStyles();
+        syncSegmentedButtons(statusButtons, 'data-status-filter', activeStatus);
+        syncSegmentedButtons(languageButtons, 'data-language-filter', activeLanguage);
+      };
+
+      const resetFilters = () => {
+        activeStatus = 'all';
+        activeLanguage = 'all';
+        activeCategory = 'all';
+        if (categorySelect) {
+          categorySelect.value = 'all';
+        }
+        applyFilters();
       };
 
       statusButtons.forEach((btn) => {
@@ -238,15 +348,20 @@ const counts = {
         });
       });
 
-      languageSelect?.addEventListener('change', (e) => {
-        activeLanguage = e.target.value || 'all';
-        applyFilters();
+      languageButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLanguage = btn.getAttribute('data-language-filter') || 'all';
+          applyFilters();
+        });
       });
 
       categorySelect?.addEventListener('change', (e) => {
         activeCategory = e.target.value || 'all';
         applyFilters();
       });
+
+      resetButton?.addEventListener('click', resetFilters);
+      emptyResetButton?.addEventListener('click', resetFilters);
     })();
   </script>
 </BaseLayout>
