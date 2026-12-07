@@ -178,6 +178,26 @@
   rating: null
   topPick: false
 
+- id: la-hostia-que-viene
+  title: La hostIA que viene
+  author: Jon Hernández
+  url: https://www.planetadelibros.com/libro-la-hostia-que-viene-jon-hernandez/449335
+  category: IA
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: esto-no-es-inteligencia
+  title: "Esto no es inteligencia: Una nueva filosofía de la IA"
+  author: Luciano Floridi
+  url: https://www.casadellibro.com/libro-esto-no-es-inteligencia/9788413617954/14987747
+  category: IA
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
 - id: this-is-lean
   title: "This is Lean: Resolving the efficiency paradox"
   author: Nickas Modig
@@ -408,6 +428,26 @@
   rating: null
   topPick: false
 
+- id: escapar-del-capitalismo
+  title: "Escapar del capitalismo: Una intervención"
+  author: Clara E. Mattei
+  url: https://www.goodreads.com/book/show/235992545-escape-from-capitalism
+  category: Historia, economía y finanzas, política
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: capital-e-ideologia
+  title: Capital e ideología
+  author: Claire Alet y Benjamin Adam
+  url: https://www.goodreads.com/book/show/208516464-capital-ideology
+  category: Historia, economía y finanzas, política
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
 - id: here-comes-the-sun
   title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
   author: Bill McKibben
@@ -552,6 +592,16 @@
   title: Cómo no matar tus plantas
   author: Veronica Peerless
   url: https://www.goodreads.com/book/show/33346824-how-not-to-kill-your-houseplant
+  category: Varios
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: abajo-el-sistema
+  title: Abajo el sistema
+  author: Serj Tankian
+  url: https://www.goodreads.com/book/show/199844040-down-with-the-system
   category: Varios
   language: es
   status: pending
