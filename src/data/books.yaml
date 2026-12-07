@@ -2,7 +2,7 @@
   title: The pragmatic programmer 20th Ann
   author: Andy Hunt y David Thomas
   url: https://www.goodreads.com/book/show/60633459-the-pragmatic-programmer-20th-anniversary-edition-your-journey-to-maste
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
   status: finished
   rating: 5
   topPick: true
@@ -11,7 +11,7 @@
   title: Modern software engineering
   author: David Farley
   url: https://www.goodreads.com/book/show/57345270-modern-software-engineering
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
   status: finished
   rating: 4
   topPick: false
@@ -20,7 +20,7 @@
   title: Get your hands dirty on clean architecture 2nd Ed
   author: Tom Hombergs
   url: https://leanpub.com/get-your-hands-dirty-on-clean-architecture/
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
   status: finished
   rating: 4
   topPick: false
@@ -29,17 +29,35 @@
   title: A philosophy of software design
   author: John Ousterhout
   url: https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
   status: finished
   rating: 4
   topPick: false
+
+- id: ddd-distilled
+  title: Domain-driven design distilled
+  author: Vaughn Vernon
+  url: https://www.goodreads.com/book/show/28602719-domain-driven-design-distilled
+  category: Ingeniería del software
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: effective-java
+  title: Effective Java 3rd Ed
+  author: Joshua Bloch
+  url: https://www.goodreads.com/book/show/105099.Effective_Java_
+  category: Ingeniería del software
+  status: pending
+  rating: 5
+  topPick: true
 
 - id: tidy-first
   title: Tidy first?
   author: Kent Beck
   url: https://www.goodreads.com/book/show/171691901-tidy-first
-  category: Ingeniería, arquitectura y buenas prácticas
-  status: reading
+  category: Ingeniería del software
+  status: pending
   rating: null
   topPick: false
 
@@ -47,7 +65,7 @@
   title: Refactoring 2nd Ed
   author: Martin Fowler
   url: https://www.refactoring.com/
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
   status: pending
   rating: null
   topPick: false
@@ -56,7 +74,61 @@
   title: Staff engineer
   author: Will Larson y Tanya Reilly
   url: https://www.goodreads.com/book/show/56481725-staff-engineer
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: atomic-kotlin
+  title: Atomic Kotlin
+  author: Bruce Eckel y Svetlana Isakova
+  url: https://leanpub.com/AtomicKotlin
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: effective-kotlin
+  title: Effective Kotlin 2nd Ed
+  author: Marcin Moskala
+  url: https://leanpub.com/effectivekotlin
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: ppp-ddd
+  title: Patterns, principles and practices of domain-driven design
+  author: Scott Millett y Nick Tune
+  url: https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: kafka-definitive-guide
+  title: "Kafka: The definitive guide 2nd Ed"
+  author: Gwen Shapira y más
+  url: https://www.goodreads.com/book/show/61215962-kafka
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: designing-data-intensive
+  title: Designing data-intensive applications
+  author: Martin Kleppmann
+  url: https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications
+  category: Ingeniería del software
+  status: pending
+  rating: null
+  topPick: false
+
+- id: patterns-distributed-systems
+  title: Patterns of distributed systems
+  author: Unmesh Joshi
+  url: https://www.goodreads.com/book/show/123018982-patterns-of-distributed-systems-addison-wesley-signature-series
+  category: Ingeniería del software
   status: pending
   rating: null
   topPick: false
@@ -77,51 +149,6 @@
   category: IA
   status: finished
   rating: 4
-  topPick: false
-
-- id: effective-java
-  title: Effective Java 3rd Ed
-  author: Joshua Bloch
-  url: https://www.goodreads.com/book/show/105099.Effective_Java_
-  category: Java y Kotlin
-  status: reading
-  rating: 5
-  topPick: true
-
-- id: atomic-kotlin
-  title: Atomic Kotlin
-  author: Bruce Eckel y Svetlana Isakova
-  url: https://leanpub.com/AtomicKotlin
-  category: Java y Kotlin
-  status: reading
-  rating: null
-  topPick: false
-
-- id: effective-kotlin
-  title: Effective Kotlin 2nd Ed
-  author: Marcin Moskala
-  url: https://leanpub.com/effectivekotlin
-  category: Java y Kotlin
-  status: reading
-  rating: null
-  topPick: false
-
-- id: ddd-distilled
-  title: Domain-driven design distilled
-  author: Vaughn Vernon
-  url: https://www.goodreads.com/book/show/28602719-domain-driven-design-distilled
-  category: Domain-driven design
-  status: finished
-  rating: 4
-  topPick: false
-
-- id: ppp-ddd
-  title: Patterns, principles and practices of domain-driven design
-  author: Scott Millett y Nick Tune
-  url: https://www.goodreads.com/book/show/25531393-patterns-principles-and-practices-of-domain-driven-design
-  category: Domain-driven design
-  status: pending
-  rating: null
   topPick: false
 
 - id: this-is-lean
@@ -147,7 +174,7 @@
   author: Kent Beck y Cynthia Andres
   url: https://www.goodreads.com/book/show/67833.Extreme_Programming_Explained
   category: Agile, XP, Lean
-  status: reading
+  status: pending
   rating: null
   topPick: false
 
@@ -250,33 +277,6 @@
   rating: null
   topPick: false
 
-- id: kafka-definitive-guide
-  title: "Kafka: The definitive guide 2nd Ed"
-  author: Gwen Shapira y más
-  url: https://www.goodreads.com/book/show/61215962-kafka
-  category: Tecnologías
-  status: pending
-  rating: null
-  topPick: false
-
-- id: designing-data-intensive
-  title: Designing data-intensive applications
-  author: Martin Kleppmann
-  url: https://www.goodreads.com/book/show/23463279-designing-data-intensive-applications
-  category: Tecnologías
-  status: pending
-  rating: null
-  topPick: false
-
-- id: patterns-distributed-systems
-  title: Patterns of distributed systems
-  author: Unmesh Joshi
-  url: https://www.goodreads.com/book/show/123018982-patterns-of-distributed-systems-addison-wesley-signature-series
-  category: Tecnologías
-  status: pending
-  rating: null
-  topPick: false
-
 - id: utopia-para-realistas
   title: Utopía para realistas
   author: Rutger Bregman
@@ -318,7 +318,7 @@
   author: Ellen Meiksins Wood
   url: https://www.goodreads.com/book/show/57667005-el-origen-del-capitalismo-una-mirada-de-largo-plazo
   category: Historia, economía y finanzas, política
-  status: reading
+  status: pending
   rating: null
   topPick: false
 
@@ -390,7 +390,7 @@
   author: David Spiegelhalter
   url: https://www.goodreads.com/book/show/43722897-the-art-of-statistics
   category: Varios
-  status: reading
+  status: pending
   rating: null
   topPick: false
 

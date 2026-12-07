@@ -6,7 +6,24 @@ import BookCard from '../components/BookCard.astro';
 const bookEntries = await getCollection('books');
 const books = bookEntries.map((b) => b.data);
 
-const categories = Array.from(new Set(books.map((b) => b.category)));
+const DEFINED_CATEGORIES = [
+  'Ingeniería del software',
+  'IA',
+  'Agile, XP, Lean',
+  'Management y psicología',
+  'Historia, economía y finanzas, política',
+  'Energía',
+  'Novelas',
+  'Varios',
+];
+
+const bookCategories = Array.from(new Set(books.map((b) => b.category)));
+const extraCategories = bookCategories.filter((c) => !DEFINED_CATEGORIES.includes(c));
+const categories = [
+  ...DEFINED_CATEGORIES.filter((c) => c !== 'Varios'),
+  ...extraCategories,
+  'Varios',
+];
 const topBooks = books.filter((b) => b.topPick);
 
 const counts = {
@@ -152,11 +169,17 @@ const counts = {
                 {categoryBooks.length}
               </span>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {categoryBooks.map((book) => (
-                <BookCard book={book} />
-              ))}
-            </div>
+            {categoryBooks.length > 0 ? (
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {categoryBooks.map((book) => (
+                  <BookCard book={book} />
+                ))}
+              </div>
+            ) : (
+              <p class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-center text-sm text-[var(--ink-muted)]">
+                Próximamente añadiré libros a esta sección.
+              </p>
+            )}
           </section>
         );
       })}
@@ -208,16 +231,18 @@ const counts = {
 
       const applyFilters = () => {
         let visibleTotal = 0;
+        let visibleSections = 0;
+        const hasBookFilters = activeStatus !== 'all' || onlyTop;
 
         sections.forEach((section) => {
           const sectionCat = section.getAttribute('data-category-section');
           const sectionCards = Array.from(section.querySelectorAll('[data-book-card]'));
+          const matchesCategory = activeCategory === 'all' || sectionCat === activeCategory;
           let sectionVisible = 0;
 
           sectionCards.forEach((card) => {
             const matchesStatus =
               activeStatus === 'all' || card.getAttribute('data-status') === activeStatus;
-            const matchesCategory = activeCategory === 'all' || sectionCat === activeCategory;
             const matchesTop = !onlyTop || card.getAttribute('data-top') === 'true';
 
             const show = matchesStatus && matchesCategory && matchesTop;
@@ -228,7 +253,12 @@ const counts = {
             }
           });
 
-          section.classList.toggle('hidden', sectionVisible === 0);
+          const showSection =
+            sectionVisible > 0 || (sectionCards.length === 0 && matchesCategory && !hasBookFilters);
+          section.classList.toggle('hidden', !showSection);
+          if (showSection) {
+            visibleSections += 1;
+          }
           const countEl = section.querySelector('[data-category-count]');
           if (countEl) countEl.textContent = String(sectionVisible);
         });
@@ -237,7 +267,7 @@ const counts = {
           resultCount.textContent = `Mostrando ${visibleTotal} de ${cards.length} libros`;
         }
         if (emptyState) {
-          emptyState.classList.toggle('hidden', visibleTotal > 0);
+          emptyState.classList.toggle('hidden', visibleSections > 0);
         }
         syncButtonStyles();
       };
