@@ -181,7 +181,7 @@
 - id: la-hostia-que-viene
   title: La hostIA que viene
   author: Jon Hernández
-  url: https://www.planetadelibros.com/libro-la-hostia-que-viene-jon-hernandez/449335
+  url: https://www.goodreads.com/book/show/249598416-la-hostia-que-viene
   category: IA
   language: es
   status: pending
@@ -191,7 +191,7 @@
 - id: esto-no-es-inteligencia
   title: "Esto no es inteligencia: Una nueva filosofía de la IA"
   author: Luciano Floridi
-  url: https://www.casadellibro.com/libro-esto-no-es-inteligencia/9788413617954/14987747
+  url: https://www.goodreads.com/book/show/256026900-esto-no-es-inteligencia
   category: IA
   language: es
   status: pending
@@ -394,8 +394,18 @@
   url: https://www.goodreads.com/book/show/57667005-el-origen-del-capitalismo-una-mirada-de-largo-plazo
   category: Historia, economía y finanzas, política
   language: es
-  status: pending
-  rating: null
+  status: finished
+  rating: 3
+  topPick: false
+
+- id: futuro-de-europa
+  title: "El futuro de Europa: Cómo decrecer para una reindustrialización urgente"
+  author: Antonio Turiel
+  url: https://www.goodreads.com/book/show/218169167-el-futuro-de-europa
+  category: Historia, economía y finanzas, política
+  language: es
+  status: finished
+  rating: 3
   topPick: false
 
 - id: historia-espana-escepticos
@@ -418,20 +428,10 @@
   rating: null
   topPick: false
 
-- id: futuro-de-europa
-  title: "El futuro de Europa: Cómo decrecer para una reindustrialización urgente"
-  author: Antonio Turiel
-  url: https://www.goodreads.com/book/show/218169167-el-futuro-de-europa
-  category: Historia, economía y finanzas, política
-  language: es
-  status: pending
-  rating: null
-  topPick: false
-
 - id: escapar-del-capitalismo
   title: "Escapar del capitalismo: Una intervención"
   author: Clara E. Mattei
-  url: https://www.goodreads.com/book/show/235992545-escape-from-capitalism
+  url: https://www.goodreads.com/book/show/255408398-escapar-del-capitalismo
   category: Historia, economía y finanzas, política
   language: es
   status: pending
@@ -441,7 +441,7 @@
 - id: capital-e-ideologia
   title: Capital e ideología
   author: Claire Alet y Benjamin Adam
-  url: https://www.goodreads.com/book/show/208516464-capital-ideology
+  url: https://www.goodreads.com/book/show/198172504-capital-e-ideolog-a-en-c-mic
   category: Historia, economía y finanzas, política
   language: es
   status: pending
@@ -451,7 +451,7 @@
 - id: here-comes-the-sun
   title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
   author: Bill McKibben
-  url: https://www.goodreads.com/book/show/223736247-here-comes-the-sun
+  url: https://www.goodreads.com/book/show/255405302-here-comes-the-sun-aqu-llega-el-sol
   category: Energía
   language: es
   status: reading
@@ -471,7 +471,7 @@
 - id: el-cantar-del-profeta
   title: El cantar del profeta
   author: Paul Lynch
-  url: https://www.goodreads.com/book/show/195492969-prophet-song
+  url: https://www.goodreads.com/book/show/216146356-el-cantar-del-profeta
   category: Novelas
   language: es
   status: pending
@@ -551,7 +551,7 @@
 - id: good-strategy-bad-strategy
   title: Buena estrategia, mala estrategia
   author: Richard P. Rumelt
-  url: https://www.goodreads.com/book/show/11721966-good-strategy-bad-strategy
+  url: https://www.goodreads.com/book/show/205869220-buena-estrategia-mala-estrategia
   category: Varios
   language: es
   status: pending
@@ -591,7 +591,7 @@
 - id: como-no-matar-tus-plantas
   title: Cómo no matar tus plantas
   author: Veronica Peerless
-  url: https://www.goodreads.com/book/show/33346824-how-not-to-kill-your-houseplant
+  url: https://www.goodreads.com/book/show/203141862-c-mo-no-matar-tus-plantas-plantas-nueva-edici-n
   category: Varios
   language: es
   status: pending
@@ -601,7 +601,7 @@
 - id: abajo-el-sistema
   title: Abajo el sistema
   author: Serj Tankian
-  url: https://www.goodreads.com/book/show/199844040-down-with-the-system
+  url: https://www.goodreads.com/book/show/262091570-abajo-el-sistema
   category: Varios
   language: es
   status: pending
