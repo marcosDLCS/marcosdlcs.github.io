@@ -313,19 +313,19 @@
   rating: 3
   topPick: false
 
-- id: origen-del-capitalismo
-  title: El origen del capitalismo. Una mirada de largo plazo
-  author: Ellen Meiksins Wood
-  url: https://www.goodreads.com/book/show/57667005-el-origen-del-capitalismo-una-mirada-de-largo-plazo
-  category: Historia, economía y finanzas, política
-  status: pending
-  rating: null
-  topPick: false
-
 - id: neoliberalismo
   title: "Neoliberalismo: Una breve introducción"
   author: Manfred B. Steger y Ravi K. Roy
   url: https://www.goodreads.com/book/show/60041272-neoliberalismo
+  category: Historia, economía y finanzas, política
+  status: finished
+  rating: 3
+  topPick: false
+
+- id: origen-del-capitalismo
+  title: El origen del capitalismo. Una mirada de largo plazo
+  author: Ellen Meiksins Wood
+  url: https://www.goodreads.com/book/show/57667005-el-origen-del-capitalismo-una-mirada-de-largo-plazo
   category: Historia, economía y finanzas, política
   status: pending
   rating: null
@@ -390,8 +390,8 @@
   author: David Spiegelhalter
   url: https://www.goodreads.com/book/show/43722897-the-art-of-statistics
   category: Varios
-  status: pending
-  rating: null
+  status: finished
+  rating: 3
   topPick: false
 
 - id: mundo-sin-fin
