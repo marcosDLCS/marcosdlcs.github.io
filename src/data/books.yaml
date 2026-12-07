@@ -168,6 +168,16 @@
   rating: 4
   topPick: false
 
+- id: teoria-critica-inteligencia-artificial
+  title: Una teoría crítica de la inteligencia artificial
+  author: Daniel Innerarity
+  url: https://www.goodreads.com/book/show/223219005-una-teor-a-critica-de-la-inteligencia-artificial
+  category: IA
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
 - id: this-is-lean
   title: "This is Lean: Resolving the efficiency paradox"
   author: Nickas Modig
@@ -398,6 +408,36 @@
   rating: null
   topPick: false
 
+- id: aqui-llega-el-sol
+  title: Aquí llega el sol
+  author: Bill McKibben
+  url: https://www.goodreads.com/book/show/223736247-here-comes-the-sun
+  category: Energía
+  language: es
+  status: reading
+  rating: null
+  topPick: false
+
+- id: sinsonte
+  title: Sinsonte
+  author: Walter Tevis
+  url: https://www.goodreads.com/book/show/59729614-sinsonte
+  category: Novelas
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: el-cantar-del-profeta
+  title: El cantar del profeta
+  author: Paul Lynch
+  url: https://www.goodreads.com/book/show/195492969-prophet-song
+  category: Novelas
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
 - id: pensar-en-sistemas
   title: Pensar en sistemas
   author: Donella H. Meadows
@@ -438,6 +478,16 @@
   rating: 3
   topPick: false
 
+- id: gran-guia-visual-del-cosmos
+  title: Gran guía visual del cosmos
+  author: Toshifumi Futamase y Toshihiro Nakamura
+  url: https://www.goodreads.com/book/show/62673374-gran-gu-a-visual-del-cosmos
+  category: Varios
+  language: es
+  status: reading
+  rating: null
+  topPick: false
+
 - id: mundo-sin-fin
   title: El mundo sin fin
   author: Jancovici
@@ -459,11 +509,11 @@
   topPick: false
 
 - id: good-strategy-bad-strategy
-  title: "Good strategy, bad strategy: The difference and why it matters"
+  title: Buena estrategia, mala estrategia
   author: Richard P. Rumelt
   url: https://www.goodreads.com/book/show/11721966-good-strategy-bad-strategy
   category: Varios
-  language: en
+  language: es
   status: pending
   rating: null
   topPick: false
@@ -482,6 +532,26 @@
   title: Despertares
   author: Oliver Sacks
   url: https://www.goodreads.com/book/show/80051.Despertares
+  category: Varios
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: en-busca-del-grafo-perdido
+  title: En busca del grafo perdido
+  author: Clara Grima
+  url: https://www.goodreads.com/book/show/59776447-en-busca-del-grafo-perdido
+  category: Varios
+  language: es
+  status: pending
+  rating: null
+  topPick: false
+
+- id: como-no-matar-tus-plantas
+  title: Cómo no matar tus plantas
+  author: Veronica Peerless
+  url: https://www.goodreads.com/book/show/33346824-how-not-to-kill-your-houseplant
   category: Varios
   language: es
   status: pending
