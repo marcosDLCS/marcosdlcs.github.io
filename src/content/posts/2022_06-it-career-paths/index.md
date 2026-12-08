@@ -1,11 +1,12 @@
 ---
 title: "Conoce los distintos caminos del sector IT"
 description: "El sector tecnológico tiene múltiples bifurcaciones y áreas de desarrollo y en este artículo te contamos en qué consisten algunas de ellas y qué herramientas deberías aprender."
-tags: [ "technology", "career", "spanish" ]
+tags: [ "technology", "career" ]
 date: 2022-06-30
 categories:
   - "technology"
 slug: "2022-06-it-career-paths"
+language: "es"
 draft: false
 ---
 

@@ -1,13 +1,14 @@
 ---
 title: "El problema de la 'deuda técnica'"
 description: "Tras unos cuantos años en el sector puedo decir que uno de los conceptos que siempre te acompaña es el de la deuda técnica. La pregunta que me hago siempre es: ¿sabemos realmente lo que ES y cómo identificarla?"
-tags: [ "technology", "management", "spanish" ]
+tags: [ "technology", "management" ]
 lastmod: 2026-01-04
 date: 2024-01-31
 categories:
   - "technology"
   - "management"
 slug: "2024-01-tech-debt"
+language: "es"
 draft: false
 ---
 

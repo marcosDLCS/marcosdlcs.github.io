@@ -47,12 +47,13 @@ const title = slugBody
 const template = `---
 title: "${title}"
 description: "Resumen breve del artículo."
-tags: ["technology", "spanish"]
+tags: ["technology"]
 date: ${isoDate}
 lastmod: ${isoDate}
 categories:
   - "technology"
 slug: "${fullSlug}"
+language: "es"
 draft: true
 ---
 

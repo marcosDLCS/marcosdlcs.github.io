@@ -78,6 +78,7 @@ Supported frontmatter fields in `src/content/posts/<folder>/index.md`:
 | `date` | `YYYY-MM-DD` | Yes | Publication date |
 | `lastmod` | `YYYY-MM-DD` | No | Last updated date |
 | `slug` | `string` | Yes | URL slug served at `/posts/<slug>/` |
+| `language` | `'es' \| 'en'` | No | Article language (defaults to `'es'`); shown as a flag on post cards |
 | `tags` | `string[]` | No | Tag pills (`/tags/<tag>/`) |
 | `categories` | `string[]` | No | Category pills (`/categories/<category>/`) |
 | `draft` | `boolean` | No | Set `true` to exclude from production builds |

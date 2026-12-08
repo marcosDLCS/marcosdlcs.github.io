@@ -1,12 +1,13 @@
 ---
 title: "No te olvides de la documentación (III)"
 description: "Finalizamos la saga de entradas con algunos consejos para documentar mejor y para que el hecho de compartir información no vuelva a ser un inconveniente en tu organización o en tu día a día."
-tags: [ "technology", "spanish" ]
+tags: [ "technology" ]
 lastmod: 2026-01-04
 date: 2026-01-04
 categories:
   - "technology"
 slug: "2026-01-documentation-iii"
+language: "es"
 series: "No te olvides de la documentación"
 seriesOrder: 3
 draft: false

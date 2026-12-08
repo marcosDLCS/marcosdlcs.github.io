@@ -1,4 +1,5 @@
 ---
+import LanguageFlag from './LanguageFlag.astro';
 import { formatDateEs, type PostEntry } from '../utils/posts';
 import { formatReadingTimeEs } from '../utils/readingTime';
 
@@ -9,20 +10,27 @@ interface Props {
 
 const { post, headingLevel = 'h2' } = Astro.props;
 const HeadingTag = headingLevel;
-const { title, description, date, slug, tags, series, seriesOrder } = post.data;
+const { title, description, date, slug, language, tags, series, seriesOrder } = post.data;
 const readingTime = formatReadingTimeEs(post.body);
+const languageLabel = language === 'es' ? 'Español' : 'Inglés';
 ---
 
 <article class="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-sm">
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--ink-muted)]">
-    <time datetime={date.toISOString()}>{formatDateEs(date)}</time>
-    <span aria-hidden="true">·</span>
-    <span>{readingTime}</span>
-    {series && seriesOrder && (
-      <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-        {series} · Parte {seriesOrder}
-      </span>
-    )}
+  <div class="flex items-start justify-between gap-3 text-xs font-medium text-[var(--ink-muted)]">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <time datetime={date.toISOString()}>{formatDateEs(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime}</span>
+      {series && seriesOrder && (
+        <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+          {series} · Parte {seriesOrder}
+        </span>
+      )}
+    </div>
+    <span title={`Idioma: ${languageLabel}`} class="inline-flex shrink-0 items-center pt-0.5">
+      <span class="sr-only">Idioma: {languageLabel}</span>
+      <LanguageFlag language={language} />
+    </span>
   </div>
   <HeadingTag class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
     <a href={`/posts/${slug}/`} class="rounded-sm">

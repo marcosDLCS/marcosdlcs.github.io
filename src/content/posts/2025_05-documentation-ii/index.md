@@ -1,12 +1,13 @@
 ---
 title: "No te olvides de la documentación (II)"
 description: "Continuamos desmitificando la documentación de software. En esta segunda parte exploramos qué significa realmente documentar, analizamos sus diversos tipos y cuestionamos los mitos que nos han llevado a rechazarla sistemáticamente."
-tags: [ "technology", "spanish" ]
+tags: [ "technology" ]
 lastmod: 2026-01-04
 date: 2025-05-11
 categories:
   - "technology"
 slug: "2025-05-documentation-ii"
+language: "es"
 series: "No te olvides de la documentación"
 seriesOrder: 2
 draft: false

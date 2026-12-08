@@ -1,12 +1,13 @@
 ---
 title: "No te olvides de la documentación (I)"
 description: "Probablemente la palabra 'documentación' te cause escalofríos y te recuerde momentos tediosos que se interpusieron en tu camino a la felicidad. Esta serie de entradas son una oda a la buena documentación y una excusa para descubrir por qué la detestamos."
-tags: [ "technology", "spanish" ]
+tags: [ "technology" ]
 lastmod: 2026-01-04
 date: 2024-04-27
 categories:
   - "technology"
 slug: "2024-04-documentation-i"
+language: "es"
 series: "No te olvides de la documentación"
 seriesOrder: 1
 draft: false
