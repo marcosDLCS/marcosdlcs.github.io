@@ -95,11 +95,15 @@ Add or update books directly in [`src/data/books.yaml`](src/data/books.yaml):
   title: Book Title
   author: Author Name
   url: https://www.goodreads.com/...
-  category: Ingeniería, arquitectura y buenas prácticas
+  category: Ingeniería del software
+  language: es       # es | en
   status: finished   # finished | reading | pending
   rating: 5          # 1..5 or null
   topPick: true      # highlights in Top 5 estrellas
 ```
+
+> [!IMPORTANT]
+> Whenever adding or updating a book in `src/data/books.yaml`, always verify that the Goodreads `url` is valid, resolves to the exact book, and points specifically to the edition matching the entry's `language` field (`es` → Spanish edition, `en` → English edition) rather than the default or original-language edition.
 
 ---
 

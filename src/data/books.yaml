@@ -288,6 +288,16 @@
   rating: 3
   topPick: false
 
+- id: la-espiral-de-la-razon
+  title: "La espiral de la razón: Las trampas y los mecanismos de las falsas creencias"
+  author: Dan Ariely
+  url: https://www.goodreads.com/book/show/230141525-la-espiral-de-la-raz-n
+  category: Management y psicología
+  language: es
+  status: finished
+  rating: 3
+  topPick: false
+
 - id: give-and-take
   title: Give and take
   author: Adam M. Grant
@@ -362,6 +372,26 @@
   title: Al menos tienes trabajo
   author: Naiara Puertas
   url: https://www.goodreads.com/book/show/49656893-al-menos-tienes-trabajo
+  category: Historia, economía y finanzas, política
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: sindrome-1933
+  title: Síndrome 1933
+  author: Siegmund Ginzberg
+  url: https://www.goodreads.com/book/show/220077593-s-ndrome-1933
+  category: Historia, economía y finanzas, política
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: regreso-al-pasado
+  title: "Regreso al pasado: Herramientas para tiempos autoritarios"
+  author: Varios autores
+  url: https://www.goodreads.com/book/show/245597246-regreso-al-pasado
   category: Historia, economía y finanzas, política
   language: es
   status: finished
@@ -448,6 +478,26 @@
   rating: null
   topPick: false
 
+- id: energy-fakes
+  title: "Energy fakes: Mitos y bulos sobre la transición energética"
+  author: Pedro Fresco
+  url: https://www.goodreads.com/book/show/205687590-energy-fakes
+  category: Energía
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: el-arte-de-impulsar-el-cambio
+  title: "El arte de impulsar el cambio: Una visión optimista de la transición energética para tiempos inciertos"
+  author: Pedro Fresco
+  url: https://www.goodreads.com/book/show/245193170-el-arte-de-impulsar-el-cambio
+  category: Energía
+  language: es
+  status: finished
+  rating: 3
+  topPick: false
+
 - id: here-comes-the-sun
   title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
   author: Bill McKibben
@@ -456,6 +506,106 @@
   language: es
   status: reading
   rating: null
+  topPick: false
+
+- id: matar-a-un-ruisenor
+  title: Matar a un ruiseñor
+  author: Harper Lee
+  url: https://www.goodreads.com/book/show/25907431-matar-a-un-ruise-or
+  category: Novelas
+  language: es
+  status: finished
+  rating: 5
+  topPick: false
+
+- id: proyecto-hail-mary
+  title: Proyecto Hail Mary
+  author: Andy Weir
+  url: https://www.goodreads.com/book/show/57776601-proyecto-hail-mary
+  category: Novelas
+  language: es
+  status: finished
+  rating: 5
+  topPick: false
+
+- id: the-raven-scholar
+  title: The Raven Scholar
+  author: Antonia Hodgson
+  url: https://www.goodreads.com/book/show/247152324-the-raven-scholar
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: el-imperio-final
+  title: "El imperio final (Nacidos de la bruma #1)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/123402624-el-imperio-final
+  category: Novelas
+  language: es
+  status: finished
+  rating: 5
+  topPick: false
+
+- id: el-pozo-de-la-ascension
+  title: "El pozo de la ascensión (Nacidos de la bruma #2)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/6568801-el-pozo-de-la-ascensi-n
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: el-heroe-de-las-eras
+  title: "El héroe de las eras (Nacidos de la bruma #3)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/17330108
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: aleacion-de-ley
+  title: "Aleación de ley (Nacidos de la bruma #4)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/15749863-aleaci-n-de-ley
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: sombras-de-identidad
+  title: "Sombras de identidad (Nacidos de la bruma #5)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/30323513-sombras-de-identidad
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: brazales-de-duelo
+  title: "Brazales de duelo (Nacidos de la bruma #6)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/34924331-brazales-de-duelo
+  category: Novelas
+  language: es
+  status: finished
+  rating: 3
+  topPick: false
+
+- id: el-metal-perdido
+  title: "El metal perdido (Nacidos de la bruma #7)"
+  author: Brandon Sanderson
+  url: https://www.goodreads.com/book/show/63236750-el-metal-perdido
+  category: Novelas
+  language: es
+  status: finished
+  rating: 4
   topPick: false
 
 - id: sinsonte
@@ -478,6 +628,16 @@
   rating: null
   topPick: false
 
+- id: el-infinito-placer-de-las-matematicas
+  title: El infinito placer de las matemáticas
+  author: Alessandro Maccarrone
+  url: https://www.goodreads.com/book/show/200557629-el-infinito-placer-de-las-matem-ticas
+  category: Varios
+  language: es
+  status: finished
+  rating: 5
+  topPick: false
+
 - id: pensar-en-sistemas
   title: Pensar en sistemas
   author: Donella H. Meadows
@@ -492,6 +652,16 @@
   title: Upgrade
   author: M. Quintana y D. Alayón
   url: https://www.goodreads.com/book/show/61211996
+  category: Varios
+  language: es
+  status: finished
+  rating: 4
+  topPick: false
+
+- id: con-algoritmos-y-a-lo-loco
+  title: "Con algoritmos y a lo loco: Porque no son tan malos como parecen"
+  author: Clara Grima
+  url: https://www.goodreads.com/book/show/252238625-con-algoritmos-y-a-lo-loco
   category: Varios
   language: es
   status: finished

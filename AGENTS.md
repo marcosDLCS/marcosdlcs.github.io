@@ -52,5 +52,6 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 ## 5. 🤖 Directives for Autonomous AI Agents
 
 - **✅ Pre-Commit Verification Gate:** Always run `npx astro check && npm run build && npm run test:audit` (`ASTRO_TELEMETRY_DISABLED=1` if sandboxed) and confirm zero errors/warnings and 100/100 Lighthouse scores before finalizing any change.
+- **📚 Goodreads Link & Language Verification:** Whenever adding or updating entries in `src/data/books.yaml`, always verify that every Goodreads `url` is valid, resolves to the right book, and points specifically to the edition in the exact matching `language` (`es` → Spanish edition, `en` → English edition) rather than the default/English edition.
 - **📝 Conventional Commits:** Use clear Conventional Commits (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`).
 - **📋 Backlog Synchronization:** Track future improvements in [`BACKLOG.md`](BACKLOG.md) under the 7 categories (`Features`, `Architecture`, `Cohesion`, `Security`, `Documentation`, `Simplicity`, `Design`; max **2 tasks per category**) and remove completed items from both the summary table and category section inside the same commit.
