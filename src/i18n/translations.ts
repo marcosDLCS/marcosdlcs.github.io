@@ -243,19 +243,19 @@ export const translations: Record<Locale, Translations> = {
       cards: [
         {
           emoji: '☕',
-          html: 'He desarrollado mi carrera con <strong class="text-[var(--ink)]">Java / Spring</strong> y ahora trabajo con lenguajes como <strong class="text-[var(--ink)]">Kotlin</strong> y tecnologías como Postgres, Kafka o Redis.',
-        },
-        {
-          emoji: '🧰',
-          html: 'La <strong class="text-[var(--ink)]">automatización, el CI/CD y el cloud</strong> me encantan; por ello me escucharás a menudo hablar de GitHub Actions, Sonar o proveedores como AWS.',
+          html: 'He desarrollado mi carrera con <strong class="text-[var(--ink)]">Java / Spring</strong> y actualmente trabajo con <strong class="text-[var(--ink)]">Kotlin</strong> junto a tecnologías como Postgres, Kafka o Redis.',
         },
         {
           emoji: '🦄',
-          html: 'Me gustan mucho los temas relacionados con <strong class="text-[var(--ink)]">arquitectura y buenas prácticas</strong>, así que no dudes en charlar conmigo sobre arquitecturas limpias, SOLID o DDD.',
+          html: 'Me encantan la <strong class="text-[var(--ink)]">arquitectura y la automatización</strong>: no dudes en charlar conmigo sobre arquitecturas limpias, SOLID, DDD, CI/CD, GitHub Actions o AWS.',
+        },
+        {
+          emoji: '🤖',
+          html: 'Exploro la <strong class="text-[var(--ink)]">IA y la ingeniería agéntica</strong> aplicadas al desarrollo, trabajando con <strong class="text-[var(--ink)]">Python, LLMs y flujos agénticos</strong> en mi día a día.',
         },
         {
           emoji: '🤯',
-          html: 'Soy un apasionado de la tecnología, aparte de <strong class="text-[var(--ink)]">ávido lector</strong> y profesional del sarcasmo.',
+          html: 'Más allá del código, soy un apasionado de la tecnología, un <strong class="text-[var(--ink)]">ávido lector</strong> de casi cualquier tema y un profesional del sarcasmo.',
         },
       ],
       exploreReadingClub: 'Explorar Club de lectura →',
@@ -466,19 +466,19 @@ export const translations: Record<Locale, Translations> = {
       cards: [
         {
           emoji: '☕',
-          html: 'I have built my career with <strong class="text-[var(--ink)]">Java / Spring</strong> and now work with languages like <strong class="text-[var(--ink)]">Kotlin</strong> and technologies such as Postgres, Kafka, and Redis.',
-        },
-        {
-          emoji: '🧰',
-          html: 'I love <strong class="text-[var(--ink)]">automation, CI/CD, and cloud</strong>; you will often hear me talking about GitHub Actions, Sonar, or cloud providers like AWS.',
+          html: 'I built my career with <strong class="text-[var(--ink)]">Java / Spring</strong> and currently work with <strong class="text-[var(--ink)]">Kotlin</strong> alongside technologies such as Postgres, Kafka, and Redis.',
         },
         {
           emoji: '🦄',
-          html: 'I am deeply interested in <strong class="text-[var(--ink)]">architecture and engineering best practices</strong>, so feel free to chat with me about clean architecture, SOLID, or DDD.',
+          html: 'I love <strong class="text-[var(--ink)]">architecture and automation</strong>, so feel free to chat with me about Clean Architecture, SOLID, DDD, CI/CD, GitHub Actions, or AWS.',
+        },
+        {
+          emoji: '🤖',
+          html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> applied to software delivery, working with <strong class="text-[var(--ink)]">Python, LLMs, and agentic workflows</strong> in my daily work.',
         },
         {
           emoji: '🤯',
-          html: 'I am passionate about technology, as well as an <strong class="text-[var(--ink)]">avid reader</strong> and a professional practitioner of sarcasm.',
+          html: 'Beyond code, I am passionate about technology, an <strong class="text-[var(--ink)]">avid reader</strong> on just about any topic, and a professional practitioner of sarcasm.',
         },
       ],
       exploreReadingClub: 'Explore Reading Club →',
