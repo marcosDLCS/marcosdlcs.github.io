@@ -251,7 +251,7 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           emoji: '🤖',
-          html: 'Exploro la <strong class="text-[var(--ink)]">IA y la ingeniería agéntica</strong> aplicadas al desarrollo, trabajando con <strong class="text-[var(--ink)]">Python, LLMs y flujos agénticos</strong> en mi día a día.',
+          html: 'Exploro la <strong class="text-[var(--ink)]">IA y la ingeniería agéntica</strong> en mi día a día usando <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM y agent harnesses</strong>.',
         },
         {
           emoji: '🤯',
@@ -474,7 +474,7 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           emoji: '🤖',
-          html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> applied to software delivery, working with <strong class="text-[var(--ink)]">Python, LLMs, and agentic workflows</strong> in my daily work.',
+          html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> in my daily work, building with <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM, and agent harnesses</strong>.',
         },
         {
           emoji: '🤯',
