@@ -1,0 +1,26 @@
+---
+import PostDetailPage from '../../../views/PostDetailPage.astro';
+import { getPublishedPosts, type PostEntry } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.data.slug },
+    props: {
+      post,
+      prevPost: posts[index + 1],
+      nextPost: posts[index - 1],
+    },
+  }));
+}
+
+interface Props {
+  post: PostEntry;
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+---
+
+<PostDetailPage post={post} prevPost={prevPost} nextPost={nextPost} locale="en" />

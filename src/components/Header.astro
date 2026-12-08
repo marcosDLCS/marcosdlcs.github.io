@@ -1,13 +1,23 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/cv/', label: 'CV' },
-  { href: '/posts/', label: 'Blog' },
-  { href: '/books/', label: 'Club de lectura' },
-  { href: '/mentoring/', label: 'Mentoría' },
+  { href: localizePath('/cv/', locale), label: t.nav.links.cv },
+  { href: localizePath('/posts/', locale), label: t.nav.links.blog },
+  { href: localizePath('/books/', locale), label: t.nav.links.books },
+  { href: localizePath('/mentoring/', locale), label: t.nav.links.mentoring },
 ];
 
 function isActive(href: string): boolean {
@@ -19,16 +29,16 @@ function isActive(href: string): boolean {
   data-pagefind-ignore
   class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md"
 >
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6">
     <a
-      href="/"
-      class="inline-flex items-center gap-2 font-mono text-base font-bold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+      href={localizePath('/', locale)}
+      class="inline-flex shrink-0 items-center gap-2 font-mono text-base font-bold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
     >
       <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
       <span>mdlcs.dev</span>
     </a>
 
-    <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex">
+    <nav aria-label={t.nav.mainLabel} class="hidden items-center gap-1 md:flex">
       {navLinks.map((link) => (
         <a
           href={link.href}
@@ -45,12 +55,12 @@ function isActive(href: string): boolean {
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <a
-        href="/search/"
+        href={localizePath('/search/', locale)}
         data-open-search
-        aria-label="Buscar en el blog"
-        title="Buscar (⌘K)"
+        aria-label={t.nav.searchAria}
+        title={t.nav.searchTitle}
         class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
       >
         <svg
@@ -67,20 +77,22 @@ function isActive(href: string): boolean {
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <span class="hidden sm:inline">Buscar</span>
+        <span class="hidden sm:inline">{t.nav.searchButton}</span>
         <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] sm:inline">
           ⌘K
         </kbd>
       </a>
 
-      <ThemeToggle />
+      <LanguageSwitcher locale={locale} />
+
+      <ThemeToggle locale={locale} />
 
       <button
         type="button"
         data-mobile-menu-btn
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label="Abrir menú de navegación"
+        aria-label={t.nav.openMobileMenu}
         class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] md:hidden"
       >
         <svg
@@ -104,7 +116,7 @@ function isActive(href: string): boolean {
 
   <nav
     id="mobile-nav"
-    aria-label="Menú móvil"
+    aria-label={t.nav.mobileLabel}
     class="hidden border-t border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 md:hidden"
   >
     <div class="flex flex-col gap-1">

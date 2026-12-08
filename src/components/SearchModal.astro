@@ -1,12 +1,25 @@
 ---
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 ---
 
 <div
   id="search-modal"
   role="dialog"
   aria-modal="true"
-  aria-label="Buscar en el blog"
+  aria-label={t.search.modalDialogLabel}
   data-pagefind-ignore
+  data-msg-initial={t.search.modalInitial}
+  data-msg-no-results={t.search.modalNoResultsTemplate}
+  data-msg-build-hint={t.search.modalBuildHint}
   class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
 >
   <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl">
@@ -28,15 +41,15 @@
       <input
         id="search-modal-input"
         type="search"
-        aria-label="Buscar artículos, libros o temas"
-        placeholder="Buscar artículos, libros o temas..."
+        aria-label={t.search.modalInputLabel}
+        placeholder={t.search.modalPlaceholder}
         autocomplete="off"
         class="w-full bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
       />
       <button
         type="button"
         data-search-close
-        aria-label="Cerrar búsqueda"
+        aria-label={t.search.modalCloseLabel}
         class="cursor-pointer rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
       >
         Esc
@@ -45,13 +58,15 @@
 
     <div id="search-modal-results" class="max-h-[60vh] overflow-y-auto p-3 text-sm">
       <p class="px-2 py-4 text-center text-xs text-[var(--ink-muted)]">
-        Escribe al menos 2 caracteres para buscar en todo el sitio.
+        {t.search.modalInitial}
       </p>
     </div>
 
     <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
-      <span>↑↓ navegar · ↵ abrir</span>
-      <a href="/search/" class="text-[var(--accent)] hover:underline">Búsqueda avanzada →</a>
+      <span>{t.search.modalKeyboardHint}</span>
+      <a href={localizePath('/search/', locale)} class="text-[var(--accent)] hover:underline">
+        {t.search.modalAdvancedLink}
+      </a>
     </div>
   </div>
 </div>
@@ -63,6 +78,10 @@
     const resultsBox = document.getElementById('search-modal-results');
     const closeBtn = modal?.querySelector('[data-search-close]');
     if (!modal || !input || !resultsBox || !closeBtn) return;
+
+    const msgInitial = modal.dataset.msgInitial || '';
+    const msgNoResults = modal.dataset.msgNoResults || '';
+    const msgBuildHint = modal.dataset.msgBuildHint || '';
 
     let pagefindPromise = null;
     let debounceTimer = null;
@@ -97,7 +116,7 @@
     const runQuery = async (query) => {
       const trimmed = query.trim();
       if (trimmed.length < 2) {
-        setMessage('Escribe al menos 2 caracteres para buscar en todo el sitio.');
+        setMessage(msgInitial);
         return;
       }
 
@@ -105,7 +124,8 @@
         const pf = await loadPagefind();
         const search = await pf.search(trimmed);
         if (!search.results.length) {
-          setMessage(`Sin resultados para «${trimmed.replace(/</g, '&lt;')}».`);
+          const escaped = trimmed.replace(/</g, '&lt;');
+          setMessage(msgNoResults.replace('{query}', escaped));
           return;
         }
         const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
@@ -126,7 +146,7 @@
         selectedIndex = 0;
         updateSelection();
       } catch {
-        setMessage('El índice de búsqueda se genera al ejecutar npm run build.');
+        setMessage(msgBuildHint);
       }
     };
 

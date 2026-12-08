@@ -1,9 +1,19 @@
 ---
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+
 const options = [
-  { value: 'light', label: 'Claro' },
-  { value: 'dark', label: 'Oscuro' },
-  { value: 'system', label: 'Sistema' },
-  { value: 'high-contrast', label: 'Alto contraste' },
+  { value: 'light', label: t.theme.light },
+  { value: 'dark', label: t.theme.dark },
+  { value: 'system', label: t.theme.system },
+  { value: 'high-contrast', label: t.theme.highContrast },
 ] as const;
 ---
 
@@ -14,8 +24,8 @@ const options = [
     aria-haspopup="menu"
     aria-expanded="false"
     aria-controls="theme-menu"
-    aria-label="Seleccionar tema"
-    title="Seleccionar tema"
+    aria-label={t.theme.selectTheme}
+    title={t.theme.selectTheme}
     class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
   >
     {/* Light (Sun) */}
@@ -104,7 +114,7 @@ const options = [
   <div
     id="theme-menu"
     role="menu"
-    aria-label="Opciones de tema"
+    aria-label={t.theme.menuLabel}
     class="absolute right-0 z-40 mt-2 hidden w-44 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-1.5 shadow-lg"
   >
     {options.map((option) => (

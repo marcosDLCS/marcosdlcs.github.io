@@ -1,23 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { collectTaxonomyCounts, getPublishedPosts } from '../../utils/posts';
-
-const posts = await getPublishedPosts();
-const categories = collectTaxonomyCounts(posts, 'categories');
+import CategoriesIndexPage from '../../views/CategoriesIndexPage.astro';
 ---
 
-<BaseLayout title="Categorías" description="Explora artículos por categoría.">
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">Categorías</h1>
-  </header>
-  <div class="flex flex-wrap gap-3">
-    {categories.map(({ name, count }) => (
-      <a
-        href={`/categories/${name}/`}
-        class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-      >
-        {name} <span class="text-[var(--ink-muted)]">({count})</span>
-      </a>
-    ))}
-  </div>
-</BaseLayout>
+<CategoriesIndexPage locale="es" />

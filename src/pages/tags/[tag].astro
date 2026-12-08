@@ -1,6 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import TagDetailPage from '../../views/TagDetailPage.astro';
 import { collectTaxonomyCounts, getPublishedPosts, type PostEntry } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -23,12 +22,4 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Etiqueta: #${tag}`} description={`Entradas etiquetadas con #${tag}.`}>
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Etiqueta</p>
-    <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">#{tag}</h1>
-  </header>
-  <div class="grid gap-5">
-    {posts.map((post) => <PostCard post={post} />)}
-  </div>
-</BaseLayout>
+<TagDetailPage tag={tag} posts={posts} locale="es" />

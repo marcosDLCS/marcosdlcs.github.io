@@ -6,6 +6,9 @@ import SEOHead from '../components/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
+import { LOCALE_META, type Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { getLocaleFromPath } from '../i18n/utils';
 
 interface Props {
   title?: string;
@@ -15,21 +18,30 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   tags?: string[];
+  locale?: Locale;
+  contentLang?: Locale;
 }
+
+const detectedLocale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.props.locale ?? detectedLocale;
+const t = getTranslations(locale);
 
 const {
   title = 'mdlcs.dev',
-  description = 'Blog personal sobre ingeniería de software, arquitectura, automatización y tecnología.',
+  description = t.site.defaultDescription,
   ogImage,
   type = 'website',
   publishedTime,
   modifiedTime,
   tags = [],
+  contentLang,
 } = Astro.props;
+
+const htmlLang = LOCALE_META[locale].htmlLang;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={htmlLang}>
   <head>
     <link rel="preload" as="font" type="font/woff2" href={jakarta400Url} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jakarta700Url} crossorigin />
@@ -41,6 +53,8 @@ const {
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       tags={tags}
+      locale={locale}
+      contentLang={contentLang}
     />
     <script is:inline>
       (() => {
@@ -94,13 +108,13 @@ const {
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--surface)] focus:shadow-lg"
     >
-      Saltar al contenido principal
+      {t.site.skipToContent}
     </a>
-    <Header />
+    <Header locale={locale} />
     <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <slot />
     </main>
-    <Footer />
-    <SearchModal />
+    <Footer locale={locale} />
+    <SearchModal locale={locale} />
   </body>
 </html>

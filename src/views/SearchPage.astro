@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<BaseLayout title={t.search.pageTitle} description={t.search.pageDescription} locale={locale}>
+  <section
+    id="page-search-root"
+    class="mx-auto max-w-2xl"
+    data-pagefind-ignore
+    data-msg-min-chars={t.search.minChars}
+    data-msg-no-results={t.search.noResultsTemplate}
+    data-msg-build-hint={t.search.buildHint}
+  >
+    <header class="mb-6 border-b border-[var(--border)] pb-5">
+      <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+        {t.search.pageTitle}
+      </h1>
+      <p class="mt-2 text-sm text-[var(--ink-muted)]">
+        {t.search.pageIntroPrefix}<kbd class="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs">⌘K</kbd>{t.search.pageIntroSuffix}
+      </p>
+    </header>
+
+    <div class="mb-6">
+      <label for="page-search-input" class="sr-only">{t.search.inputLabel}</label>
+      <input
+        id="page-search-input"
+        type="search"
+        placeholder={t.search.inputPlaceholder}
+        autofocus
+        class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+      />
+    </div>
+
+    <div id="page-search-results" class="space-y-3">
+      <p class="text-sm text-[var(--ink-muted)]">
+        {t.search.initialPrompt}
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('page-search-root');
+      const input = document.getElementById('page-search-input');
+      const resultsBox = document.getElementById('page-search-results');
+      if (!root || !input || !resultsBox) return;
+
+      const msgMinChars = root.dataset.msgMinChars || '';
+      const msgNoResults = root.dataset.msgNoResults || '';
+      const msgBuildHint = root.dataset.msgBuildHint || '';
+
+      let pagefindPromise = null;
+      let timer = null;
+
+      const getPagefind = async () => {
+        if (!pagefindPromise) {
+          pagefindPromise = (async () => {
+            const pf = await import('/pagefind/pagefind.js');
+            if (typeof pf.init === 'function') await pf.init();
+            return pf;
+          })();
+        }
+        return pagefindPromise;
+      };
+
+      const search = async (q) => {
+        const trimmed = q.trim();
+        if (trimmed.length < 2) {
+          resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgMinChars}</p>`;
+          return;
+        }
+        try {
+          const pf = await getPagefind();
+          const res = await pf.search(trimmed);
+          if (!res.results.length) {
+            const escaped = trimmed.replace(/</g, '&lt;');
+            resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgNoResults.replace('{query}', escaped)}</p>`;
+            return;
+          }
+          const items = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
+          resultsBox.innerHTML = items
+            .map(
+              (item) => `
+                <a
+                  href="${item.url}"
+                  class="block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
+                >
+                  <h2 class="text-base font-semibold text-[var(--ink)]">${item.meta?.title || item.url}</h2>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">${item.excerpt || ''}</p>
+                </a>
+              `,
+            )
+            .join('');
+        } catch {
+          resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgBuildHint}</p>`;
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ) {
+        input.value = initialQ;
+        search(initialQ);
+      }
+
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => search(input.value), 160);
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,6 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import CategoryDetailPage from '../../views/CategoryDetailPage.astro';
 import { collectTaxonomyCounts, getPublishedPosts, type PostEntry } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -23,12 +22,4 @@ interface Props {
 const { category, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Categoría: ${category}`} description={`Entradas en la categoría ${category}.`}>
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Categoría</p>
-    <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{category}</h1>
-  </header>
-  <div class="grid gap-5">
-    {posts.map((post) => <PostCard post={post} />)}
-  </div>
-</BaseLayout>
+<CategoryDetailPage category={category} posts={posts} locale="es" />

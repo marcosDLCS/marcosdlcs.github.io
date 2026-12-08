@@ -4,7 +4,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { getPublishedPosts } from '../../utils/posts';
-import { formatReadingTimeEs } from '../../utils/readingTime';
+import { formatReadingTime } from '../../utils/readingTime';
 
 interface OgProps {
   title: string;
@@ -34,7 +34,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
       title: post.data.title,
       description: post.data.description,
       tags: post.data.tags.slice(0, 3),
-      meta: formatReadingTimeEs(post.body),
+      meta: formatReadingTime(post.body, post.data.language),
     } satisfies OgProps,
   }));
 
@@ -48,6 +48,16 @@ export const getStaticPaths: GetStaticPaths = async () => {
           'Blog personal de Marcos de la Calle sobre desarrollo de software, buenas prácticas, CI/CD y documentación.',
         tags: ['java', 'kotlin', 'architecture'],
         meta: 'Blog personal · es-ES',
+      } satisfies OgProps,
+    },
+    {
+      params: { slug: 'default-en' },
+      props: {
+        title: 'mdlcs.dev — Software engineering, architecture, and technology',
+        description:
+          'Personal blog of Marcos de la Calle on software development, best practices, CI/CD, and documentation.',
+        tags: ['java', 'kotlin', 'architecture'],
+        meta: 'Personal blog · en-US',
       } satisfies OgProps,
     },
   ];

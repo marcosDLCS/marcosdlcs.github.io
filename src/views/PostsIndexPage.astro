@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
+import { getPublishedPosts } from '../utils/posts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title={t.posts.blogTitle} description={t.posts.blogDescription} locale={locale}>
+  <header class="mb-8 border-b border-[var(--border)] pb-5">
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+      {t.posts.blogHeading}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--ink-muted)]">
+      {t.posts.publishedCount(posts.length)} · <a href={localizePath('/tags/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">{t.posts.tags}</a> · <a href={localizePath('/categories/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">{t.posts.categories}</a>
+    </p>
+  </header>
+  <div class="grid gap-5">
+    {posts.map((post) => <PostCard post={post} locale={locale} />)}
+  </div>
+</BaseLayout>

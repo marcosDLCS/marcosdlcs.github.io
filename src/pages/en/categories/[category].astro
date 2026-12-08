@@ -1,0 +1,25 @@
+---
+import CategoryDetailPage from '../../../views/CategoryDetailPage.astro';
+import { collectTaxonomyCounts, getPublishedPosts, type PostEntry } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const categories = collectTaxonomyCounts(posts, 'categories');
+  return categories.map(({ name }) => ({
+    params: { category: name },
+    props: {
+      category: name,
+      posts: posts.filter((p) => p.data.categories.includes(name)),
+    },
+  }));
+}
+
+interface Props {
+  category: string;
+  posts: PostEntry[];
+}
+
+const { category, posts } = Astro.props;
+---
+
+<CategoryDetailPage category={category} posts={posts} locale="en" />

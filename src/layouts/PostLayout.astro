@@ -6,30 +6,41 @@ import TableOfContents from '../components/TableOfContents.astro';
 import Lightbox from '../components/Lightbox.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import PostFooter from '../components/PostFooter.astro';
-import { formatDateEs, type PostEntry } from '../utils/posts';
-import { formatReadingTimeEs } from '../utils/readingTime';
+import LanguageFlag from '../components/LanguageFlag.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { formatDate, localizePath } from '../i18n/utils';
+import type { PostEntry } from '../utils/posts';
+import { formatReadingTime } from '../utils/readingTime';
 
 interface Props {
   post: PostEntry;
   headings?: MarkdownHeading[];
   prevPost?: PostEntry;
   nextPost?: PostEntry;
+  locale?: Locale;
 }
 
-const { post, headings = [], prevPost, nextPost } = Astro.props;
+const { post, headings = [], prevPost, nextPost, locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+
 const {
   title,
   description,
   date,
   lastmod,
   slug,
+  language,
   tags,
   categories,
   series,
   seriesOrder,
   comments,
 } = post.data;
-const readingTime = formatReadingTimeEs(post.body);
+
+const readingTime = formatReadingTime(post.body, locale);
+const postLangAttr = language !== locale ? language : undefined;
+const postLangName = t.posts.languages[language];
 ---
 
 <BaseLayout
@@ -40,6 +51,8 @@ const readingTime = formatReadingTimeEs(post.body);
   publishedTime={date}
   modifiedTime={lastmod}
   tags={tags}
+  locale={locale}
+  contentLang={language}
 >
   <ReadingProgress />
 
@@ -47,34 +60,55 @@ const readingTime = formatReadingTimeEs(post.body);
     <article data-pagefind-body class="mx-auto w-full max-w-[65ch] xl:mx-0">
       <header class="mb-8 border-b border-[var(--border)] pb-6">
         <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--ink-muted)]">
-          <a href="/posts/" class="hover:text-[var(--accent)]">Blog</a>
+          <a href={localizePath('/posts/', locale)} class="hover:text-[var(--accent)]">
+            {t.nav.links.blog}
+          </a>
           <span aria-hidden="true">/</span>
           {categories[0] && (
-            <a href={`/categories/${categories[0]}/`} class="hover:text-[var(--accent)]">
+            <a
+              href={localizePath(`/categories/${categories[0]}/`, locale)}
+              class="hover:text-[var(--accent)]"
+            >
               {categories[0]}
             </a>
           )}
         </div>
 
-        <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+        <h1
+          lang={postLangAttr}
+          class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl"
+        >
           {title}
         </h1>
-        <p class="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{description}</p>
+        <p lang={postLangAttr} class="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
+          {description}
+        </p>
 
         <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--ink-muted)]">
-          <time datetime={date.toISOString()}>Publicado el {formatDateEs(date)}</time>
+          <time datetime={date.toISOString()}>{t.posts.publishedOn(formatDate(date, locale))}</time>
           {lastmod && lastmod.getTime() !== date.getTime() && (
-            <time datetime={lastmod.toISOString()}>· Actualizado el {formatDateEs(lastmod)}</time>
+            <time datetime={lastmod.toISOString()}>
+              {t.posts.updatedOn(formatDate(lastmod, locale))}
+            </time>
           )}
           <span aria-hidden="true">·</span>
           <span>⏱ {readingTime}</span>
+          {language !== locale && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                <LanguageFlag language={language} />
+                <span>{t.posts.writtenIn(postLangName)}</span>
+              </span>
+            </>
+          )}
         </div>
 
         {(categories.length > 0 || tags.length > 0) && (
           <div class="mt-4 flex flex-wrap gap-2">
             {categories.map((cat) => (
               <a
-                href={`/categories/${cat}/`}
+                href={localizePath(`/categories/${cat}/`, locale)}
                 class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
               >
                 {cat}
@@ -82,7 +116,7 @@ const readingTime = formatReadingTimeEs(post.body);
             ))}
             {tags.map((tag) => (
               <a
-                href={`/tags/${tag}/`}
+                href={localizePath(`/tags/${tag}/`, locale)}
                 class="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 #{tag}
@@ -93,12 +127,21 @@ const readingTime = formatReadingTimeEs(post.body);
       </header>
 
       {series && (
-        <SeriesNav series={series} currentSlug={slug} currentOrder={seriesOrder} />
+        <SeriesNav
+          series={series}
+          currentSlug={slug}
+          currentOrder={seriesOrder}
+          locale={locale}
+        />
       )}
 
-      <TableOfContents headings={headings} variant="mobile" />
+      <TableOfContents headings={headings} variant="mobile" locale={locale} />
 
-      <div data-lightbox-scope class="prose prose-stone dark:prose-invert prose-editorial">
+      <div
+        lang={postLangAttr}
+        data-lightbox-scope
+        class="prose prose-stone dark:prose-invert prose-editorial"
+      >
         <slot />
       </div>
 
@@ -108,11 +151,12 @@ const readingTime = formatReadingTimeEs(post.body);
         comments={comments}
         prevPost={prevPost}
         nextPost={nextPost}
+        locale={locale}
       />
     </article>
 
-    <TableOfContents headings={headings} variant="desktop" />
+    <TableOfContents headings={headings} variant="desktop" locale={locale} />
   </div>
 
-  <Lightbox />
+  <Lightbox locale={locale} />
 </BaseLayout>

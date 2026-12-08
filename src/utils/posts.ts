@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { formatDate } from '../i18n/utils';
 
 export type PostEntry = CollectionEntry<'posts'>;
 
@@ -8,11 +9,7 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
 }
 
 export function formatDateEs(date: Date): string {
-  return new Intl.DateTimeFormat('es-ES', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date);
+  return formatDate(date, 'es');
 }
 
 export function collectTaxonomyCounts(

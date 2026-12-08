@@ -1,13 +1,18 @@
 ---
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
 import { getPublishedPosts } from '../utils/posts';
 
 interface Props {
   series: string;
   currentSlug: string;
   currentOrder?: number;
+  locale?: Locale;
 }
 
-const { series, currentSlug, currentOrder } = Astro.props;
+const { series, currentSlug, currentOrder, locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 
 const allPosts = await getPublishedPosts();
 const seriesPosts = allPosts
@@ -20,16 +25,16 @@ const activeIndex =
 
 {seriesPosts.length > 1 && (
   <aside
-    aria-label={`Serie ${series}`}
+    aria-label={t.posts.seriesAria(series)}
     data-pagefind-ignore
     class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5"
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-        📚 Serie · {series}
+        📚 {t.posts.seriesLabel} · {series}
       </p>
       <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
-        Parte {activeIndex} de {seriesPosts.length}
+        {t.posts.partOf(activeIndex, seriesPosts.length)}
       </span>
     </div>
 
@@ -37,21 +42,24 @@ const activeIndex =
       {seriesPosts.map((item, idx) => {
         const isCurrent = item.data.slug === currentSlug;
         const partNum = item.data.seriesOrder ?? idx + 1;
+        const itemLangAttr = item.data.language !== locale ? item.data.language : undefined;
         return (
           <li>
             {isCurrent ? (
               <span class="flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 font-semibold text-[var(--ink)]">
                 <span class="font-mono text-xs text-[var(--accent)]">{partNum}.</span>
-                <span>{item.data.title}</span>
-                <span class="ml-auto text-[11px] font-medium text-[var(--accent)]">Leyendo</span>
+                <span lang={itemLangAttr}>{item.data.title}</span>
+                <span class="ml-auto text-[11px] font-medium text-[var(--accent)]">
+                  {t.posts.readingNow}
+                </span>
               </span>
             ) : (
               <a
-                href={`/posts/${item.data.slug}/`}
+                href={localizePath(`/posts/${item.data.slug}/`, locale)}
                 class="flex items-center gap-2 rounded-lg px-3 py-1.5 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
               >
                 <span class="font-mono text-xs">{partNum}.</span>
-                <span>{item.data.title}</span>
+                <span lang={itemLangAttr}>{item.data.title}</span>
               </a>
             )}
           </li>

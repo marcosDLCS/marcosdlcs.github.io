@@ -7,10 +7,27 @@ import rehypeExternalLinks from 'rehype-external-links';
 export default defineConfig({
   site: 'https://mdlcs.dev',
   trailingSlash: 'ignore',
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   build: {
     inlineStylesheets: 'always',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'es',
+        locales: {
+          es: 'es-ES',
+          en: 'en-US',
+        },
+      },
+    }),
+  ],
   markdown: {
     processor: unified({
       rehypePlugins: [

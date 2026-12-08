@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import type { PostEntry } from '../utils/posts';
+
+interface Props {
+  tag: string;
+  posts: PostEntry[];
+  locale?: Locale;
+}
+
+const { tag, posts, locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<BaseLayout
+  title={t.taxonomies.tagPageTitle(tag)}
+  description={t.taxonomies.tagPageDescription(tag)}
+  locale={locale}
+>
+  <header class="mb-8 border-b border-[var(--border)] pb-5">
+    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+      {t.taxonomies.tagPrefix}
+    </p>
+    <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">#{tag}</h1>
+  </header>
+  <div class="grid gap-5">
+    {posts.map((post) => <PostCard post={post} locale={locale} />)}
+  </div>
+</BaseLayout>

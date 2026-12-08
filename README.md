@@ -14,7 +14,7 @@
 Personal blog project hosted on GitHub Pages featuring technical articles, an interactive reading club (`/books/`), and mentoring info (`/mentoring/`).
 
 > [!NOTE]
-> The user-facing content of the site is written in **Spanish (`es-ES`)**, and all opinions reflected are my own and independent from those of my employers.
+> The user-facing UI, CV, mentoring page, and Reading Club chrome are localized in **Spanish (`es-ES`, default at `/`)** and **English (`en-US`, `/en/`)**, while blog posts and book titles remain in their original language. All opinions reflected are my own and independent from those of my employers.
 
 ---
 
@@ -32,15 +32,17 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an in
 ├── public/                 # Static files served at root (CNAME, favicons)
 ├── scripts/                # Authoring helpers (new-post.mjs)
 ├── src/
-│   ├── components/         # Header, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
+│   ├── components/         # Header, LanguageSwitcher, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
 │   ├── content/
-│   │   ├── pages/          # Standalone Markdown pages (mentoring.md)
+│   │   ├── pages/          # Standalone Markdown pages (mentoring.md, mentoring-en.md)
 │   │   └── posts/          # Colocated post bundles (YYYY_MM-slug/index.md + images/)
-│   ├── data/books.yaml     # Club de lectura catalog
+│   ├── data/               # Club de lectura catalog (books.yaml) & bilingual CV (cv.ts)
+│   ├── i18n/               # Locale config, route/date helpers, and ES/EN UI translations
 │   ├── layouts/            # BaseLayout, PostLayout, PageLayout
-│   ├── pages/              # File-based routes, RSS (/index.xml), OG (/og/[slug].png)
+│   ├── pages/              # File-based ES & /en/ routes, RSS (/index.xml), OG (/og/[slug].png)
 │   ├── styles/global.css   # Tailwind CSS v4 tokens & editorial prose rules
-│   └── utils/              # Post helpers & Spanish reading-time estimator
+│   ├── utils/              # Post helpers & localized reading-time estimator
+│   └── views/              # Shared localized page view templates
 └── astro.config.mjs        # Site URL, Sitemap, Shiki & rehype-external-links config
 ```
 

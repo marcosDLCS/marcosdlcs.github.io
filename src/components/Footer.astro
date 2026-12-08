@@ -1,6 +1,15 @@
 ---
 import audit from '../data/audit.json';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 const year = new Date().getFullYear();
 
 const socialLinks = [
@@ -17,7 +26,7 @@ const socialLinks = [
 >
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
     <p>
-      © {year} <a href="/" class="font-medium text-[var(--ink)] hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle
+      © {year} <a href={localizePath('/', locale)} class="font-medium text-[var(--ink)] hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle
     </p>
     <div class="flex flex-wrap items-center gap-4">
       {socialLinks.map((item) => (
@@ -36,8 +45,8 @@ const socialLinks = [
       <span aria-hidden="true" class="text-[var(--border)]">·</span>
       <span
         class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-muted)]"
-        title={`Lighthouse verificado en CI: ${audit.performance} rendimiento · ${audit.accessibility} accesibilidad`}
-        aria-label={`Puntuación Lighthouse verificada: ${audit.performance} en rendimiento y ${audit.accessibility} en accesibilidad`}
+        title={t.footer.lighthouseTitle(audit.performance, audit.accessibility)}
+        aria-label={t.footer.lighthouseAria(audit.performance, audit.accessibility)}
       >
         <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
         <span>LH {audit.performance}/{audit.accessibility}</span>

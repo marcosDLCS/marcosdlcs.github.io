@@ -1,6 +1,5 @@
 ---
-import { render } from 'astro:content';
-import PostLayout from '../../layouts/PostLayout.astro';
+import PostDetailPage from '../../views/PostDetailPage.astro';
 import { getPublishedPosts, type PostEntry } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -22,9 +21,6 @@ interface Props {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
-const { Content, headings } = await render(post);
 ---
 
-<PostLayout post={post} headings={headings} prevPost={prevPost} nextPost={nextPost}>
-  <Content />
-</PostLayout>
+<PostDetailPage post={post} prevPost={prevPost} nextPost={nextPost} locale="es" />

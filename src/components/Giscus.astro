@@ -1,21 +1,25 @@
 ---
 import { site } from '../config/site';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
 
 interface Props {
   enabled?: boolean;
+  locale?: Locale;
 }
 
-const { enabled = true } = Astro.props;
+const { enabled = true, locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 const isConfigured = Boolean(enabled && site.giscus.categoryId && site.giscus.category);
 ---
 
 {isConfigured && (
   <section
-    aria-label="Comentarios"
+    aria-label={t.posts.comments}
     data-pagefind-ignore
     class="mt-10 border-t border-[var(--border)] pt-8"
   >
-    <h2 class="mb-4 text-lg font-bold tracking-tight text-[var(--ink)]">Comentarios</h2>
+    <h2 class="mb-4 text-lg font-bold tracking-tight text-[var(--ink)]">{t.posts.comments}</h2>
     <div
       id="giscus-container"
       data-repo={site.giscus.repo}
@@ -23,7 +27,7 @@ const isConfigured = Boolean(enabled && site.giscus.categoryId && site.giscus.ca
       data-category={site.giscus.category}
       data-category-id={site.giscus.categoryId}
       data-mapping={site.giscus.mapping}
-      data-lang={site.giscus.lang}
+      data-lang={locale}
     ></div>
 
     <script is:inline>

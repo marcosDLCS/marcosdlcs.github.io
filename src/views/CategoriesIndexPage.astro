@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
+import { collectTaxonomyCounts, getPublishedPosts } from '../utils/posts';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
+const posts = await getPublishedPosts();
+const categories = collectTaxonomyCounts(posts, 'categories');
+---
+
+<BaseLayout
+  title={t.taxonomies.categoriesTitle}
+  description={t.taxonomies.categoriesDescription}
+  locale={locale}
+>
+  <header class="mb-8 border-b border-[var(--border)] pb-5">
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+      {t.taxonomies.categoriesTitle}
+    </h1>
+  </header>
+  <div class="flex flex-wrap gap-3">
+    {categories.map(({ name, count }) => (
+      <a
+        href={localizePath(`/categories/${name}/`, locale)}
+        class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        {name} <span class="text-[var(--ink-muted)]">({count})</span>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

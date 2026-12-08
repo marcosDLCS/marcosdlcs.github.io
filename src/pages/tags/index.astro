@@ -1,23 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { collectTaxonomyCounts, getPublishedPosts } from '../../utils/posts';
-
-const posts = await getPublishedPosts();
-const tags = collectTaxonomyCounts(posts, 'tags');
+import TagsIndexPage from '../../views/TagsIndexPage.astro';
 ---
 
-<BaseLayout title="Etiquetas" description="Explora artículos por etiqueta.">
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">Etiquetas</h1>
-  </header>
-  <div class="flex flex-wrap gap-3">
-    {tags.map(({ name, count }) => (
-      <a
-        href={`/tags/${name}/`}
-        class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-      >
-        #{name} <span class="text-[var(--ink-muted)]">({count})</span>
-      </a>
-    ))}
-  </div>
-</BaseLayout>
+<TagsIndexPage locale="es" />

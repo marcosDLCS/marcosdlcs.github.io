@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const esHref = localizePath(Astro.url.pathname, 'es');
+const enHref = localizePath(Astro.url.pathname, 'en');
+---
+
+<div
+  role="group"
+  aria-label={t.nav.languageSwitcherLabel}
+  class="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-0.5 font-mono text-xs font-semibold"
+>
+  <a
+    href={esHref}
+    hreflang="es"
+    lang="es"
+    aria-current={locale === 'es' ? 'page' : undefined}
+    aria-label="ES — Español"
+    title={locale === 'es' ? 'Español' : t.nav.switchToEs}
+    class:list={[
+      'inline-flex h-7 items-center rounded-md px-2 transition-colors',
+      locale === 'es'
+        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+    ]}
+  >
+    ES
+  </a>
+  <a
+    href={enHref}
+    hreflang="en"
+    lang="en"
+    aria-current={locale === 'en' ? 'page' : undefined}
+    aria-label="EN — English"
+    title={locale === 'en' ? 'English' : t.nav.switchToEn}
+    class:list={[
+      'inline-flex h-7 items-center rounded-md px-2 transition-colors',
+      locale === 'en'
+        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+    ]}
+  >
+    EN
+  </a>
+</div>

@@ -1,11 +1,20 @@
 ---
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 ---
 
 <div
   id="image-lightbox"
   role="dialog"
   aria-modal="true"
-  aria-label="Vista ampliada de imagen"
+  aria-label={t.posts.lightboxDialogLabel}
   data-pagefind-ignore
   class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
 >
@@ -13,10 +22,10 @@
     <button
       type="button"
       data-lightbox-close
-      aria-label="Cerrar imagen ampliada"
+      aria-label={t.posts.lightboxCloseAria}
       class="absolute -top-10 right-0 inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg bg-white/15 px-3 text-xs font-medium text-white transition-colors hover:bg-white/25"
     >
-      <span>Cerrar</span>
+      <span>{t.posts.lightboxClose}</span>
       <kbd class="text-[10px] opacity-80">Esc</kbd>
     </button>
     <img

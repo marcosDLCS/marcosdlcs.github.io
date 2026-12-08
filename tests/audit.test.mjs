@@ -18,6 +18,13 @@ const ROUTES = [
   '/mentoring/',
   '/search/',
   '/posts/2026-01-documentation-iii/',
+  '/en/',
+  '/en/cv/',
+  '/en/posts/',
+  '/en/books/',
+  '/en/mentoring/',
+  '/en/search/',
+  '/en/posts/2026-01-documentation-iii/',
 ];
 
 const MIME_TYPES = {

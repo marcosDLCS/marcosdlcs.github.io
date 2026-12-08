@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n/config';
+
 export function estimateReadingMinutes(markdown: string | undefined): number {
   if (!markdown) return 1;
   const plainText = markdown
@@ -14,7 +16,11 @@ export function estimateReadingMinutes(markdown: string | undefined): number {
   return Math.max(1, Math.round(words / 200));
 }
 
-export function formatReadingTimeEs(markdown: string | undefined): string {
+export function formatReadingTime(markdown: string | undefined, locale: Locale = 'es'): string {
   const minutes = estimateReadingMinutes(markdown);
-  return `${minutes} min de lectura`;
+  return locale === 'en' ? `${minutes} min read` : `${minutes} min de lectura`;
+}
+
+export function formatReadingTimeEs(markdown: string | undefined): string {
+  return formatReadingTime(markdown, 'es');
 }

@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import type { Locale } from '../i18n/config';
+import type { PostEntry } from '../utils/posts';
+
+interface Props {
+  post: PostEntry;
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
+  locale?: Locale;
+}
+
+const { post, prevPost, nextPost, locale = 'es' } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<PostLayout post={post} headings={headings} prevPost={prevPost} nextPost={nextPost} locale={locale}>
+  <Content />
+</PostLayout>

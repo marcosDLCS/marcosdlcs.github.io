@@ -1,32 +1,40 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import LanguageFlag from './LanguageFlag.astro';
+import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { formatBookAuthor } from '../i18n/utils';
 
 interface Props {
   book: CollectionEntry<'books'>['data'];
+  locale?: Locale;
 }
 
-const { book } = Astro.props;
+const { book, locale = 'es' } = Astro.props;
+const t = getTranslations(locale);
 
 const statusMeta = {
   finished: {
-    label: 'Terminado',
+    label: t.books.card.status.finished,
     badgeClass: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
     dotClass: 'bg-emerald-500',
   },
   reading: {
-    label: 'En progreso',
+    label: t.books.card.status.reading,
     badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
     dotClass: 'bg-amber-500',
   },
   pending: {
-    label: 'Pendiente',
+    label: t.books.card.status.pending,
     badgeClass: 'bg-stone-500/15 text-stone-800 dark:text-stone-300 border-stone-500/30',
     dotClass: 'bg-stone-400',
   },
 }[book.status];
 
-const languageLabel = book.language === 'es' ? 'Español' : 'Inglés';
+const languageLabel = t.posts.languages[book.language];
+const categoryLabel = t.books.categories[book.category] ?? book.category;
+const authorDisplay = formatBookAuthor(book.author, locale);
+const titleLangAttr = book.language !== locale ? book.language : undefined;
 ---
 
 <article
@@ -54,8 +62,8 @@ const languageLabel = book.language === 'es' ? 'Español' : 'Inglés';
             ★ Top 5
           </span>
         )}
-        <span title={`Idioma: ${languageLabel}`} class="inline-flex items-center">
-          <span class="sr-only">Idioma: {languageLabel}</span>
+        <span title={`${t.posts.languagePrefix}: ${languageLabel}`} class="inline-flex items-center">
+          <span class="sr-only">{t.posts.languagePrefix}: {languageLabel}</span>
           <LanguageFlag language={book.language} />
         </span>
       </div>
@@ -64,6 +72,7 @@ const languageLabel = book.language === 'es' ? 'Español' : 'Inglés';
     <h3 class="mt-3 text-base font-bold leading-snug text-[var(--ink)]">
       <a
         href={book.url}
+        lang={titleLangAttr}
         target="_blank"
         rel="noopener noreferrer"
         class="hover:text-[var(--accent)] hover:underline"
@@ -71,23 +80,23 @@ const languageLabel = book.language === 'es' ? 'Español' : 'Inglés';
         {book.title} ↗
       </a>
     </h3>
-    <p class="mt-1 text-xs text-[var(--ink-muted)]">{book.author}</p>
+    <p class="mt-1 text-xs text-[var(--ink-muted)]">{authorDisplay}</p>
   </div>
 
   <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
-    <span class="truncate text-[var(--ink-muted)]" title={book.category}>
-      {book.category}
+    <span class="truncate text-[var(--ink-muted)]" title={categoryLabel}>
+      {categoryLabel}
     </span>
     {book.rating !== null ? (
       <span class="shrink-0">
-        <span class="sr-only">{book.rating} de 5 estrellas</span>
+        <span class="sr-only">{t.books.card.ratingSr(book.rating)}</span>
         <span aria-hidden="true" class="font-semibold text-amber-600 dark:text-amber-400">
           {'★'.repeat(book.rating)}
           <span class="text-[var(--border)]">{'★'.repeat(5 - book.rating)}</span>
         </span>
       </span>
     ) : (
-      <span class="shrink-0 text-[11px] text-[var(--ink-muted)]">Sin nota</span>
+      <span class="shrink-0 text-[11px] text-[var(--ink-muted)]">{t.books.card.noRating}</span>
     )}
   </div>
 </article>

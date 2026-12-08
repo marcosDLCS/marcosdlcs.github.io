@@ -1,12 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
-import PageLayout from '../layouts/PageLayout.astro';
-
-const page = await getEntry('pages', 'mentoring');
-if (!page) throw new Error('Missing pages/mentoring entry');
-const { Content } = await render(page);
+import MentoringPage from '../views/MentoringPage.astro';
 ---
 
-<PageLayout title={page.data.title} description={page.data.description}>
-  <Content />
-</PageLayout>
+<MentoringPage locale="es" />

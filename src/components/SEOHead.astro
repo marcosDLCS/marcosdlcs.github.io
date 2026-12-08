@@ -1,4 +1,7 @@
 ---
+import { LOCALE_META, type Locale } from '../i18n/config';
+import { getAlternateUrls } from '../i18n/utils';
+
 interface Props {
   title: string;
   description: string;
@@ -7,22 +10,30 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   tags?: string[];
+  locale?: Locale;
+  contentLang?: Locale;
 }
 
 const {
   title,
   description,
-  ogImage = '/og/default.png',
+  locale = 'es',
+  ogImage = locale === 'en' ? '/og/default-en.png' : '/og/default.png',
   type = 'website',
   publishedTime,
   modifiedTime,
   tags = [],
+  contentLang,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://mdlcs.dev');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const fullTitle = title === 'mdlcs.dev' ? title : `${title} | mdlcs.dev`;
+const alternateUrls = getAlternateUrls(Astro.url.pathname, siteUrl);
+const meta = LOCALE_META[locale];
+const alternateMeta = LOCALE_META[locale === 'es' ? 'en' : 'es'];
+const schemaLang = contentLang ? LOCALE_META[contentLang].schemaLang : meta.schemaLang;
 
 const jsonLd =
   type === 'article' && publishedTime
@@ -33,7 +44,7 @@ const jsonLd =
         description,
         image: ogImageUrl,
         url: canonicalUrl,
-        inLanguage: 'es-ES',
+        inLanguage: schemaLang,
         datePublished: publishedTime.toISOString(),
         dateModified: (modifiedTime ?? publishedTime).toISOString(),
         keywords: tags.join(', '),
@@ -49,7 +60,7 @@ const jsonLd =
         name: 'mdlcs.dev',
         url: siteUrl.toString(),
         description,
-        inLanguage: 'es-ES',
+        inLanguage: schemaLang,
       };
 ---
 
@@ -58,9 +69,13 @@ const jsonLd =
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="es" href={alternateUrls.es} />
+<link rel="alternate" hreflang="en" href={alternateUrls.en} />
+<link rel="alternate" hreflang="x-default" href={alternateUrls.xDefault} />
 
 <meta property="og:type" content={type} />
-<meta property="og:locale" content="es_ES" />
+<meta property="og:locale" content={meta.ogLocale} />
+<meta property="og:locale:alternate" content={alternateMeta.ogLocale} />
 <meta property="og:site_name" content="mdlcs.dev" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
