@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P1` | `Features` | Machine-Readable Profile & Site Endpoints (`/llms.txt`, `/cv.json`, `robots.txt`) |
 | `P1` | `Architecture` | External Cacheable CSS & Pagefind Asset Pruning |
 | `P1` | `Cohesion` | Curated, Natural Copy Audit Across Home, CV, Mentoring & Reading Club |
 | `P1` | `Security` | Safe DOM Rendering in Search Results & Referrer Policy |
@@ -43,15 +42,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🚀 Features
-
-### `P1` — Machine-Readable Profile & Site Endpoints (`/llms.txt`, `/cv.json`, `robots.txt`)
-- **Goal:** Improve discoverability and structured parsing for AI crawlers, LLM assistants, and ATS tooling.
-- **Target Components:** `public/robots.txt`, `src/pages/llms.txt.ts`, `src/pages/cv.json.ts`, `src/data/cv.ts`, `src/components/SEOHead.astro`, `src/views/CvPage.astro`.
-- **Acceptance Criteria:**
-  - `public/robots.txt` allows indexing and declares `Sitemap: https://mdlcs.dev/sitemap-index.xml`.
-  - `src/pages/llms.txt.ts` generates `/llms.txt` at build time with a concise Markdown summary of profile, CV highlights, projects, mentoring, and published posts (excluding drafts).
-  - `src/pages/cv.json.ts` emits a clean JSON Resume–compatible `/cv.json` derived directly from `src/data/cv.ts`.
-  - All endpoints build cleanly into `dist/` and are linked naturally from `SEOHead.astro` or `CvPage.astro`.
 
 ### `P2` — Bilingual Custom 404 Page
 - **Goal:** Provide an on-brand bilingual recovery path for invalid URLs.
