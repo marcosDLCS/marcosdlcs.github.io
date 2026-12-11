@@ -18,6 +18,8 @@ const t = getTranslations(locale);
     data-pagefind-ignore
     data-msg-min-chars={t.search.minChars}
     data-msg-no-results={t.search.noResultsTemplate}
+    data-msg-results-one={t.search.resultsCountOne}
+    data-msg-results-many={t.search.resultsCountMany}
     data-msg-build-hint={t.search.buildHint}
   >
     <header class="mb-6 border-b border-[var(--border)] pb-5">
@@ -35,10 +37,11 @@ const t = getTranslations(locale);
         id="page-search-input"
         type="search"
         placeholder={t.search.inputPlaceholder}
-        autofocus
         class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
       />
     </div>
+
+    <p id="page-search-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
 
     <div id="page-search-results" class="space-y-3">
       <p class="text-sm text-[var(--ink-muted)]">
@@ -51,12 +54,19 @@ const t = getTranslations(locale);
     (() => {
       const root = document.getElementById('page-search-root');
       const input = document.getElementById('page-search-input');
+      const statusEl = document.getElementById('page-search-status');
       const resultsBox = document.getElementById('page-search-results');
       if (!root || !input || !resultsBox) return;
 
       const msgMinChars = root.dataset.msgMinChars || '';
       const msgNoResults = root.dataset.msgNoResults || '';
+      const msgResultsOne = root.dataset.msgResultsOne || '';
+      const msgResultsMany = root.dataset.msgResultsMany || '';
       const msgBuildHint = root.dataset.msgBuildHint || '';
+
+      const setStatus = (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      };
 
       let pagefindPromise = null;
       let timer = null;
@@ -119,13 +129,16 @@ const t = getTranslations(locale);
         const trimmed = q.trim();
         if (trimmed.length < 2) {
           setMessage(msgMinChars);
+          setStatus('');
           return;
         }
         try {
           const pf = await getPagefind();
           const res = await pf.search(trimmed);
           if (!res.results.length) {
-            setMessage(msgNoResults.replace('{query}', trimmed));
+            const noResultsMsg = msgNoResults.replace('{query}', trimmed);
+            setMessage(noResultsMsg);
+            setStatus(noResultsMsg);
             return;
           }
           const items = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
@@ -149,8 +162,14 @@ const t = getTranslations(locale);
             fragment.appendChild(link);
           });
           resultsBox.replaceChildren(fragment);
+          setStatus(
+            res.results.length === 1
+              ? msgResultsOne
+              : msgResultsMany.replace('{count}', String(res.results.length)),
+          );
         } catch {
           setMessage(msgBuildHint);
+          setStatus(msgBuildHint);
         }
       };
 

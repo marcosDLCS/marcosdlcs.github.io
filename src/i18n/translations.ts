@@ -44,6 +44,8 @@ export interface Translations {
     initialPrompt: string;
     minChars: string;
     noResultsTemplate: string;
+    resultsCountOne: string;
+    resultsCountMany: string;
     buildHint: string;
     modalDialogLabel: string;
     modalInputLabel: string;
@@ -227,6 +229,8 @@ export const translations: Record<Locale, Translations> = {
       initialPrompt: 'Introduce un término para comenzar a buscar.',
       minChars: 'Introduce al menos 2 caracteres.',
       noResultsTemplate: 'No se encontraron resultados para «{query}».',
+      resultsCountOne: '1 resultado encontrado.',
+      resultsCountMany: '{count} resultados encontrados.',
       buildHint: 'El índice Pagefind estará disponible tras ejecutar npm run build.',
       modalDialogLabel: 'Buscar en el blog',
       modalInputLabel: 'Buscar artículos, libros o temas',
@@ -451,6 +455,8 @@ export const translations: Record<Locale, Translations> = {
       initialPrompt: 'Enter a term to start searching.',
       minChars: 'Enter at least 2 characters.',
       noResultsTemplate: 'No results found for “{query}”.',
+      resultsCountOne: '1 result found.',
+      resultsCountMany: '{count} results found.',
       buildHint: 'The Pagefind index becomes available after running npm run build.',
       modalDialogLabel: 'Search the blog',
       modalInputLabel: 'Search articles, books, or topics',

@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P1` | `Design` | Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics |
 | `P2` | `Features` | Bilingual Custom 404 Page |
 | `P2` | `Architecture` | Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`) |
 | `P2` | `Cohesion` | Unified Pagefind Client Search Helper |
@@ -107,15 +106,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🎨 Design
-
-### `P1` — Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics
-- **Goal:** Elevate keyboard and assistive-technology accessibility beyond automated Lighthouse checks.
-- **Target Components:** `src/components/SearchModal.astro`, `src/components/Lightbox.astro`, `src/views/SearchPage.astro`, `src/styles/global.css`.
-- **Acceptance Criteria:**
-  - Add `Tab` / `Shift+Tab` focus trapping and background `inert` toggling when `SearchModal.astro` or `Lightbox.astro` is open, restoring focus on close.
-  - Add `aria-live="polite"` result-count announcements in search and remove `autofocus` from `src/views/SearchPage.astro`.
-  - Add `@media (prefers-reduced-motion: reduce)` in `src/styles/global.css` to disable smooth scrolling and non-essential transitions.
-  - `npm run test:audit` stays at 100/100 across all routes.
 
 ### `P2` — Recruiter-Ready ATS Print/PDF Stylesheet for CV
 - **Goal:** Make the CV's "Print / PDF" action produce a crisp, clean, ATS-parseable PDF regardless of the active UI theme.
