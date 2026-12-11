@@ -10,7 +10,7 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 
 ### Core Capabilities
 - **✍️ Editorial Blog (`src/content/posts/`):** Zod-validated Markdown articles with colocated WebP/AVIF optimized images, Shiki dual-theme syntax highlighting, reading time, sticky Table of Contents, lightbox, and multi-part series navigation.
-- **📚 Interactive Reading Club (`src/data/books.yaml`, `/books/`):** Zod-validated YAML catalog rendered with client-side progressive filtering by reading status, category, and *Top 5 estrellas*.
+- **📚 Interactive Reading Club (`src/data/books.yaml`, `/books/`):** Zod-validated YAML catalog rendered with client-side progressive filtering by reading status, language, and category.
 - **🔎 Instant Static Search (`Pagefind`):** Post-build Spanish search index powering both the `⌘K` modal (`SearchModal.astro`) and `/search/`.
 - **📣 Syndication & Social Cards:** Build-time 1200×630 PNG OG images (`/og/<slug>.png` via `satori` + `@resvg/resvg-js`), RSS (`/index.xml`), and Sitemap (`/sitemap-index.xml`).
 

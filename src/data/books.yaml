@@ -6,7 +6,6 @@
   language: en
   status: finished
   rating: 5
-  topPick: true
 
 - id: modern-software-engineering
   title: Modern software engineering
@@ -16,7 +15,6 @@
   language: en
   status: finished
   rating: 4
-  topPick: false
 
 - id: clean-architecture-hombergs
   title: Get your hands dirty on clean architecture 2nd Ed
@@ -26,7 +24,6 @@
   language: en
   status: finished
   rating: 4
-  topPick: false
 
 - id: philosophy-software-design
   title: A philosophy of software design
@@ -36,7 +33,6 @@
   language: en
   status: finished
   rating: 4
-  topPick: false
 
 - id: ddd-distilled
   title: Domain-driven design distilled
@@ -46,7 +42,6 @@
   language: en
   status: finished
   rating: 4
-  topPick: false
 
 - id: effective-java
   title: Effective Java 3rd Ed
@@ -56,7 +51,6 @@
   language: en
   status: pending
   rating: 5
-  topPick: true
 
 - id: tidy-first
   title: Tidy first?
@@ -66,7 +60,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: refactoring-2nd
   title: Refactoring 2nd Ed
@@ -76,7 +69,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: staff-engineer
   title: Staff engineer
@@ -86,7 +78,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: atomic-kotlin
   title: Atomic Kotlin
@@ -96,7 +87,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: effective-kotlin
   title: Effective Kotlin 2nd Ed
@@ -106,7 +96,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: ppp-ddd
   title: Patterns, principles and practices of domain-driven design
@@ -116,7 +105,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: kafka-definitive-guide
   title: "Kafka: The definitive guide 2nd Ed"
@@ -126,7 +114,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: designing-data-intensive
   title: Designing data-intensive applications
@@ -136,7 +123,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: patterns-distributed-systems
   title: Patterns of distributed systems
@@ -146,7 +132,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: ia-guia-seres-pensantes
   title: "Inteligencia artificial: Guía para seres pensantes"
@@ -156,7 +141,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: armas-destruccion-matematica
   title: Armas de destrucción matemática
@@ -166,7 +150,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: teoria-critica-inteligencia-artificial
   title: Una teoría crítica de la inteligencia artificial
@@ -176,7 +159,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: la-hostia-que-viene
   title: La hostIA que viene
@@ -186,7 +168,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: esto-no-es-inteligencia
   title: "Esto no es inteligencia: Una nueva filosofía de la IA"
@@ -196,7 +177,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: this-is-lean
   title: "This is Lean: Resolving the efficiency paradox"
@@ -206,7 +186,6 @@
   language: en
   status: finished
   rating: 5
-  topPick: true
 
 - id: scrum-popular
   title: "Por un Scrum popular: Notas para una revolución ágil"
@@ -216,7 +195,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: extreme-programming-explained
   title: Extreme Programming explained
@@ -226,7 +204,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: agile-samurai
   title: The agile samurai
@@ -236,7 +213,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: drive
   title: "Drive: The surprising truth about what motivates us"
@@ -246,7 +222,6 @@
   language: en
   status: finished
   rating: 4
-  topPick: false
 
 - id: si-cialdini
   title: ¡Sí!
@@ -256,7 +231,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: nuestra-mente-nos-engana
   title: Nuestra mente nos engaña
@@ -266,7 +240,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: mide-lo-que-importa
   title: Mide lo que importa
@@ -276,7 +249,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: mindset
   title: "Mindset: La actitud del éxito"
@@ -286,7 +258,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: la-espiral-de-la-razon
   title: "La espiral de la razón: Las trampas y los mecanismos de las falsas creencias"
@@ -296,7 +267,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: give-and-take
   title: Give and take
@@ -306,7 +276,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: como-ganar-amigos
   title: Cómo ganar amigos e influir sobre las personas
@@ -316,7 +285,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: pensar-rapido-despacio
   title: Pensar rápido, pensar despacio
@@ -326,7 +294,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: engineering-management-rest
   title: Engineering management for the rest of us
@@ -336,7 +303,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: scaling-people
   title: "Scaling people: Tactics for management and company building"
@@ -346,7 +312,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: utopia-para-realistas
   title: Utopía para realistas
@@ -356,7 +321,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: true
 
 - id: menos-es-mas
   title: Menos es más
@@ -366,7 +330,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: true
 
 - id: al-menos-tienes-trabajo
   title: Al menos tienes trabajo
@@ -376,7 +339,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: sindrome-1933
   title: Síndrome 1933
@@ -386,7 +348,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: regreso-al-pasado
   title: "Regreso al pasado: Herramientas para tiempos autoritarios"
@@ -396,7 +357,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: economista-camuflado
   title: El economista camuflado
@@ -406,7 +366,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: neoliberalismo
   title: "Neoliberalismo: Una breve introducción"
@@ -416,7 +375,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: origen-del-capitalismo
   title: El origen del capitalismo. Una mirada de largo plazo
@@ -426,7 +384,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: futuro-de-europa
   title: "El futuro de Europa: Cómo decrecer para una reindustrialización urgente"
@@ -436,7 +393,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: historia-espana-escepticos
   title: Historia de España contada para escépticos
@@ -446,7 +402,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: libertarian-walks-into-bear
   title: "A libertarian walks into a bear: The utopian plot to liberate an american town"
@@ -456,7 +411,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: escapar-del-capitalismo
   title: "Escapar del capitalismo: Una intervención"
@@ -466,7 +420,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: capital-e-ideologia
   title: Capital e ideología
@@ -476,7 +429,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: energy-fakes
   title: "Energy fakes: Mitos y bulos sobre la transición energética"
@@ -486,7 +438,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: el-arte-de-impulsar-el-cambio
   title: "El arte de impulsar el cambio: Una visión optimista de la transición energética para tiempos inciertos"
@@ -496,7 +447,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: here-comes-the-sun
   title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
@@ -506,7 +456,6 @@
   language: es
   status: reading
   rating: null
-  topPick: false
 
 - id: matar-a-un-ruisenor
   title: Matar a un ruiseñor
@@ -516,7 +465,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: false
 
 - id: proyecto-hail-mary
   title: Proyecto Hail Mary
@@ -526,7 +474,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: false
 
 - id: the-raven-scholar
   title: The Raven Scholar
@@ -536,7 +483,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: el-imperio-final
   title: "El imperio final (Nacidos de la bruma #1)"
@@ -546,7 +492,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: false
 
 - id: el-pozo-de-la-ascension
   title: "El pozo de la ascensión (Nacidos de la bruma #2)"
@@ -556,7 +501,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: el-heroe-de-las-eras
   title: "El héroe de las eras (Nacidos de la bruma #3)"
@@ -566,7 +510,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: aleacion-de-ley
   title: "Aleación de ley (Nacidos de la bruma #4)"
@@ -576,7 +519,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: sombras-de-identidad
   title: "Sombras de identidad (Nacidos de la bruma #5)"
@@ -586,7 +528,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: brazales-de-duelo
   title: "Brazales de duelo (Nacidos de la bruma #6)"
@@ -596,7 +537,6 @@
   language: es
   status: finished
   rating: 3
-  topPick: false
 
 - id: el-metal-perdido
   title: "El metal perdido (Nacidos de la bruma #7)"
@@ -606,7 +546,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: sinsonte
   title: Sinsonte
@@ -616,7 +555,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: el-cantar-del-profeta
   title: El cantar del profeta
@@ -626,7 +564,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: el-infinito-placer-de-las-matematicas
   title: El infinito placer de las matemáticas
@@ -636,7 +573,6 @@
   language: es
   status: finished
   rating: 5
-  topPick: false
 
 - id: pensar-en-sistemas
   title: Pensar en sistemas
@@ -646,7 +582,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: upgrade
   title: Upgrade
@@ -656,7 +591,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: con-algoritmos-y-a-lo-loco
   title: "Con algoritmos y a lo loco: Porque no son tan malos como parecen"
@@ -666,7 +600,6 @@
   language: es
   status: finished
   rating: 4
-  topPick: false
 
 - id: data-science
   title: Data science
@@ -676,7 +609,6 @@
   language: en
   status: finished
   rating: 3
-  topPick: false
 
 - id: art-of-statistics
   title: "The art of statistics: How to learn from data"
@@ -686,7 +618,6 @@
   language: en
   status: finished
   rating: 3
-  topPick: false
 
 - id: gran-guia-visual-del-cosmos
   title: Gran guía visual del cosmos
@@ -696,7 +627,6 @@
   language: es
   status: reading
   rating: null
-  topPick: false
 
 - id: mundo-sin-fin
   title: El mundo sin fin
@@ -706,7 +636,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: cybersecurity
   title: Cybersecurity
@@ -716,7 +645,6 @@
   language: en
   status: pending
   rating: null
-  topPick: false
 
 - id: good-strategy-bad-strategy
   title: Buena estrategia, mala estrategia
@@ -726,7 +654,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: esta-de-broma-feynman
   title: ¿Está usted de broma Sr. Feynman?
@@ -736,7 +663,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: despertares
   title: Despertares
@@ -746,7 +672,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: en-busca-del-grafo-perdido
   title: En busca del grafo perdido
@@ -756,7 +681,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: como-no-matar-tus-plantas
   title: Cómo no matar tus plantas
@@ -766,7 +690,6 @@
   language: es
   status: pending
   rating: null
-  topPick: false
 
 - id: abajo-el-sistema
   title: Abajo el sistema
@@ -776,4 +699,3 @@
   language: es
   status: pending
   rating: null
-  topPick: false

@@ -56,17 +56,10 @@ const titleLangAttr = book.language !== locale ? book.language : undefined;
         {statusMeta.label}
       </span>
 
-      <div class="flex items-center gap-1.5">
-        {book.topPick && (
-          <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-            ★ Top 5
-          </span>
-        )}
-        <span title={`${t.posts.languagePrefix}: ${languageLabel}`} class="inline-flex items-center">
-          <span class="sr-only">{t.posts.languagePrefix}: {languageLabel}</span>
-          <LanguageFlag language={book.language} />
-        </span>
-      </div>
+      <span title={`${t.posts.languagePrefix}: ${languageLabel}`} class="inline-flex items-center">
+        <span class="sr-only">{t.posts.languagePrefix}: {languageLabel}</span>
+        <LanguageFlag language={book.language} />
+      </span>
     </div>
 
     <h3 class="mt-3 text-base font-bold leading-snug text-[var(--ink)]">

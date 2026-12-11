@@ -32,7 +32,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 | `P1` | `Cohesion` | Curated, Natural Copy Audit Across Home, CV, Mentoring & Reading Club |
 | `P1` | `Security` | Safe DOM Rendering in Search Results & Referrer Policy |
 | `P1` | `Design` | Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics |
-| `P2` | `Features` | Reading Club "Top 5" Filter & Bilingual Custom 404 Page |
+| `P2` | `Features` | Bilingual Custom 404 Page |
 | `P2` | `Architecture` | Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`) |
 | `P2` | `Cohesion` | Unified Pagefind Client Search Helper |
 | `P2` | `Documentation` | Editorial Voice & Machine-Readable Endpoints Guide |
@@ -53,11 +53,10 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
   - `src/pages/cv.json.ts` emits a clean JSON Resume–compatible `/cv.json` derived directly from `src/data/cv.ts`.
   - All endpoints build cleanly into `dist/` and are linked naturally from `SEOHead.astro` or `CvPage.astro`.
 
-### `P2` — Reading Club "Top 5" Filter & Bilingual Custom 404 Page
-- **Goal:** Let visitors filter top-rated book picks directly and provide an on-brand recovery path for invalid URLs.
-- **Target Components:** `src/views/BooksPage.astro`, `src/components/BookCard.astro`, `src/i18n/translations.ts`, `src/pages/404.astro`.
+### `P2` — Bilingual Custom 404 Page
+- **Goal:** Provide an on-brand bilingual recovery path for invalid URLs.
+- **Target Components:** `src/pages/404.astro`.
 - **Acceptance Criteria:**
-  - Add a `Top 5` filter toggle in `src/views/BooksPage.astro` using existing `topPick` metadata so it composes cleanly with status, language, and category filters as well as reset controls.
   - Create `src/pages/404.astro` styled with `BaseLayout` offering clear ES/EN navigation back to `/`, `/en/`, `/cv/`, `/posts/`, and search.
   - `dist/404.html` renders cleanly with 100/100 accessibility and zero broken links.
 

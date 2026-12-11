@@ -101,7 +101,6 @@ Add or update books directly in [`src/data/books.yaml`](src/data/books.yaml):
   language: es       # es | en
   status: finished   # finished | reading | pending
   rating: 5          # 1..5 or null
-  topPick: true      # highlights in Top 5 estrellas
 ```
 
 > [!IMPORTANT]
