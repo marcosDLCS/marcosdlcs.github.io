@@ -365,7 +365,7 @@ export const translations: Record<Locale, Translations> = {
     cv: {
       pageTitle: 'Currículum',
       pageDescription:
-        'Currículum de Marcos de la Calle: Desarrollador de Software Senior y Tech Lead (+12 años) en Java, Kotlin, Spring, arquitectura distribuida, AWS, Kubernetes e ingeniería agéntica.',
+        'Currículum de Marcos de la Calle: Desarrollador de Software Senior y Tech Lead (+12 años) en Java, Kotlin, Spring, sistemas distribuidos, AWS, Terraform e IA agéntica.',
       sectionsNavAria: 'Secciones del currículum',
       jumpTo: 'Ir a',
       quickNav: [
@@ -588,7 +588,7 @@ export const translations: Record<Locale, Translations> = {
     cv: {
       pageTitle: 'Resume / CV',
       pageDescription:
-        'Resume of Marcos de la Calle: Senior Software Developer & Tech Lead (+12 years) in Java, Kotlin, Spring, distributed systems, AWS, Kubernetes, and agentic engineering.',
+        'Resume of Marcos de la Calle: Senior Software Developer & Tech Lead (+12 years) in Java, Kotlin, Spring, distributed systems, AWS, Terraform, and agentic AI.',
       sectionsNavAria: 'Resume sections',
       jumpTo: 'Jump to',
       quickNav: [

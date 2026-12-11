@@ -173,7 +173,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
       <div class="relative space-y-6 sm:border-l-2 sm:border-[var(--border)] sm:pl-6">
         {cvExperience.map((item) => (
-          <article class="cv-card relative rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6">
+          <article class="cv-card cv-experience-card relative rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6">
             <span
               class:list={[
                 'hidden sm:block absolute -left-[31px] top-7 h-3 w-3 rounded-full ring-4 ring-[var(--surface)]',
@@ -232,7 +232,16 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                           class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                           aria-hidden="true"
                         ></span>
-                        <span>{bullet}</span>
+                        <span>
+                          {typeof bullet === 'string' ? (
+                            bullet
+                          ) : (
+                            <>
+                              <strong class="font-semibold text-[var(--ink)]">{bullet.label}:</strong>{' '}
+                              {bullet.text}
+                            </>
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -608,6 +617,10 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
       .cv-card {
         break-inside: avoid;
         box-shadow: none !important;
+      }
+
+      .cv-experience-card {
+        break-inside: auto;
       }
     }
   </style>
