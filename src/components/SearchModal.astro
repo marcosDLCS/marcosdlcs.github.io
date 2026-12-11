@@ -99,8 +99,47 @@ const t = getTranslations(locale);
       return pagefindPromise;
     };
 
+    const sanitizeUrl = (rawUrl) => {
+      if (typeof rawUrl !== 'string') return '#';
+      const trimmed = rawUrl.trim();
+      if (!trimmed || trimmed.startsWith('//')) return '#';
+      try {
+        const parsed = new URL(trimmed, window.location.origin);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '#';
+        return parsed.origin === window.location.origin
+          ? `${parsed.pathname}${parsed.search}${parsed.hash}`
+          : parsed.href;
+      } catch {
+        return '#';
+      }
+    };
+
+    const appendSafeExcerpt = (container, rawExcerpt) => {
+      if (typeof rawExcerpt !== 'string' || !rawExcerpt) return;
+      const doc = new DOMParser().parseFromString(rawExcerpt, 'text/html');
+      const walk = (nodes, target) => {
+        nodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            target.appendChild(document.createTextNode(node.textContent || ''));
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.tagName === 'MARK') {
+              const mark = document.createElement('mark');
+              mark.textContent = node.textContent || '';
+              target.appendChild(mark);
+            } else {
+              walk(Array.from(node.childNodes), target);
+            }
+          }
+        });
+      };
+      walk(Array.from(doc.body.childNodes), container);
+    };
+
     const setMessage = (msg) => {
-      resultsBox.innerHTML = `<p class="px-2 py-4 text-center text-xs text-[var(--ink-muted)]">${msg}</p>`;
+      const p = document.createElement('p');
+      p.className = 'px-2 py-4 text-center text-xs text-[var(--ink-muted)]';
+      p.textContent = msg;
+      resultsBox.replaceChildren(p);
       selectedIndex = -1;
     };
 
@@ -124,25 +163,31 @@ const t = getTranslations(locale);
         const pf = await loadPagefind();
         const search = await pf.search(trimmed);
         if (!search.results.length) {
-          const escaped = trimmed.replace(/</g, '&lt;');
-          setMessage(msgNoResults.replace('{query}', escaped));
+          setMessage(msgNoResults.replace('{query}', trimmed));
           return;
         }
         const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
-        resultsBox.innerHTML = top
-          .map(
-            (item) => `
-              <a
-                href="${item.url}"
-                data-search-result
-                class="block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]"
-              >
-                <div class="font-semibold text-[var(--ink)]">${item.meta?.title || item.url}</div>
-                <p class="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">${item.excerpt || ''}</p>
-              </a>
-            `,
-          )
-          .join('');
+        const fragment = document.createDocumentFragment();
+        top.forEach((item) => {
+          const link = document.createElement('a');
+          link.href = sanitizeUrl(item.url);
+          link.setAttribute('data-search-result', '');
+          link.className =
+            'block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'font-semibold text-[var(--ink)]';
+          titleEl.textContent = item.meta?.title || item.url || '';
+
+          const excerptEl = document.createElement('p');
+          excerptEl.className = 'mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]';
+          appendSafeExcerpt(excerptEl, item.excerpt || '');
+
+          link.appendChild(titleEl);
+          link.appendChild(excerptEl);
+          fragment.appendChild(link);
+        });
+        resultsBox.replaceChildren(fragment);
         selectedIndex = 0;
         updateSelection();
       } catch {

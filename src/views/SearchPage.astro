@@ -72,36 +72,85 @@ const t = getTranslations(locale);
         return pagefindPromise;
       };
 
+      const sanitizeUrl = (rawUrl) => {
+        if (typeof rawUrl !== 'string') return '#';
+        const trimmed = rawUrl.trim();
+        if (!trimmed || trimmed.startsWith('//')) return '#';
+        try {
+          const parsed = new URL(trimmed, window.location.origin);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '#';
+          return parsed.origin === window.location.origin
+            ? `${parsed.pathname}${parsed.search}${parsed.hash}`
+            : parsed.href;
+        } catch {
+          return '#';
+        }
+      };
+
+      const appendSafeExcerpt = (container, rawExcerpt) => {
+        if (typeof rawExcerpt !== 'string' || !rawExcerpt) return;
+        const doc = new DOMParser().parseFromString(rawExcerpt, 'text/html');
+        const walk = (nodes, target) => {
+          nodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              target.appendChild(document.createTextNode(node.textContent || ''));
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              if (node.tagName === 'MARK') {
+                const mark = document.createElement('mark');
+                mark.textContent = node.textContent || '';
+                target.appendChild(mark);
+              } else {
+                walk(Array.from(node.childNodes), target);
+              }
+            }
+          });
+        };
+        walk(Array.from(doc.body.childNodes), container);
+      };
+
+      const setMessage = (msg) => {
+        const p = document.createElement('p');
+        p.className = 'text-sm text-[var(--ink-muted)]';
+        p.textContent = msg;
+        resultsBox.replaceChildren(p);
+      };
+
       const search = async (q) => {
         const trimmed = q.trim();
         if (trimmed.length < 2) {
-          resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgMinChars}</p>`;
+          setMessage(msgMinChars);
           return;
         }
         try {
           const pf = await getPagefind();
           const res = await pf.search(trimmed);
           if (!res.results.length) {
-            const escaped = trimmed.replace(/</g, '&lt;');
-            resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgNoResults.replace('{query}', escaped)}</p>`;
+            setMessage(msgNoResults.replace('{query}', trimmed));
             return;
           }
           const items = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
-          resultsBox.innerHTML = items
-            .map(
-              (item) => `
-                <a
-                  href="${item.url}"
-                  class="block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
-                >
-                  <h2 class="text-base font-semibold text-[var(--ink)]">${item.meta?.title || item.url}</h2>
-                  <p class="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">${item.excerpt || ''}</p>
-                </a>
-              `,
-            )
-            .join('');
+          const fragment = document.createDocumentFragment();
+          items.forEach((item) => {
+            const link = document.createElement('a');
+            link.href = sanitizeUrl(item.url);
+            link.className =
+              'block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]';
+
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'text-base font-semibold text-[var(--ink)]';
+            titleEl.textContent = item.meta?.title || item.url || '';
+
+            const excerptEl = document.createElement('p');
+            excerptEl.className = 'mt-1 text-xs leading-relaxed text-[var(--ink-muted)]';
+            appendSafeExcerpt(excerptEl, item.excerpt || '');
+
+            link.appendChild(titleEl);
+            link.appendChild(excerptEl);
+            fragment.appendChild(link);
+          });
+          resultsBox.replaceChildren(fragment);
         } catch {
-          resultsBox.innerHTML = `<p class="text-sm text-[var(--ink-muted)]">${msgBuildHint}</p>`;
+          setMessage(msgBuildHint);
         }
       };
 

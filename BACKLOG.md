@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P1` | `Security` | Safe DOM Rendering in Search Results & Referrer Policy |
 | `P1` | `Design` | Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics |
 | `P2` | `Features` | Bilingual Custom 404 Page |
 | `P2` | `Architecture` | Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`) |
@@ -74,15 +73,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🛡️ Security
-
-### `P1` — Safe DOM Rendering in Search Results & Referrer Policy
-- **Goal:** Remove raw `innerHTML` interpolation in client-side search UIs and harden outbound navigation privacy.
-- **Target Components:** `src/components/SearchModal.astro`, `src/views/SearchPage.astro`, `src/components/SEOHead.astro`.
-- **Acceptance Criteria:**
-  - Render query messages, titles, and links using safe DOM APIs (`createElement`, `textContent`, URL protocol validation) instead of `innerHTML` template strings with partial `<` escaping.
-  - Preserve clean rendering of Pagefind highlight `<mark>` excerpts.
-  - Add `<meta name="referrer" content="strict-origin-when-cross-origin" />` to `src/components/SEOHead.astro`.
-  - `astro check && npm run build` passes cleanly.
 
 ### `P3` — Automated Static Link, `hreflang` & Metadata Hygiene Test
 - **Goal:** Catch broken internal links, missing `rel="noopener noreferrer"` attributes, malformed JSON-LD, or broken `hreflang` pairs automatically in CI.
