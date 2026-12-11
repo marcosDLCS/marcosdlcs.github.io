@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P1` | `Architecture` | External Cacheable CSS & Pagefind Asset Pruning |
 | `P1` | `Cohesion` | Curated, Natural Copy Audit Across Home, CV, Mentoring & Reading Club |
 | `P1` | `Security` | Safe DOM Rendering in Search Results & Referrer Policy |
 | `P1` | `Design` | Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics |
@@ -53,14 +52,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🏗️ Architecture
-
-### `P1` — External Cacheable CSS & Pagefind Asset Pruning
-- **Goal:** Reduce per-page HTML payload and transfer overhead across all 44 static routes without regressing First Contentful Paint.
-- **Target Components:** `astro.config.mjs`, `package.json`, build pipeline.
-- **Acceptance Criteria:**
-  - Switch `build.inlineStylesheets` from `'always'` to `'auto'` in `astro.config.mjs` to stop duplicating ~53 KB of CSS inside every HTML document (`dist/index.html` is currently 95 KB and `dist/books/index.html` is 236 KB).
-  - Prune unused Pagefind prebuilt UI bundles (`pagefind-ui.*`, `pagefind-component-ui.*`, `pagefind-highlight.js`) after indexing since the site uses custom search UIs importing `pagefind.js`.
-  - Search modal and `/search/` (`/en/search/`) continue working in both ES and EN, and `npm run test:audit` passes 100/100 Performance and Accessibility on all 14 routes.
 
 ### `P2` — Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`)
 - **Goal:** Strengthen entity resolution and rich metadata for search engines, recruiters, and AI agents.
