@@ -63,6 +63,7 @@ export interface Translations {
       html: string;
     }>;
     exploreReadingClub: string;
+    viewCv: string;
     latestPosts: string;
     viewAll: (count: number) => string;
   };
@@ -259,6 +260,7 @@ export const translations: Record<Locale, Translations> = {
         },
       ],
       exploreReadingClub: 'Explorar Club de lectura →',
+      viewCv: 'Ver CV →',
       latestPosts: 'Últimas entradas',
       viewAll: (count) => `Ver todas (${count}) →`,
     },
@@ -312,13 +314,13 @@ export const translations: Record<Locale, Translations> = {
       title: 'Club de lectura',
       description:
         'Selección subjetiva de libros técnicos, de gestión, economía y divulgación que he leído, estoy leyendo o tengo pendientes.',
-      introPrefix: 'Aquí hallarás una ',
-      introStrong1: 'breve selección',
+      introPrefix: 'Aquí encontrarás una ',
+      introStrong1: 'selección personal',
       introMiddle:
-        ' de los libros que estoy leyendo actualmente, aquellos que tengo en mente para el futuro y los que ya he terminado. Esta lista refleja mis preferencias y necesidades, por lo que es ',
+        ' de libros que estoy leyendo, los que tengo pendientes y los que ya terminé. Refleja mis intereses del momento, así que es totalmente ',
       introStrong2: 'subjetiva',
       introSuffix:
-        '. Si tienes alguna recomendación o comentario, no dudes en contactarme en redes sociales.',
+        '. Si quieres recomendarme alguno o comentarlo, escríbeme por redes.',
       stats: {
         total: 'Total en lista',
         finished: 'Terminados',
@@ -399,7 +401,7 @@ export const translations: Record<Locale, Translations> = {
       communityHeading: 'Comunidad, mentoría y divulgación',
       atsFooterHeading: 'Versión maestra ATS y contacto',
       atsFooterDescription:
-        'El contenido de este CV se mantiene actualizado en Markdown optimizado para ATS en español e inglés.',
+        'Mantenido al día en Markdown optimizado para ATS en español e inglés.',
     },
   },
   en: {
@@ -466,22 +468,23 @@ export const translations: Record<Locale, Translations> = {
       cards: [
         {
           emoji: '☕',
-          html: 'I built my career with <strong class="text-[var(--ink)]">Java / Spring</strong> and currently work with <strong class="text-[var(--ink)]">Kotlin</strong> alongside technologies such as Postgres, Kafka, and Redis.',
+          html: 'I built my career on <strong class="text-[var(--ink)]">Java and Spring</strong> and now work mostly with <strong class="text-[var(--ink)]">Kotlin</strong> alongside Postgres, Kafka, and Redis.',
         },
         {
           emoji: '🦄',
-          html: 'I love <strong class="text-[var(--ink)]">architecture and automation</strong>, so feel free to chat with me about Clean Architecture, SOLID, DDD, CI/CD, GitHub Actions, or AWS.',
+          html: 'I enjoy <strong class="text-[var(--ink)]">architecture and automation</strong>—always happy to talk Clean Architecture, SOLID, DDD, CI/CD, GitHub Actions, or AWS.',
         },
         {
           emoji: '🤖',
-          html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> in my daily work, building with <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM, and agent harnesses</strong>.',
+          html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> day to day, working with <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM, and agent harnesses</strong>.',
         },
         {
           emoji: '🤯',
-          html: 'Beyond code, I am passionate about technology, an <strong class="text-[var(--ink)]">avid reader</strong> on just about any topic, and a professional practitioner of sarcasm.',
+          html: 'Outside of code, I am a tech enthusiast, an <strong class="text-[var(--ink)]">avid reader</strong> across all kinds of subjects, and fluent in sarcasm.',
         },
       ],
       exploreReadingClub: 'Explore Reading Club →',
+      viewCv: 'View CV →',
       latestPosts: 'Latest posts',
       viewAll: (count) => `View all (${count}) →`,
     },
@@ -534,16 +537,16 @@ export const translations: Record<Locale, Translations> = {
     books: {
       title: 'Reading Club',
       description:
-        'A subjective selection of books on software engineering, management, economics, and science that I have read, am reading, or plan to read.',
-      introPrefix: 'Here you will find a ',
-      introStrong1: 'curated selection',
+        'A personal reading list on software engineering, management, economics, and science—books I have finished, am reading now, or plan to pick up.',
+      introPrefix: 'Here is a ',
+      introStrong1: 'personal selection',
       introMiddle:
-        ' of the books I am currently reading, those on my wishlist for the future, and the ones I have already finished. This list reflects my own interests and needs, so it is ',
+        ' of books I am currently reading, planning to read, or have already finished. It reflects my own curiosity and needs, so it is unapologetically ',
       introStrong2: 'subjective',
       introSuffix:
-        '. If you have any recommendations or comments, feel free to reach out on social media.',
+        '. Have a recommendation or want to trade notes? Reach out on social media.',
       stats: {
-        total: 'Total in list',
+        total: 'Total books',
         finished: 'Finished',
         reading: 'Reading',
         pending: 'To read',
@@ -562,7 +565,7 @@ export const translations: Record<Locale, Translations> = {
         showingSuffix: ' books',
         clearFilters: 'Clear filters',
         resetFilters: 'Reset filters',
-        emptyCategory: 'I will add books to this section soon.',
+        emptyCategory: 'More books coming to this section soon.',
         emptyFiltered: 'No books match the selected filters.',
       },
       card: {
@@ -622,7 +625,7 @@ export const translations: Record<Locale, Translations> = {
       communityHeading: 'Community, Mentoring & Writing',
       atsFooterHeading: 'Master ATS Version & Contact',
       atsFooterDescription:
-        'This resume is kept up to date in ATS-optimized Markdown in both Spanish and English.',
+        'Maintained as ATS-friendly Markdown in both Spanish and English.',
     },
   },
 };

@@ -2,32 +2,32 @@
 title: "Mentoring"
 ---
 
-One of the goals I have had in mind for a long time is to set aside part of my personal time to **help anyone who wants to break into the IT world** or who has questions about how to grow within it.
+I've wanted for a long time to dedicate part of my free time to **helping people break into tech** or figure out their next step in the industry.
 
 ## 🤷 How?
 
-I still haven't settled on a fixed format for this, so I will be experimenting and iterating bit by bit. What I can promise is that:
+I don't have a rigid format yet—I'm keeping it flexible and iterating as I go. A few ground rules:
 
-- Whenever I do it, it will ALWAYS be free and altruistic.
-- I cannot guarantee availability or a fixed commitment; the only limits are my free time and whether I decide to take it on.
-- I am a _software_ developer; I am not an economist, a psychologist, or a specialist in other fields. When we talk, I will stick to sharing opinions and advice based on my own experience and area of expertise.
+- It is—and will always be—completely free and pro bono.
+- I can't guarantee fixed availability; it depends on my free time and current bandwidth.
+- I'm a software developer, not an economist, therapist, or career coach. I'll share honest opinions and practical advice drawn from my own experience in tech.
 
 ## 📋 Requirements
 
-If you are interested, you must meet the following requirements:
+Just two simple requirements:
 
-- Be able to communicate in Spanish or English (those are the only two languages I speak).
-- Be of legal age (for obvious reasons).
+- We can talk in Spanish or English (the two languages I speak).
+- You are of legal age (18+).
 
 ## 🗣️ Topics
 
-Some topics we can cover:
+Here are a few things we can talk about:
 
-- Job networks and finding opportunities.
-- Stories or lessons learned from my own journey in IT.
-- Personal development or career growth plans.
-- Any other topic you have in mind related to the tech industry.
+- Job boards, networking, and finding opportunities.
+- Real stories and lessons from my own path in software engineering.
+- Personal growth and career planning.
+- Anything else on your mind about working in tech.
 
 ## ☎️ Contact
 
-In the future I would love to schedule sessions in a more structured way, but for now, if you are interested, reach out via DM on any of my **public social profiles**. You can find them on the home page.
+Down the road I'd like to set up a cleaner booking flow, but for now just send me a DM on any of my **public social profiles** linked on the home page.

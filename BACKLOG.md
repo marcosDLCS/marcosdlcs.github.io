@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P1` | `Cohesion` | Curated, Natural Copy Audit Across Home, CV, Mentoring & Reading Club |
 | `P1` | `Security` | Safe DOM Rendering in Search Results & Referrer Policy |
 | `P1` | `Design` | Modal Focus Traps, `prefers-reduced-motion` & Screen-Reader Ergonomics |
 | `P2` | `Features` | Bilingual Custom 404 Page |
@@ -64,15 +63,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🔗 Cohesion
-
-### `P1` — Curated, Natural Copy Audit Across Home, CV, Mentoring & Reading Club
-- **Goal:** Make the profile sharper, more concise, and unmistakably human in both Spanish and English, while leaving blog posts and book titles untouched.
-- **Target Components:** `src/data/cv.ts`, `src/i18n/translations.ts`, `src/content/pages/mentoring-en.md`, `src/views/HomePage.astro`.
-- **Acceptance Criteria:**
-  - Tighten `src/data/cv.ts` by trimming the dense summary, turning passive/nominalized bullets into crisp impact-first phrasing, and dropping repetitive skill-group subtitles.
-  - Refine stiff English phrasing in `src/i18n/translations.ts` and `src/content/pages/mentoring-en.md` (for example, `"professional practitioner of sarcasm"`).
-  - Surface a clear, understated CV link in `src/views/HomePage.astro` hero actions.
-  - Zero modifications to `src/content/posts/` or book titles in `src/data/books.yaml`, and 100/100 Lighthouse scores preserved.
 
 ### `P2` — Unified Pagefind Client Search Helper
 - **Goal:** Eliminate duplicated search runtime logic and keep modal and full-page search behavior consistent.

@@ -39,7 +39,6 @@ export interface CvEarlyExperience {
 
 export interface CvSkillGroup {
   title: string;
-  description: string;
   items: string[];
 }
 
@@ -132,7 +131,7 @@ const cvEs: CvData = {
     location: 'Valladolid, España',
     currentStatus: 'En activo · SEAT:CODE',
     summary:
-      'Desarrollador de software senior y Tech Lead con más de 12 años diseñando y escalando sistemas backend distribuidos sobre la JVM (Java 17–25, Kotlin, Spring), Python y flujos agénticos con IA. Especializado en Clean Architecture, DDD, microservicios orientados a eventos, modernización de plataformas, API security, cloud-native e IaC en AWS y Kubernetes, observabilidad y CI/CD, con foco en Software Craftsmanship, DevEx y producto en 6 sectores.',
+      'Desarrollador de software senior y Tech Lead con más de 12 años diseñando y escalando sistemas backend distribuidos sobre la JVM (Java, Kotlin, Spring) y cloud (AWS, Kubernetes). Especializado en Clean Architecture, DDD, modernización de plataformas, observabilidad e ingeniería asistida por IA en 6 sectores.',
     highlights: [
       {
         value: '+12 años',
@@ -173,31 +172,31 @@ const cvEs: CvData = {
           bullets: [
             {
               label: 'Servicios core',
-              text: 'Evolución de un conjunto unificado de microservicios cloud-native de baja latencia en Kotlin y Java (21, 25) con Spring Boot y Spring Cloud para las apps de vehículo conectado MyCupra y MySeat en AWS.',
+              text: 'Evoluciono un conjunto unificado de microservicios cloud-native de baja latencia en Kotlin y Java (21, 25) con Spring Boot y Spring Cloud para las apps de vehículo conectado MyCupra y MySeat en AWS.',
             },
             {
               label: 'Modernización de plataforma',
-              text: 'Liderazgo de upgrades mayores de Spring Boot (3.x y 4.x) en librerías compartidas y microservicios, evaluación del runtime de Java 25 y refactorización de servicios core al 100 % en Kotlin.',
+              text: 'Lideré actualizaciones mayores de Spring Boot (3.x y 4.x) en librerías compartidas y microservicios, evalué la adopción de Java 25 y refactoricé servicios core al 100 % en Kotlin.',
             },
             {
               label: 'Seguridad y resiliencia',
-              text: 'Implementación de filtrado de tráfico y validación de peticiones en el edge —reduciendo notablemente la carga no deseada hacia servicios internos—, gestión de vulnerabilidades, container hardening y limpieza del ciclo de vida de APIs.',
+              text: 'Implementé filtrado de tráfico y validación de peticiones en el edge —reduciendo notablemente la carga innecesaria sobre servicios internos—, junto a gestión de vulnerabilidades, hardening de contenedores y saneamiento de APIs.',
             },
             {
               label: 'Rendimiento y arquitectura',
-              text: 'Reducción de latencia y tasa de errores en dominios core rediseñando límites de servicio, introduciendo persistencia interna para evitar llamadas externas redundantes, modernizando APIs REST y consolidando flujos de eventos.',
+              text: 'Reduje latencia y errores en dominios core rediseñando límites de servicio, añadiendo persistencia interna para evitar llamadas externas redundantes, modernizando APIs REST y consolidando flujos de eventos.',
             },
             {
               label: 'Mensajería y migraciones cloud',
-              text: 'Migración de WebSockets legacy a Azure Service Bus, ajuste de clústeres Kafka en AWS (retención, gobernanza y herramientas internas de inspección), migraciones de cuentas y datos con AWS DMS (runbooks y postmortems), Terraform (IaC) y upgrades controlados de MySQL en producción.',
+              text: 'Migré WebSockets legacy a Azure Service Bus, afiné clústeres Kafka en AWS (retención, gobernanza y utilidades de inspección), apoyé migraciones con AWS DMS (runbooks y postmortems), mantuve IaC en Terraform y ejecuté upgrades controlados de MySQL en producción.',
             },
             {
               label: 'Observabilidad y CI/CD',
-              text: 'Integración de versionado automático en Datadog, optimización de workflows en GitHub Actions, migración de logs ruidosos a métricas KPI estructuradas y soporte en incident response en producción.',
+              text: 'Integré versionado automático en Datadog, optimicé workflows de GitHub Actions, transformé logs ruidosos en métricas KPI y di soporte en respuesta a incidentes en producción.',
             },
             {
               label: 'IA agéntica, DevEx y liderazgo',
-              text: 'Estandarización de guías AGENTS.md para contexto estructurado y eficiencia de tokens, sesiones internas sobre flujos agénticos, utilidades internas (Bash, Postman), debates y spikes en el backend chapter, onboarding de equipos y tech hiring (pruebas técnicas y entrevistas).',
+              text: 'Estandaricé guías AGENTS.md para mejorar el contexto y la eficiencia de tokens, impartí sesiones internas sobre flujos agénticos, creé utilidades de equipo (Bash, Postman), lideré spikes en el backend chapter y participé en onboarding y entrevistas técnicas.',
             },
           ],
           stack: [
@@ -233,10 +232,10 @@ const cvEs: CvData = {
           team: 'Equipos Specialist Offer',
           sector: 'Comercio Electrónico y Marketplace',
           bullets: [
-            'Servicios de alto rendimiento para la ingesta y exposición de datos de producto y ofertas.',
-            'Flujos asíncronos orientados a eventos con Apache Kafka para desacoplar la publicación de catálogo.',
-            'Persistencia políglota con PostgreSQL, Redis y MongoDB sobre AWS gestionado (RDS, ElastiCache, S3).',
-            'Operación de microservicios en Docker y AWS EKS con pipelines en GitLab CI/CD e impulso de Clean Architecture, DDD y SOLID.',
+            'Desarrollé servicios de alto rendimiento para ingerir y exponer datos de catálogo y ofertas.',
+            'Desacoplé la publicación del catálogo mediante flujos asíncronos orientados a eventos con Apache Kafka.',
+            'Diseñé persistencia políglota con PostgreSQL, Redis y MongoDB sobre AWS gestionado (RDS, ElastiCache, S3).',
+            'Operé microservicios en Docker y AWS EKS con GitLab CI/CD impulsando Clean Architecture, DDD y SOLID.',
           ],
           stack: [
             'Java 17+',
@@ -261,16 +260,16 @@ const cvEs: CvData = {
       period: 'Ago 2014 – Nov 2021',
       location: 'Valladolid, España',
       summary:
-        'Progresión durante más de 7 años desde perfil junior hasta Tech Lead en proyectos críticos multicliente.',
+        'Más de 7 años de progresión desde desarrollador junior hasta Tech Lead en proyectos críticos multicliente.',
       roles: [
         {
           title: 'Senior Software Developer & Tech Lead',
           period: 'Ago 2019 – Nov 2021',
           sector: 'Banca, Logística, Retail',
           bullets: [
-            'Liderazgo técnico de APIs REST y microservicios empresariales bajo Clean Architecture y DDD.',
-            'Entrega full-stack con Spring Boot, Angular, PostgreSQL y MongoDB bajo metodologías ágiles (Scrum/Kanban).',
-            'Arquitectura cloud y middleware sobre Microsoft Azure y Red Hat (RHEL, OpenShift, 3Scale, SSO, AMQ), con QA automatizado (Testcontainers, RestAssured, SonarQube).',
+            'Lideré el diseño técnico de APIs REST y microservicios empresariales con Clean Architecture y DDD.',
+            'Entregué aplicaciones full-stack con Spring Boot, Angular, PostgreSQL y MongoDB bajo Scrum y Kanban.',
+            'Definí arquitectura cloud y middleware en Microsoft Azure y Red Hat (RHEL, OpenShift, 3Scale, SSO, AMQ) con QA automatizado (Testcontainers, RestAssured, SonarQube).',
           ],
           stack: [
             'Java',
@@ -293,9 +292,9 @@ const cvEs: CvData = {
           period: 'Ene 2016 – Sep 2019',
           sector: 'Banca, Aeronáutica, Logística, Retail',
           bullets: [
-            'Diseño y desarrollo de APIs REST y microservicios corporativos con Spring Boot, Angular, PostgreSQL y MongoDB.',
-            'Baterías de pruebas unitarias, de integración y API con JUnit 4/5, Mockito, PowerMock, RestAssured y AssertJ.',
-            'Despliegue en Red Hat OpenShift, JBoss EAP y Tomcat integrado con Jenkins, Azure DevOps y Nexus.',
+            'Diseñé y desarrollé APIs REST y microservicios corporativos con Spring Boot, Angular, PostgreSQL y MongoDB.',
+            'Construí suites de pruebas unitarias, de integración y API con JUnit 4/5, Mockito, PowerMock, RestAssured y AssertJ.',
+            'Desplegué aplicaciones en Red Hat OpenShift, JBoss EAP y Tomcat integrados con Jenkins, Azure DevOps y Nexus.',
           ],
           stack: [
             'Java',
@@ -314,9 +313,9 @@ const cvEs: CvData = {
           period: 'Ago 2014 – Ene 2016',
           sector: 'Aeronáutica, Logística, E-commerce, Industria',
           bullets: [
-            'Aplicaciones web Java con Spring, Seam, JSF/PrimeFaces, HTML5, CSS3 y JavaScript.',
-            'SPAs con AngularJS, Node.js, Express y Apache CouchDB para soluciones industriales y logísticas.',
-            'Portales corporativos y tiendas online en Drupal (6/7) y PrestaShop.',
+            'Desarrollé aplicaciones web Java con Spring, Seam, JSF/PrimeFaces, HTML5, CSS3 y JavaScript.',
+            'Construí SPAs con AngularJS, Node.js, Express y Apache CouchDB para clientes industriales y logísticos.',
+            'Implementé portales corporativos y tiendas online en Drupal (6/7) y PrestaShop.',
           ],
           stack: [
             'Java',
@@ -339,7 +338,7 @@ const cvEs: CvData = {
       period: 'Ene 2014 – Dic 2015',
       sector: 'Estudio Creativo, Sector Público, Pymes',
       bullets: [
-        'Web corporativa del estudio en Ruby on Rails, HTML5 y JavaScript, y sitios Joomla! CMS para pymes y administración pública.',
+        'Desarrollé la web corporativa del estudio en Ruby on Rails, HTML5 y JavaScript, además de sitios en Joomla! CMS para pymes y sector público.',
       ],
       stack: ['Ruby', 'Ruby on Rails', 'HTML5', 'JavaScript', 'Joomla! CMS'],
     },
@@ -349,7 +348,7 @@ const cvEs: CvData = {
       period: 'Jun 2014 – Sep 2014',
       sector: 'Presencia Web Corporativa',
       bullets: [
-        'Diseño, desarrollo y publicación de la web corporativa de la compañía con tecnologías web estándar.',
+        'Diseñé, desarrollé y publiqué la web corporativa de la compañía con tecnologías web estándar.',
       ],
       stack: ['HTML', 'CSS', 'JavaScript'],
     },
@@ -357,7 +356,6 @@ const cvEs: CvData = {
   skillGroups: [
     {
       title: 'Lenguajes y Frameworks Backend',
-      description: 'Núcleo JVM acompañado de Python, Bash y experiencia en Node.js y Ruby.',
       items: [
         'Java (17, 21, 25)',
         'Kotlin',
@@ -373,7 +371,6 @@ const cvEs: CvData = {
     },
     {
       title: 'Arquitectura y Prácticas',
-      description: 'Sistemas desacoplados, seguros, mantenibles y alineados con el dominio.',
       items: [
         'Solution Architecture',
         'Microservicios',
@@ -396,7 +393,6 @@ const cvEs: CvData = {
     },
     {
       title: 'IA e Ingeniería Agéntica',
-      description: 'Modelos de lenguaje y flujos agénticos aplicados al desarrollo.',
       items: [
         'IA',
         'LLMs (Claude, Gemini)',
@@ -412,7 +408,6 @@ const cvEs: CvData = {
     },
     {
       title: 'Datos y Mensajería',
-      description: 'Persistencia políglota y comunicación asíncrona fiable.',
       items: [
         'PostgreSQL',
         'MySQL',
@@ -427,7 +422,6 @@ const cvEs: CvData = {
     },
     {
       title: 'Cloud y Plataformas',
-      description: 'Cargas cloud-native, Infraestructura como Código y middleware empresarial.',
       items: [
         'AWS (EKS, RDS, DMS, S3, ElastiCache)',
         'Microsoft Azure',
@@ -442,7 +436,6 @@ const cvEs: CvData = {
     },
     {
       title: 'CI/CD, DevOps y Observabilidad',
-      description: 'Entregas automatizadas, análisis estático y visibilidad productiva.',
       items: [
         'CI/CD',
         'Git',
@@ -461,7 +454,6 @@ const cvEs: CvData = {
     },
     {
       title: 'Testing y Calidad',
-      description: 'Verificación automatizada de unidad, arquitectura, contrato e integración.',
       items: [
         'JUnit 4/5',
         'Kotest',
@@ -477,7 +469,6 @@ const cvEs: CvData = {
     },
     {
       title: 'Frontend y Web',
-      description: 'Interfaces modernas, accesibles y orientadas al rendimiento.',
       items: [
         'TypeScript',
         'JavaScript',
@@ -613,7 +604,7 @@ const cvEn: CvData = {
     location: 'Valladolid, Spain',
     currentStatus: 'Active · SEAT:CODE',
     summary:
-      'Senior software developer and Tech Lead with over 12 years of experience designing and scaling distributed backend systems on the JVM (Java 17–25, Kotlin, Spring), Python, and AI agentic workflows. Specialized in Clean Architecture, DDD, event-driven microservices, platform modernization, API security, cloud-native delivery and IaC on AWS and Kubernetes, observability, and CI/CD, with a strong focus on Software Craftsmanship, DevEx, and product delivery across 6 industries.',
+      'Senior software developer and Tech Lead with 12+ years building and scaling distributed backend systems on the JVM (Java, Kotlin, Spring) and cloud (AWS, Kubernetes). Focused on Clean Architecture, DDD, platform modernization, observability, and AI-assisted engineering across 6 industries.',
     highlights: [
       {
         value: '+12 years',
@@ -654,31 +645,31 @@ const cvEn: CvData = {
           bullets: [
             {
               label: 'Core services',
-              text: 'Engineer and evolve a unified suite of low-latency, cloud-native microservices in Kotlin and Java (21, 25) with Spring Boot and Spring Cloud powering the MyCupra and MySeat connected-vehicle apps on AWS.',
+              text: 'Build and evolve low-latency, cloud-native microservices in Kotlin and Java (21, 25) with Spring Boot and Spring Cloud powering the MyCupra and MySeat connected-vehicle apps on AWS.',
             },
             {
               label: 'Platform modernization',
-              text: 'Led major Spring Boot upgrades (3.x and 4.x) across shared libraries and distributed services, evaluated Java 25 runtime adoption, and refactored core services to 100% Kotlin.',
+              text: 'Led major Spring Boot 3.x and 4.x upgrades across shared libraries and distributed services, evaluated Java 25 adoption, and refactored core services to 100% Kotlin.',
             },
             {
               label: 'Security & resilience',
-              text: 'Implemented edge traffic-filtering and request-validation controls —substantially reducing unwanted load on internal services— alongside vulnerability management, container hardening, and API lifecycle cleanup.',
+              text: 'Cut unwanted load on internal services via edge traffic filtering and request validation, alongside vulnerability management, container hardening, and API lifecycle cleanup.',
             },
             {
               label: 'Performance & architecture',
-              text: 'Reduced latency and error rates across core connected-vehicle domains by redesigning service boundaries, adding internal persistence to cut redundant external calls, modernizing REST APIs, and consolidating event flows.',
+              text: 'Lowered latency and error rates in core domains by reshaping service boundaries, adding internal persistence to remove redundant external calls, modernizing REST APIs, and consolidating event flows.',
             },
             {
               label: 'Messaging & cloud migrations',
-              text: 'Migrated legacy WebSockets to Azure Service Bus, tuned AWS Kafka clusters (storage retention, governance, and cluster inspection tooling), supported AWS account and data migrations with AWS DMS (runbooks and postmortems), maintained Terraform IaC, and ran controlled production MySQL upgrades.',
+              text: 'Migrated legacy WebSockets to Azure Service Bus, tuned AWS Kafka clusters (retention, governance, inspection tooling), supported AWS DMS migrations with runbooks and postmortems, maintained Terraform IaC, and ran controlled production MySQL upgrades.',
             },
             {
               label: 'Observability & CI/CD',
-              text: 'Integrated automated release versioning in Datadog, optimized GitHub Actions pipelines, shifted noisy logs into structured KPI metrics, and supported production incident recovery.',
+              text: 'Added automated release versioning in Datadog, streamlined GitHub Actions pipelines, replaced noisy logs with structured KPI metrics, and supported production incident response.',
             },
             {
               label: 'Agentic AI, DevEx & leadership',
-              text: 'Standardized AGENTS.md guidelines for structured context and token efficiency, facilitated internal sessions on agentic workflows, built productivity utilities (Bash, Postman), led backend chapter spikes, supported new-team onboarding, and participated in tech hiring (code reviews and interviews).',
+              text: 'Standardized AGENTS.md guides for sharper context and token efficiency, ran internal sessions on agentic workflows, built team utilities (Bash, Postman), led backend chapter spikes, and supported onboarding and technical hiring.',
             },
           ],
           stack: [
@@ -714,10 +705,10 @@ const cvEn: CvData = {
           team: 'Specialist Offer Teams',
           sector: 'E-Commerce & Marketplace',
           bullets: [
-            'High-throughput services for ingesting and serving product and offer catalog data.',
-            'Asynchronous event-driven workflows with Apache Kafka to decouple catalog publication.',
-            'Polyglot persistence with PostgreSQL, Redis, and MongoDB on managed AWS services (RDS, ElastiCache, S3).',
-            'Operating microservices in Docker and AWS EKS with GitLab CI/CD pipelines while championing Clean Architecture, DDD, and SOLID.',
+            'Built high-throughput services to ingest and serve product catalog and offer data.',
+            'Decoupled catalog publishing through asynchronous, event-driven Apache Kafka pipelines.',
+            'Implemented polyglot persistence with PostgreSQL, Redis, and MongoDB on managed AWS services (RDS, ElastiCache, S3).',
+            'Operated microservices on Docker and AWS EKS with GitLab CI/CD while championing Clean Architecture, DDD, and SOLID.',
           ],
           stack: [
             'Java 17+',
@@ -742,16 +733,16 @@ const cvEn: CvData = {
       period: 'Aug 2014 – Nov 2021',
       location: 'Valladolid, Spain',
       summary:
-        'Over 7 years progressing from junior engineer to Tech Lead across mission-critical multi-client projects.',
+        '7+ years progressing from junior engineer to Tech Lead on mission-critical multi-client projects.',
       roles: [
         {
           title: 'Senior Software Developer & Tech Lead',
           period: 'Aug 2019 – Nov 2021',
           sector: 'Banking, Logistics, Retail',
           bullets: [
-            'Technical leadership for enterprise REST APIs and microservices built with Clean Architecture and DDD.',
-            'Full-stack delivery using Spring Boot, Angular, PostgreSQL, and MongoDB under agile practices (Scrum/Kanban).',
-            'Cloud architecture and middleware on Microsoft Azure and Red Hat (RHEL, OpenShift, 3Scale, SSO, AMQ), backed by automated QA (Testcontainers, RestAssured, SonarQube).',
+            'Led technical architecture for enterprise REST APIs and microservices using Clean Architecture and DDD.',
+            'Delivered full-stack applications with Spring Boot, Angular, PostgreSQL, and MongoDB under Scrum and Kanban.',
+            'Architected cloud and middleware solutions on Microsoft Azure and Red Hat (RHEL, OpenShift, 3Scale, SSO, AMQ) backed by automated QA (Testcontainers, RestAssured, SonarQube).',
           ],
           stack: [
             'Java',
@@ -774,9 +765,9 @@ const cvEn: CvData = {
           period: 'Jan 2016 – Sep 2019',
           sector: 'Banking, Aerospace, Logistics, Retail',
           bullets: [
-            'Design and development of corporate REST APIs and microservices with Spring Boot, Angular, PostgreSQL, and MongoDB.',
-            'Unit, integration, and API test suites with JUnit 4/5, Mockito, PowerMock, RestAssured, and AssertJ.',
-            'Deployments to Red Hat OpenShift, JBoss EAP, and Tomcat integrated with Jenkins, Azure DevOps, and Nexus.',
+            'Designed and built enterprise REST APIs and microservices with Spring Boot, Angular, PostgreSQL, and MongoDB.',
+            'Built unit, integration, and API test suites using JUnit 4/5, Mockito, PowerMock, RestAssured, and AssertJ.',
+            'Deployed services to Red Hat OpenShift, JBoss EAP, and Tomcat integrated with Jenkins, Azure DevOps, and Nexus.',
           ],
           stack: [
             'Java',
@@ -795,9 +786,9 @@ const cvEn: CvData = {
           period: 'Aug 2014 – Jan 2016',
           sector: 'Aerospace, Logistics, E-commerce, Manufacturing',
           bullets: [
-            'Java web applications with Spring, Seam, JSF/PrimeFaces, HTML5, CSS3, and JavaScript.',
-            'SPAs built with AngularJS, Node.js, Express, and Apache CouchDB for industrial and logistics solutions.',
-            'Corporate portals and online stores built with Drupal (6/7) and PrestaShop.',
+            'Built Java web applications with Spring, Seam, JSF/PrimeFaces, HTML5, CSS3, and JavaScript.',
+            'Developed SPAs with AngularJS, Node.js, Express, and Apache CouchDB for industrial and logistics teams.',
+            'Delivered corporate portals and online stores with Drupal (6/7) and PrestaShop.',
           ],
           stack: [
             'Java',
@@ -820,7 +811,7 @@ const cvEn: CvData = {
       period: 'Jan 2014 – Dec 2015',
       sector: 'Creative Studio, Public Sector, SMBs',
       bullets: [
-        'Studio corporate website in Ruby on Rails, HTML5, and JavaScript, plus Joomla! CMS sites for SMBs and public administration.',
+        'Built the studio corporate site in Ruby on Rails, HTML5, and JavaScript, plus Joomla! CMS sites for SMBs and public agencies.',
       ],
       stack: ['Ruby', 'Ruby on Rails', 'HTML5', 'JavaScript', 'Joomla! CMS'],
     },
@@ -830,7 +821,7 @@ const cvEn: CvData = {
       period: 'Jun 2014 – Sep 2014',
       sector: 'Corporate Web Presence',
       bullets: [
-        'Design, development, and launch of the company corporate website using standard web technologies.',
+        'Designed, built, and launched the company corporate website with standard web technologies.',
       ],
       stack: ['HTML', 'CSS', 'JavaScript'],
     },
@@ -838,7 +829,6 @@ const cvEn: CvData = {
   skillGroups: [
     {
       title: 'Backend Languages & Frameworks',
-      description: 'JVM core complemented by Python, Bash, and experience with Node.js and Ruby.',
       items: [
         'Java (17, 21, 25)',
         'Kotlin',
@@ -854,7 +844,6 @@ const cvEn: CvData = {
     },
     {
       title: 'Architecture & Engineering Practices',
-      description: 'Decoupled, secure, maintainable systems aligned with the business domain.',
       items: [
         'Solution Architecture',
         'Microservices',
@@ -877,7 +866,6 @@ const cvEn: CvData = {
     },
     {
       title: 'AI & Agentic Engineering',
-      description: 'Large language models and agentic workflows applied to software delivery.',
       items: [
         'AI',
         'LLMs (Claude, Gemini)',
@@ -893,7 +881,6 @@ const cvEn: CvData = {
     },
     {
       title: 'Data & Messaging',
-      description: 'Polyglot persistence and reliable asynchronous communication.',
       items: [
         'PostgreSQL',
         'MySQL',
@@ -908,7 +895,6 @@ const cvEn: CvData = {
     },
     {
       title: 'Cloud & Platforms',
-      description: 'Cloud-native workloads, Infrastructure as Code, and enterprise middleware.',
       items: [
         'AWS (EKS, RDS, DMS, S3, ElastiCache)',
         'Microsoft Azure',
@@ -923,7 +909,6 @@ const cvEn: CvData = {
     },
     {
       title: 'CI/CD, DevOps & Observability',
-      description: 'Automated delivery pipelines, static analysis, and production visibility.',
       items: [
         'CI/CD',
         'Git',
@@ -942,7 +927,6 @@ const cvEn: CvData = {
     },
     {
       title: 'Testing & Quality',
-      description: 'Automated unit, architecture, contract, and integration verification.',
       items: [
         'JUnit 4/5',
         'Kotest',
@@ -958,7 +942,6 @@ const cvEn: CvData = {
     },
     {
       title: 'Frontend & Web',
-      description: 'Modern, accessible, performance-oriented web interfaces.',
       items: [
         'TypeScript',
         'JavaScript',
