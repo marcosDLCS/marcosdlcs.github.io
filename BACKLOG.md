@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P2` | `Cohesion` | Unified Pagefind Client Search Helper |
 | `P2` | `Documentation` | Editorial Voice & Machine-Readable Endpoints Guide |
 | `P2` | `Simplicity` | Remove Legacy Single-Locale Wrappers & Declutter CV Skills Matrix |
 | `P2` | `Design` | Recruiter-Ready ATS Print/PDF Stylesheet for CV |
@@ -49,12 +48,7 @@ _No active tasks._
 
 ## 🔗 Cohesion
 
-### `P2` — Unified Pagefind Client Search Helper
-- **Goal:** Eliminate duplicated search runtime logic and keep modal and full-page search behavior consistent.
-- **Target Components:** `src/components/SearchModal.astro`, `src/views/SearchPage.astro`, new client helper module.
-- **Acceptance Criteria:**
-  - Consolidate the duplicated `pagefind.js` lazy loader, debouncing, keyboard handling, and state messaging into a single lightweight client module.
-  - Both the `⌘K` modal and `/search/` (`/en/search/`) share one implementation with zero visual or behavioral regressions.
+_No active tasks._
 
 ---
 

@@ -75,36 +75,57 @@ const t = getTranslations(locale);
   </div>
 </div>
 
-<script is:inline>
-  (() => {
-    const modal = document.getElementById('search-modal');
-    const input = document.getElementById('search-modal-input');
-    const statusEl = document.getElementById('search-modal-status');
-    const resultsBox = document.getElementById('search-modal-results');
-    const closeBtn = modal?.querySelector('[data-search-close]');
-    if (!modal || !input || !resultsBox || !closeBtn) return;
+<script>
+  import { createPagefindSearchController } from '../scripts/pagefindSearch';
 
-    const msgInitial = modal.dataset.msgInitial || '';
-    const msgNoResults = modal.dataset.msgNoResults || '';
-    const msgResultsOne = modal.dataset.msgResultsOne || '';
-    const msgResultsMany = modal.dataset.msgResultsMany || '';
-    const msgBuildHint = modal.dataset.msgBuildHint || '';
+  const modal = document.getElementById('search-modal');
+  const input = document.getElementById('search-modal-input');
+  const statusEl = document.getElementById('search-modal-status');
+  const resultsBox = document.getElementById('search-modal-results');
+  const closeBtn = modal?.querySelector('[data-search-close]');
 
-    let pagefindPromise = null;
-    let debounceTimer = null;
-    let selectedIndex = -1;
-    let lastFocused = null;
-    let inertedElements = [];
+  if (
+    modal instanceof HTMLElement &&
+    input instanceof HTMLInputElement &&
+    resultsBox instanceof HTMLElement &&
+    closeBtn instanceof HTMLElement &&
+    modal.dataset.bound !== 'true'
+  ) {
+    modal.dataset.bound = 'true';
 
-    const setStatus = (msg) => {
-      if (statusEl) statusEl.textContent = msg;
-    };
+    let lastFocused: Element | null = null;
+    let inertedElements: HTMLElement[] = [];
 
-    const setBackgroundInert = (active) => {
+    createPagefindSearchController({
+      input,
+      resultsBox,
+      statusEl,
+      messages: {
+        minChars: modal.dataset.msgInitial || '',
+        noResults: modal.dataset.msgNoResults || '',
+        resultsOne: modal.dataset.msgResultsOne || '',
+        resultsMany: modal.dataset.msgResultsMany || '',
+        buildHint: modal.dataset.msgBuildHint || '',
+      },
+      render: {
+        limit: 8,
+        messageClassName: 'px-2 py-4 text-center text-xs text-[var(--ink-muted)]',
+        linkClassName:
+          'block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]',
+        titleTag: 'div',
+        titleClassName: 'font-semibold text-[var(--ink)]',
+        excerptClassName: 'mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]',
+        activeClasses: ['bg-[var(--surface-subtle)]', 'border-[var(--accent)]'],
+        autoSelectFirst: true,
+      },
+    });
+
+    const setBackgroundInert = (active: boolean) => {
       if (active) {
         inertedElements = [];
         Array.from(document.body.children).forEach((child) => {
           if (
+            child instanceof HTMLElement &&
             child !== modal &&
             !child.contains(modal) &&
             child.tagName !== 'SCRIPT' &&
@@ -123,128 +144,12 @@ const t = getTranslations(locale);
       }
     };
 
-    const getFocusableElements = () =>
+    const getFocusableElements = (): HTMLElement[] =>
       Array.from(
         modal.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
-      ).filter((el) => el instanceof HTMLElement && !el.hidden && el.offsetParent !== null);
-
-    const loadPagefind = async () => {
-      if (!pagefindPromise) {
-        pagefindPromise = (async () => {
-          const pf = await import('/pagefind/pagefind.js');
-          if (typeof pf.init === 'function') await pf.init();
-          return pf;
-        })();
-      }
-      return pagefindPromise;
-    };
-
-    const sanitizeUrl = (rawUrl) => {
-      if (typeof rawUrl !== 'string') return '#';
-      const trimmed = rawUrl.trim();
-      if (!trimmed || trimmed.startsWith('//')) return '#';
-      try {
-        const parsed = new URL(trimmed, window.location.origin);
-        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '#';
-        return parsed.origin === window.location.origin
-          ? `${parsed.pathname}${parsed.search}${parsed.hash}`
-          : parsed.href;
-      } catch {
-        return '#';
-      }
-    };
-
-    const appendSafeExcerpt = (container, rawExcerpt) => {
-      if (typeof rawExcerpt !== 'string' || !rawExcerpt) return;
-      const doc = new DOMParser().parseFromString(rawExcerpt, 'text/html');
-      const walk = (nodes, target) => {
-        nodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            target.appendChild(document.createTextNode(node.textContent || ''));
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'MARK') {
-              const mark = document.createElement('mark');
-              mark.textContent = node.textContent || '';
-              target.appendChild(mark);
-            } else {
-              walk(Array.from(node.childNodes), target);
-            }
-          }
-        });
-      };
-      walk(Array.from(doc.body.childNodes), container);
-    };
-
-    const setMessage = (msg) => {
-      const p = document.createElement('p');
-      p.className = 'px-2 py-4 text-center text-xs text-[var(--ink-muted)]';
-      p.textContent = msg;
-      resultsBox.replaceChildren(p);
-      selectedIndex = -1;
-    };
-
-    const updateSelection = () => {
-      const items = Array.from(resultsBox.querySelectorAll('[data-search-result]'));
-      items.forEach((el, i) => {
-        const active = i === selectedIndex;
-        el.classList.toggle('bg-[var(--surface-subtle)]', active);
-        el.classList.toggle('border-[var(--accent)]', active);
-      });
-    };
-
-    const runQuery = async (query) => {
-      const trimmed = query.trim();
-      if (trimmed.length < 2) {
-        setMessage(msgInitial);
-        setStatus('');
-        return;
-      }
-
-      try {
-        const pf = await loadPagefind();
-        const search = await pf.search(trimmed);
-        if (!search.results.length) {
-          const noResultsMsg = msgNoResults.replace('{query}', trimmed);
-          setMessage(noResultsMsg);
-          setStatus(noResultsMsg);
-          return;
-        }
-        const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
-        const fragment = document.createDocumentFragment();
-        top.forEach((item) => {
-          const link = document.createElement('a');
-          link.href = sanitizeUrl(item.url);
-          link.setAttribute('data-search-result', '');
-          link.className =
-            'block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]';
-
-          const titleEl = document.createElement('div');
-          titleEl.className = 'font-semibold text-[var(--ink)]';
-          titleEl.textContent = item.meta?.title || item.url || '';
-
-          const excerptEl = document.createElement('p');
-          excerptEl.className = 'mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]';
-          appendSafeExcerpt(excerptEl, item.excerpt || '');
-
-          link.appendChild(titleEl);
-          link.appendChild(excerptEl);
-          fragment.appendChild(link);
-        });
-        resultsBox.replaceChildren(fragment);
-        setStatus(
-          search.results.length === 1
-            ? msgResultsOne
-            : msgResultsMany.replace('{count}', String(search.results.length)),
-        );
-        selectedIndex = 0;
-        updateSelection();
-      } catch {
-        setMessage(msgBuildHint);
-        setStatus(msgBuildHint);
-      }
-    };
+      ).filter((el): el is HTMLElement => el instanceof HTMLElement && !el.hidden && el.offsetParent !== null);
 
     const openModal = () => {
       if (!modal.classList.contains('hidden')) return;
@@ -281,27 +186,6 @@ const t = getTranslations(locale);
       if (e.target === modal) closeModal();
     });
 
-    input.addEventListener('input', () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => runQuery(input.value), 160);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      const items = Array.from(resultsBox.querySelectorAll('[data-search-result]'));
-      if (e.key === 'ArrowDown' && items.length) {
-        e.preventDefault();
-        selectedIndex = (selectedIndex + 1) % items.length;
-        updateSelection();
-      } else if (e.key === 'ArrowUp' && items.length) {
-        e.preventDefault();
-        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
-        updateSelection();
-      } else if (e.key === 'Enter' && selectedIndex >= 0 && items[selectedIndex]) {
-        e.preventDefault();
-        items[selectedIndex].click();
-      }
-    });
-
     document.addEventListener('keydown', (e) => {
       const isOpen = !modal.classList.contains('hidden');
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -332,5 +216,5 @@ const t = getTranslations(locale);
         }
       }
     });
-  })();
+  }
 </script>

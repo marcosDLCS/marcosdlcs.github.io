@@ -50,140 +50,53 @@ const t = getTranslations(locale);
     </div>
   </section>
 
-  <script is:inline>
-    (() => {
-      const root = document.getElementById('page-search-root');
-      const input = document.getElementById('page-search-input');
-      const statusEl = document.getElementById('page-search-status');
-      const resultsBox = document.getElementById('page-search-results');
-      if (!root || !input || !resultsBox) return;
+  <script>
+    import { createPagefindSearchController } from '../scripts/pagefindSearch';
 
-      const msgMinChars = root.dataset.msgMinChars || '';
-      const msgNoResults = root.dataset.msgNoResults || '';
-      const msgResultsOne = root.dataset.msgResultsOne || '';
-      const msgResultsMany = root.dataset.msgResultsMany || '';
-      const msgBuildHint = root.dataset.msgBuildHint || '';
+    const root = document.getElementById('page-search-root');
+    const input = document.getElementById('page-search-input');
+    const statusEl = document.getElementById('page-search-status');
+    const resultsBox = document.getElementById('page-search-results');
 
-      const setStatus = (msg) => {
-        if (statusEl) statusEl.textContent = msg;
-      };
+    if (
+      root instanceof HTMLElement &&
+      input instanceof HTMLInputElement &&
+      resultsBox instanceof HTMLElement &&
+      root.dataset.bound !== 'true'
+    ) {
+      root.dataset.bound = 'true';
 
-      let pagefindPromise = null;
-      let timer = null;
-
-      const getPagefind = async () => {
-        if (!pagefindPromise) {
-          pagefindPromise = (async () => {
-            const pf = await import('/pagefind/pagefind.js');
-            if (typeof pf.init === 'function') await pf.init();
-            return pf;
-          })();
-        }
-        return pagefindPromise;
-      };
-
-      const sanitizeUrl = (rawUrl) => {
-        if (typeof rawUrl !== 'string') return '#';
-        const trimmed = rawUrl.trim();
-        if (!trimmed || trimmed.startsWith('//')) return '#';
-        try {
-          const parsed = new URL(trimmed, window.location.origin);
-          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '#';
-          return parsed.origin === window.location.origin
-            ? `${parsed.pathname}${parsed.search}${parsed.hash}`
-            : parsed.href;
-        } catch {
-          return '#';
-        }
-      };
-
-      const appendSafeExcerpt = (container, rawExcerpt) => {
-        if (typeof rawExcerpt !== 'string' || !rawExcerpt) return;
-        const doc = new DOMParser().parseFromString(rawExcerpt, 'text/html');
-        const walk = (nodes, target) => {
-          nodes.forEach((node) => {
-            if (node.nodeType === Node.TEXT_NODE) {
-              target.appendChild(document.createTextNode(node.textContent || ''));
-            } else if (node.nodeType === Node.ELEMENT_NODE) {
-              if (node.tagName === 'MARK') {
-                const mark = document.createElement('mark');
-                mark.textContent = node.textContent || '';
-                target.appendChild(mark);
-              } else {
-                walk(Array.from(node.childNodes), target);
-              }
-            }
-          });
-        };
-        walk(Array.from(doc.body.childNodes), container);
-      };
-
-      const setMessage = (msg) => {
-        const p = document.createElement('p');
-        p.className = 'text-sm text-[var(--ink-muted)]';
-        p.textContent = msg;
-        resultsBox.replaceChildren(p);
-      };
-
-      const search = async (q) => {
-        const trimmed = q.trim();
-        if (trimmed.length < 2) {
-          setMessage(msgMinChars);
-          setStatus('');
-          return;
-        }
-        try {
-          const pf = await getPagefind();
-          const res = await pf.search(trimmed);
-          if (!res.results.length) {
-            const noResultsMsg = msgNoResults.replace('{query}', trimmed);
-            setMessage(noResultsMsg);
-            setStatus(noResultsMsg);
-            return;
-          }
-          const items = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
-          const fragment = document.createDocumentFragment();
-          items.forEach((item) => {
-            const link = document.createElement('a');
-            link.href = sanitizeUrl(item.url);
-            link.className =
-              'block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]';
-
-            const titleEl = document.createElement('h2');
-            titleEl.className = 'text-base font-semibold text-[var(--ink)]';
-            titleEl.textContent = item.meta?.title || item.url || '';
-
-            const excerptEl = document.createElement('p');
-            excerptEl.className = 'mt-1 text-xs leading-relaxed text-[var(--ink-muted)]';
-            appendSafeExcerpt(excerptEl, item.excerpt || '');
-
-            link.appendChild(titleEl);
-            link.appendChild(excerptEl);
-            fragment.appendChild(link);
-          });
-          resultsBox.replaceChildren(fragment);
-          setStatus(
-            res.results.length === 1
-              ? msgResultsOne
-              : msgResultsMany.replace('{count}', String(res.results.length)),
-          );
-        } catch {
-          setMessage(msgBuildHint);
-          setStatus(msgBuildHint);
-        }
-      };
+      const controller = createPagefindSearchController({
+        input,
+        resultsBox,
+        statusEl,
+        messages: {
+          minChars: root.dataset.msgMinChars || '',
+          noResults: root.dataset.msgNoResults || '',
+          resultsOne: root.dataset.msgResultsOne || '',
+          resultsMany: root.dataset.msgResultsMany || '',
+          buildHint: root.dataset.msgBuildHint || '',
+        },
+        render: {
+          limit: 15,
+          messageClassName: 'text-sm text-[var(--ink-muted)]',
+          linkClassName:
+            'block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]',
+          titleTag: 'h2',
+          titleClassName: 'text-base font-semibold text-[var(--ink)]',
+          excerptClassName: 'mt-1 text-xs leading-relaxed text-[var(--ink-muted)]',
+          activeClasses: ['border-[var(--accent)]', 'bg-[var(--surface-subtle)]'],
+          inactiveClasses: ['border-[var(--border)]', 'bg-[var(--surface-elevated)]'],
+          autoSelectFirst: false,
+        },
+      });
 
       const params = new URLSearchParams(window.location.search);
       const initialQ = params.get('q');
       if (initialQ) {
         input.value = initialQ;
-        search(initialQ);
+        void controller.runQuery(initialQ);
       }
-
-      input.addEventListener('input', () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => search(input.value), 160);
-      });
-    })();
+    }
   </script>
 </BaseLayout>
