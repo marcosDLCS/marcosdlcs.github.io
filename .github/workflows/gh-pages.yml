@@ -37,6 +37,9 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: npx astro check && npm run build
 
+      - name: Verify static links, hreflang, and metadata hygiene
+        run: npm run test:hygiene
+
       - name: Audit accessibility and performance (Lighthouse 100/100)
         run: npm run test:audit
 

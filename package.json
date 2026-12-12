@@ -9,8 +9,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "new-post": "node scripts/new-post.mjs",
+    "test:hygiene": "node --test tests/hygiene.test.mjs",
     "test:audit": "node --test tests/audit.test.mjs",
-    "test": "npm run test:audit"
+    "test": "npm run test:hygiene && npm run test:audit"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

@@ -25,9 +25,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 ## 📊 Prioritized Task Overview
 
-| Priority | Category | Task |
-| :---: | :--- | :--- |
-| `P3` | `Security` | Automated Static Link, `hreflang` & Metadata Hygiene Test |
+_No active tasks._
 
 ---
 
@@ -51,12 +49,7 @@ _No active tasks._
 
 ## 🛡️ Security
 
-### `P3` — Automated Static Link, `hreflang` & Metadata Hygiene Test
-- **Goal:** Catch broken internal links, missing `rel="noopener noreferrer"` attributes, malformed JSON-LD, or broken `hreflang` pairs automatically in CI.
-- **Target Components:** `tests/`, `package.json`, `.github/workflows/gh-pages.yml`.
-- **Acceptance Criteria:**
-  - Add a fast Node test script under `tests/` (wired into `npm test` / CI) scanning built HTML in `dist/` to verify internal routes, external link attributes, `hreflang` reciprocity, `robots.txt`/`llms.txt`, and JSON-LD parseability.
-  - Suite executes in under 2 seconds against `dist/` and fails on any regression.
+_No active tasks._
 
 ---
 
