@@ -1,15 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { formatDate } from '../i18n/utils';
 
 export type PostEntry = CollectionEntry<'posts'>;
 
 export async function getPublishedPosts(): Promise<PostEntry[]> {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-}
-
-export function formatDateEs(date: Date): string {
-  return formatDate(date, 'es');
 }
 
 export function collectTaxonomyCounts(

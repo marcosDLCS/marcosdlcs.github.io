@@ -20,7 +20,3 @@ export function formatReadingTime(markdown: string | undefined, locale: Locale =
   const minutes = estimateReadingMinutes(markdown);
   return locale === 'en' ? `${minutes} min read` : `${minutes} min de lectura`;
 }
-
-export function formatReadingTimeEs(markdown: string | undefined): string {
-  return formatReadingTime(markdown, 'es');
-}

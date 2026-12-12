@@ -9,6 +9,5 @@ export const site = {
     category: '',
     categoryId: '',
     mapping: 'pathname',
-    lang: 'es',
   },
 } as const;

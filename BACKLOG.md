@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P2` | `Simplicity` | Remove Legacy Single-Locale Wrappers & Declutter CV Skills Matrix |
 | `P2` | `Design` | Recruiter-Ready ATS Print/PDF Stylesheet for CV |
 | `P3` | `Security` | Automated Static Link, `hreflang` & Metadata Hygiene Test |
 
@@ -70,13 +69,7 @@ _No active tasks._
 
 ## 🧹 Simplicity
 
-### `P2` — Remove Legacy Single-Locale Wrappers & Declutter CV Skills Matrix
-- **Goal:** Trim dead or redundant code and keep Marcos's current senior stack front and center.
-- **Target Components:** `src/utils/posts.ts`, `src/utils/readingTime.ts`, `src/config/site.ts`, `src/data/cv.ts`.
-- **Acceptance Criteria:**
-  - Remove obsolete single-locale wrappers (`formatDateEs` in `src/utils/posts.ts`, `formatReadingTimeEs` in `src/utils/readingTime.ts`, unused `site.giscus.lang` in `src/config/site.ts`).
-  - Prune low-signal legacy items (`SVN`, `PowerMock`, `Drupal / PrestaShop / Joomla!`, `JSF / PrimeFaces`, `CouchDB`) from top-level `skillGroups` in `src/data/cv.ts` while retaining them under early experience roles for historical accuracy.
-  - Zero unused exports reported by `astro check`, cleaner skills section on `/cv/` and `/en/cv/`, and 100/100 Lighthouse audit passing.
+_No active tasks._
 
 ---
 
