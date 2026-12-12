@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P2` | `Design` | Recruiter-Ready ATS Print/PDF Stylesheet for CV |
 | `P3` | `Security` | Automated Static Link, `hreflang` & Metadata Hygiene Test |
 
 ---
@@ -75,10 +74,4 @@ _No active tasks._
 
 ## 🎨 Design
 
-### `P2` — Recruiter-Ready ATS Print/PDF Stylesheet for CV
-- **Goal:** Make the CV's "Print / PDF" action produce a crisp, clean, ATS-parseable PDF regardless of the active UI theme.
-- **Target Components:** `src/views/CvPage.astro`.
-- **Acceptance Criteria:**
-  - Force light-background/dark-ink tokens inside `@media print` even when printing from dark or high-contrast mode.
-  - Define clean `@page` margins and heading break rules (`break-after: avoid`), stripping decorative pills/borders that clutter printed pages.
-  - Printing `/cv/` and `/en/cv/` yields high-contrast black-on-white typography with clean pagination and selectable text.
+_No active tasks._

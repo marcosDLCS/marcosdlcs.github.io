@@ -34,17 +34,17 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
   locale={locale}
   structuredDataType="profile"
 >
-  <article data-pagefind-body class="space-y-12">
+  <article data-pagefind-body class="cv-article space-y-12">
     <header class="cv-card relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-xs sm:p-10">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+      <div class="cv-meta-badges flex flex-wrap items-center gap-2.5">
+        <span class="cv-badge inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
           <span
-            class="h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
+            class="cv-status-dot h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
             aria-hidden="true"
           ></span>
           <span>{cvProfile.currentStatus}</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
+        <span class="cv-badge inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
@@ -72,7 +72,11 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
         {cvProfile.summary}
       </p>
 
-      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <p class="hidden print:block mt-2 font-mono text-xs text-[var(--ink-muted)]">
+        mdlcs.dev · linkedin.com/in/marcosdlcs · github.com/marcosDLCS
+      </p>
+
+      <div class="cv-highlights mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cvProfile.highlights.map((item) => (
           <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
             <p class="font-mono text-lg font-bold text-[var(--ink)] sm:text-xl">{item.value}</p>
@@ -172,12 +176,12 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
         <span class="font-mono text-xs text-[var(--ink-muted)]">{t.cv.experienceRange}</span>
       </div>
 
-      <div class="relative space-y-6 sm:border-l-2 sm:border-[var(--border)] sm:pl-6">
+      <div class="cv-timeline relative space-y-6 sm:border-l-2 sm:border-[var(--border)] sm:pl-6">
         {cvExperience.map((item) => (
           <article class="cv-card cv-experience-card relative rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6">
             <span
               class:list={[
-                'hidden sm:block absolute -left-[31px] top-7 h-3 w-3 rounded-full ring-4 ring-[var(--surface)]',
+                'cv-timeline-dot hidden sm:block absolute -left-[31px] top-7 h-3 w-3 rounded-full ring-4 ring-[var(--surface)]',
                 item.current ? 'bg-[var(--accent)]' : 'bg-[var(--border)]',
               ]}
               aria-hidden="true"
@@ -188,7 +192,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                 <div class="flex flex-wrap items-center gap-2.5">
                   <h3 class="text-xl font-bold text-[var(--ink)]">{item.company}</h3>
                   {item.current && (
-                    <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                    <span class="cv-badge rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
                       {t.cv.currentBadge}
                     </span>
                   )}
@@ -208,7 +212,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
             <div class="mt-4 divide-y divide-[var(--border)]">
               {item.roles.map((role, idx) => (
-                <div class:list={[idx > 0 ? 'pt-5' : '', idx < item.roles.length - 1 ? 'pb-5' : '']}>
+                <div class:list={['cv-role-block', idx > 0 ? 'pt-5' : '', idx < item.roles.length - 1 ? 'pb-5' : '']}>
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <h4 class="text-base font-bold text-[var(--ink)]">{role.title}</h4>
@@ -217,7 +221,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                       )}
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                      <span class="cv-badge rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
                         {role.sector}
                       </span>
                       {item.roles.length > 1 && (
@@ -247,7 +251,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                     ))}
                   </ul>
 
-                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(role.title)}>
+                  <ul class="cv-tag-list mt-4 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(role.title)}>
                     {role.stack.map((tech) => (
                       <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink)]">
                         {tech}
@@ -286,7 +290,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                     </li>
                   ))}
                 </ul>
-                <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(item.company)}>
+                <ul class="cv-tag-list mt-3 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(item.company)}>
                   {item.stack.map((tech) => (
                     <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
                       {tech}
@@ -314,7 +318,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
         {cvSkillGroups.map((group) => (
           <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
             <h3 class="text-base font-bold text-[var(--ink)]">{group.title}</h3>
-            <ul class="mt-3 flex flex-wrap gap-1.5">
+            <ul class="cv-tag-list mt-3 flex flex-wrap gap-1.5">
               {group.items.map((skill) => (
                 <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ink)]">
                   {skill}
@@ -346,7 +350,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
           <article class="cv-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                <span class="cv-badge rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
                   {project.slug}
                 </span>
                 <div class="flex items-center gap-3 text-xs font-semibold">
@@ -395,7 +399,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
               </ul>
             </div>
 
-            <ul class="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+            <ul class="cv-tag-list mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
               {project.stack.map((tech) => (
                 <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
                   {tech}
@@ -421,7 +425,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
             <div class="flex flex-wrap items-start justify-between gap-2">
               <h3 class="text-base font-bold text-[var(--ink)]">{edu.degree}</h3>
               {edu.badge && (
-                <span class="shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                <span class="cv-badge shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
                   {edu.badge}
                 </span>
               )}
@@ -608,25 +612,135 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
   </script>
 
   <style>
+    @page {
+      margin: 14mm 14mm 16mm;
+    }
+
     @media print {
+      :global(:root),
+      :global(html.dark),
+      :global(html.high-contrast) {
+        color-scheme: light !important;
+        --surface: #ffffff !important;
+        --surface-elevated: #ffffff !important;
+        --surface-subtle: #ffffff !important;
+        --ink: #0f172a !important;
+        --ink-muted: #334155 !important;
+        --accent: #0f172a !important;
+        --accent-soft: #ffffff !important;
+        --border: #cbd5e1 !important;
+      }
+
+      :global(html),
+      :global(body) {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
       :global(body > header),
       :global(body > footer),
-      .print-hidden {
+      :global(#search-modal),
+      :global(a[href="#main-content"]),
+      .print-hidden,
+      .cv-status-dot,
+      .cv-timeline-dot {
         display: none !important;
       }
 
       :global(main) {
         max-width: 100% !important;
         padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .cv-article > * + * {
+        margin-top: 1.25rem !important;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #000000 !important;
+      }
+
+      p,
+      li {
+        orphans: 3;
+        widows: 3;
       }
 
       .cv-card {
-        break-inside: avoid;
+        border: 0 !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .cv-experience-card {
         break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .cv-role-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .cv-timeline {
+        border-left: 0 !important;
+        padding-left: 0 !important;
+      }
+
+      .cv-highlights > div {
+        border: 0 !important;
+        border-left: 2px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        padding: 0.25rem 0 0.25rem 0.6rem !important;
+        background: transparent !important;
+      }
+
+      .cv-badge {
+        border: 0 !important;
+        background: transparent !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        color: #334155 !important;
+      }
+
+      .cv-tag-list {
+        gap: 0 !important;
+        border-top: 0 !important;
+        padding-top: 0 !important;
+        margin-top: 0.35rem !important;
+      }
+
+      .cv-tag-list li {
+        border: 0 !important;
+        background: transparent !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        font-size: 8.5pt !important;
+        color: #334155 !important;
+      }
+
+      .cv-tag-list li:not(:last-child)::after {
+        content: ', ';
+        margin-right: 0.25rem;
+      }
+
+      a {
+        color: #0f172a !important;
+        text-decoration: none !important;
       }
     }
   </style>
