@@ -11,18 +11,18 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 ### Core Capabilities
 - **✍️ Editorial Blog (`src/content/posts/`):** Zod-validated Markdown articles with colocated WebP/AVIF optimized images, Shiki dual-theme syntax highlighting, reading time, sticky Table of Contents, lightbox, and multi-part series navigation.
 - **📚 Interactive Reading Club (`src/data/books.yaml`, `/books/`):** Zod-validated YAML catalog rendered with client-side progressive filtering by reading status, language, and category.
-- **🔎 Instant Static Search (`Pagefind`):** Post-build Spanish search index powering both the `⌘K` modal (`SearchModal.astro`) and `/search/`.
-- **📣 Syndication & Social Cards:** Build-time 1200×630 PNG OG images (`/og/<slug>.png` via `satori` + `@resvg/resvg-js`), RSS (`/index.xml`), and Sitemap (`/sitemap-index.xml`).
+- **🔎 Instant Static Search (`Pagefind`):** Post-build Spanish/English search index powering both the `⌘K` modal (`SearchModal.astro`) and `/search/` via the shared client module (`src/scripts/pagefindSearch.ts`).
+- **📣 Syndication, Social Cards & Discoverability:** Build-time 1200×630 PNG OG images (`/og/<slug>.png` via `satori` + `@resvg/resvg-js`), schema.org JSON-LD (`WebSite`, `ProfilePage`, `Person`, `BlogPosting`, `CollectionPage`, `BreadcrumbList`), RSS (`/index.xml`), Sitemap (`/sitemap-index.xml`), `/robots.txt`, `/llms.txt`, and JSON Resume (`/cv.json`).
 
 ---
 
 ## 2. 🧩 Architecture & Directory Boundaries
 
 - **Content & Data (`src/content/`, `src/data/`, `src/content.config.ts`):** Posts live in `src/content/posts/YYYY_MM-slug/index.md` (+ `images/`); standalone pages (`mentoring.md`, `mentoring-en.md`) live in `src/content/pages/`; reading club data lives in `src/data/books.yaml`; bilingual CV data lives in `src/data/cv.ts`.
-- **i18n & Configuration (`src/i18n/`, `src/config/site.ts`, `src/utils/`):** Bilingual UI strings, locale routing helpers (`/` default Spanish, `/en/` English) in `src/i18n/`, site/Giscus metadata (`site.ts`), post filtering/sorting/taxonomies (`posts.ts`), and localized reading-time estimator (`readingTime.ts`).
+- **i18n, Scripts & Utilities (`src/i18n/`, `src/config/site.ts`, `src/utils/`, `src/scripts/`):** Bilingual UI strings, locale routing helpers (`/` default Spanish, `/en/` English) in `src/i18n/`, site/Giscus metadata (`site.ts`), post filtering/sorting/taxonomies (`posts.ts`), localized reading-time estimator (`readingTime.ts`), schema.org JSON-LD builders (`structuredData.ts`), and the shared Pagefind client (`pagefindSearch.ts`).
 - **Layouts, Views & Components (`src/layouts/`, `src/views/`, `src/components/`):** `BaseLayout`, `PostLayout`, `PageLayout`, shared localized page views (`src/views/`), plus modular UI (`Header`, `LanguageSwitcher`, `Footer`, `ThemeToggle`, `SearchModal`, `SEOHead`, `TableOfContents`, `SeriesNav`, `PostFooter`, `Giscus`, `BookCard`, `Lightbox`).
-- **Routes & Endpoints (`src/pages/`):** File-based static routes mirrored for ES (`/`, `/cv/`, `/posts/[slug]/`, `/books/`, `/mentoring/`, `/search/`, `/tags/`, `/categories/`) and EN (`/en/...`), `/index.xml`, and `/og/[slug].png`.
-- **Static & Scripts (`public/`, `scripts/`):** Root static files (`public/CNAME`, favicons) and `scripts/new-post.mjs`.
+- **Routes & Endpoints (`src/pages/`):** File-based static routes mirrored for ES (`/`, `/cv/`, `/posts/[slug]/`, `/books/`, `/mentoring/`, `/search/`, `/tags/`, `/categories/`) and EN (`/en/...`), bilingual `404.astro`, `/index.xml`, `/llms.txt`, `/cv.json`, and `/og/[slug].png`.
+- **Static & Scripts (`public/`, `scripts/`):** Root static files (`public/CNAME`, `public/robots.txt`, favicons) and build/authoring scripts (`scripts/new-post.mjs`, `scripts/prune-pagefind.mjs`).
 
 ---
 
@@ -52,6 +52,7 @@ Operational manual, architecture reference, and non-negotiable invariants for au
 ## 5. 🤖 Directives for Autonomous AI Agents
 
 - **✅ Pre-Commit Verification Gate:** Always run `npx astro check && npm run build && npm run test:audit` (`ASTRO_TELEMETRY_DISABLED=1` if sandboxed) and confirm zero errors/warnings and 100/100 Lighthouse scores before finalizing any change.
+- **✍️ Editorial Voice & Copy Standards:** Write ES/EN UI, profile, mentoring, and Reading Club copy in a natural, direct, human voice—avoid literal translations and buzzword filler. Keep CV bullets concise, impact-first, active-voice, and ATS-friendly. Never translate or rewrite blog posts (`src/content/posts/`) or book titles (`src/data/books.yaml`) unless explicitly asked.
 - **📚 Goodreads Link & Language Verification:** Whenever adding or updating entries in `src/data/books.yaml`, always verify that every Goodreads `url` is valid, resolves to the right book, and points specifically to the edition in the exact matching `language` (`es` → Spanish edition, `en` → English edition) rather than the default/English edition.
 - **📝 Conventional Commits:** Use clear Conventional Commits (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`).
 - **📋 Backlog Synchronization:** Track future improvements in [`BACKLOG.md`](BACKLOG.md) under the 7 categories (`Features`, `Architecture`, `Cohesion`, `Security`, `Documentation`, `Simplicity`, `Design`; max **2 tasks per category**) and remove completed items from both the summary table and category section inside the same commit.

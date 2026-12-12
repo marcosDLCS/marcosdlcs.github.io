@@ -22,15 +22,26 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an in
 
 - **Framework:** [Astro](https://astro.build/) (`src/content.config.ts` with Zod-validated Content Collections)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite` + `@tailwindcss/typography`) with dark/light theme support
-- **Search:** [Pagefind](https://pagefind.app/) static index (`⌘K` modal + `/search/`)
-- **Social Cards & Syndication:** Build-time PNG OG images (`satori` + `@resvg/resvg-js`), RSS (`/index.xml`), and Sitemap (`/sitemap-index.xml`)
+- **Search:** [Pagefind](https://pagefind.app/) static index (`⌘K` modal + `/search/`) powered by a shared client module (`src/scripts/pagefindSearch.ts`)
+- **Social Cards, Metadata & Syndication:** Build-time PNG OG images (`satori` + `@resvg/resvg-js`), schema.org JSON-LD (`Person`, `ProfilePage`, `BlogPosting`, `CollectionPage`, `BreadcrumbList`), RSS (`/index.xml`), Sitemap (`/sitemap-index.xml`), `/robots.txt`, `/llms.txt`, and JSON Resume (`/cv.json`)
 - **CI/CD:** GitHub Actions native Pages artifact deployment ([`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml))
+
+### Machine-Readable & Syndication Endpoints
+
+| Endpoint | Format / Role | Source |
+| :--- | :--- | :--- |
+| `/robots.txt` | Crawler policy and sitemap reference | [`public/robots.txt`](public/robots.txt) |
+| `/llms.txt` | Plain-text site, CV, and article summary for AI agents | [`src/pages/llms.txt.ts`](src/pages/llms.txt.ts) |
+| `/cv.json` | JSON Resume (`v1.0.0`) generated from bilingual CV data | [`src/pages/cv.json.ts`](src/pages/cv.json.ts) |
+| `/index.xml` | RSS 2.0 feed of published blog posts | [`src/pages/index.xml.ts`](src/pages/index.xml.ts) |
+| `/sitemap-index.xml` | Localized ES/EN XML sitemap | `@astrojs/sitemap` |
+| `/og/<slug>.png` | Build-time 1200×630 PNG social preview cards | [`src/pages/og/[slug].png.ts`](src/pages/og/%5Bslug%5D.png.ts) |
 
 ### Project Structure
 
 ```text
-├── public/                 # Static files served at root (CNAME, favicons)
-├── scripts/                # Authoring helpers (new-post.mjs)
+├── public/                 # Static files served at root (CNAME, robots.txt, favicons)
+├── scripts/                # Authoring & build helpers (new-post.mjs, prune-pagefind.mjs)
 ├── src/
 │   ├── components/         # Header, LanguageSwitcher, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
 │   ├── content/
@@ -39,9 +50,10 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an in
 │   ├── data/               # Club de lectura catalog (books.yaml) & bilingual CV (cv.ts)
 │   ├── i18n/               # Locale config, route/date helpers, and ES/EN UI translations
 │   ├── layouts/            # BaseLayout, PostLayout, PageLayout
-│   ├── pages/              # File-based ES & /en/ routes, RSS (/index.xml), OG (/og/[slug].png)
+│   ├── pages/              # ES & /en/ routes, 404.astro, /index.xml, /llms.txt, /cv.json, /og/[slug].png
+│   ├── scripts/            # Client-side runtime modules (pagefindSearch.ts)
 │   ├── styles/global.css   # Tailwind CSS v4 tokens & editorial prose rules
-│   ├── utils/              # Post helpers & localized reading-time estimator
+│   ├── utils/              # Post helpers, reading-time estimator, and schema.org JSON-LD builders
 │   └── views/              # Shared localized page view templates
 └── astro.config.mjs        # Site URL, Sitemap, Shiki & rehype-external-links config
 ```
@@ -58,6 +70,7 @@ npm run dev                    # Start dev server at http://localhost:4321
 npm run check                  # Run Astro + TypeScript diagnostics
 npm run build                  # Build static site to dist/ and index with Pagefind
 npm run preview                # Preview production build (required to test Pagefind locally)
+npm run test:audit             # Run Lighthouse 100/100 performance & accessibility audit
 ```
 
 ---

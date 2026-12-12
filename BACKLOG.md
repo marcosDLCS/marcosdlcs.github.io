@@ -27,7 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P2` | `Documentation` | Editorial Voice & Machine-Readable Endpoints Guide |
 | `P2` | `Simplicity` | Remove Legacy Single-Locale Wrappers & Declutter CV Skills Matrix |
 | `P2` | `Design` | Recruiter-Ready ATS Print/PDF Stylesheet for CV |
 | `P3` | `Security` | Automated Static Link, `hreflang` & Metadata Hygiene Test |
@@ -65,12 +64,7 @@ _No active tasks._
 
 ## 📚 Documentation
 
-### `P2` — Editorial Voice & Machine-Readable Endpoints Guide
-- **Goal:** Keep repository guidance aligned with the site's curated writing style and discoverability architecture.
-- **Target Components:** `AGENTS.md`, `README.md`.
-- **Acceptance Criteria:**
-  - Add a concise editorial-tone guideline to `AGENTS.md` covering natural, direct ES/EN phrasing, concise ATS-friendly CV bullets, and avoiding buzzword filler.
-  - Document `/robots.txt`, `/llms.txt`, and `/cv.json` in `README.md` once shipped.
+_No active tasks._
 
 ---
 
