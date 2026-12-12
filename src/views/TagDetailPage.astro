@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import type { Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
 import type { PostEntry } from '../utils/posts';
 
 interface Props {
@@ -13,12 +14,20 @@ interface Props {
 
 const { tag, posts, locale = 'es' } = Astro.props;
 const t = getTranslations(locale);
+const breadcrumbs = [
+  { name: t.nav.links.home, path: localizePath('/', locale) },
+  { name: t.nav.links.blog, path: localizePath('/posts/', locale) },
+  { name: t.taxonomies.tagsTitle, path: localizePath('/tags/', locale) },
+  { name: `#${tag}`, path: localizePath(`/tags/${tag}/`, locale) },
+];
 ---
 
 <BaseLayout
   title={t.taxonomies.tagPageTitle(tag)}
   description={t.taxonomies.tagPageDescription(tag)}
   locale={locale}
+  structuredDataType="collection"
+  breadcrumbs={breadcrumbs}
 >
   <header class="mb-8 border-b border-[var(--border)] pb-5">
     <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">

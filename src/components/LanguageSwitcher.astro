@@ -9,8 +9,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const esHref = localizePath(Astro.url.pathname, 'es');
-const enHref = localizePath(Astro.url.pathname, 'en');
+const isNotFound = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
+const esHref = isNotFound ? '/' : localizePath(Astro.url.pathname, 'es');
+const enHref = isNotFound ? '/en/' : localizePath(Astro.url.pathname, 'en');
 ---
 
 <div
@@ -22,7 +23,7 @@ const enHref = localizePath(Astro.url.pathname, 'en');
     href={esHref}
     hreflang="es"
     lang="es"
-    aria-current={locale === 'es' ? 'page' : undefined}
+    aria-current={!isNotFound && locale === 'es' ? 'page' : undefined}
     aria-label="ES — Español"
     title={locale === 'es' ? 'Español' : t.nav.switchToEs}
     class:list={[
@@ -38,7 +39,7 @@ const enHref = localizePath(Astro.url.pathname, 'en');
     href={enHref}
     hreflang="en"
     lang="en"
-    aria-current={locale === 'en' ? 'page' : undefined}
+    aria-current={!isNotFound && locale === 'en' ? 'page' : undefined}
     aria-label="EN — English"
     title={locale === 'en' ? 'English' : t.nav.switchToEn}
     class:list={[

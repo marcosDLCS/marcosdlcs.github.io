@@ -41,6 +41,14 @@ const {
 const readingTime = formatReadingTime(post.body, locale);
 const postLangAttr = language !== locale ? language : undefined;
 const postLangName = t.posts.languages[language];
+const breadcrumbs = [
+  { name: t.nav.links.home, path: localizePath('/', locale) },
+  { name: t.nav.links.blog, path: localizePath('/posts/', locale) },
+  ...(categories[0]
+    ? [{ name: categories[0], path: localizePath(`/categories/${categories[0]}/`, locale) }]
+    : []),
+  { name: title, path: localizePath(`/posts/${slug}/`, locale) },
+];
 ---
 
 <BaseLayout
@@ -53,6 +61,7 @@ const postLangName = t.posts.languages[language];
   tags={tags}
   locale={locale}
   contentLang={language}
+  breadcrumbs={breadcrumbs}
 >
   <ReadingProgress />
 

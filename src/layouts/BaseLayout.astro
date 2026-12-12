@@ -9,6 +9,7 @@ import SearchModal from '../components/SearchModal.astro';
 import { LOCALE_META, type Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
 import { getLocaleFromPath } from '../i18n/utils';
+import type { BreadcrumbItem } from '../utils/structuredData';
 
 interface Props {
   title?: string;
@@ -20,6 +21,9 @@ interface Props {
   tags?: string[];
   locale?: Locale;
   contentLang?: Locale;
+  noindex?: boolean;
+  structuredDataType?: 'default' | 'home' | 'profile' | 'collection';
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const detectedLocale = getLocaleFromPath(Astro.url.pathname);
@@ -35,6 +39,9 @@ const {
   modifiedTime,
   tags = [],
   contentLang,
+  noindex = false,
+  structuredDataType = 'default',
+  breadcrumbs,
 } = Astro.props;
 
 const htmlLang = LOCALE_META[locale].htmlLang;
@@ -55,6 +62,9 @@ const htmlLang = LOCALE_META[locale].htmlLang;
       tags={tags}
       locale={locale}
       contentLang={contentLang}
+      noindex={noindex}
+      structuredDataType={structuredDataType}
+      breadcrumbs={breadcrumbs}
     />
     <script is:inline>
       (() => {

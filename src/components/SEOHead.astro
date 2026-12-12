@@ -1,6 +1,12 @@
 ---
 import { LOCALE_META, type Locale } from '../i18n/config';
 import { getAlternateUrls } from '../i18n/utils';
+import {
+  buildBreadcrumbSchema,
+  buildPersonSchema,
+  buildProfilePageSchema,
+  type BreadcrumbItem,
+} from '../utils/structuredData';
 
 interface Props {
   title: string;
@@ -12,6 +18,9 @@ interface Props {
   tags?: string[];
   locale?: Locale;
   contentLang?: Locale;
+  noindex?: boolean;
+  structuredDataType?: 'default' | 'home' | 'profile' | 'collection';
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -24,9 +33,13 @@ const {
   modifiedTime,
   tags = [],
   contentLang,
+  noindex = false,
+  structuredDataType = 'default',
+  breadcrumbs,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://mdlcs.dev');
+const origin = siteUrl.toString().replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const fullTitle = title === 'mdlcs.dev' ? title : `${title} | mdlcs.dev`;
@@ -35,33 +48,94 @@ const meta = LOCALE_META[locale];
 const alternateMeta = LOCALE_META[locale === 'es' ? 'en' : 'es'];
 const schemaLang = contentLang ? LOCALE_META[contentLang].schemaLang : meta.schemaLang;
 
-const jsonLd =
-  type === 'article' && publishedTime
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: title,
-        description,
-        image: ogImageUrl,
-        url: canonicalUrl,
-        inLanguage: schemaLang,
-        datePublished: publishedTime.toISOString(),
-        dateModified: (modifiedTime ?? publishedTime).toISOString(),
-        keywords: tags.join(', '),
-        author: {
-          '@type': 'Person',
-          name: 'Marcos de la Calle',
-          url: siteUrl.toString(),
-        },
-      }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'mdlcs.dev',
-        url: siteUrl.toString(),
-        description,
-        inLanguage: schemaLang,
-      };
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${origin}/#website`,
+  name: 'mdlcs.dev',
+  url: `${origin}/`,
+  description,
+  inLanguage: schemaLang,
+  publisher: { '@id': `${origin}/#person` },
+};
+
+const breadcrumbNode =
+  breadcrumbs && breadcrumbs.length > 0 ? buildBreadcrumbSchema(breadcrumbs, siteUrl) : null;
+
+let jsonLd: Record<string, unknown>;
+
+if (noindex) {
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: fullTitle,
+    description,
+    inLanguage: schemaLang,
+  };
+} else if (type === 'article' && publishedTime) {
+  const blogPostingNode = {
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: ogImageUrl,
+    url: canonicalUrl,
+    inLanguage: schemaLang,
+    datePublished: publishedTime.toISOString(),
+    dateModified: (modifiedTime ?? publishedTime).toISOString(),
+    keywords: tags.join(', '),
+    author: {
+      '@type': 'Person',
+      '@id': `${origin}/#person`,
+      name: 'Marcos de la Calle',
+      url: `${origin}/`,
+    },
+  };
+  jsonLd = breadcrumbNode
+    ? { '@context': 'https://schema.org', '@graph': [blogPostingNode, breadcrumbNode] }
+    : { '@context': 'https://schema.org', ...blogPostingNode };
+} else if (structuredDataType === 'home') {
+  const profilePageNode = buildProfilePageSchema({
+    canonicalUrl,
+    title: fullTitle,
+    description,
+    inLanguage: schemaLang,
+    siteUrl,
+  });
+  const personNode = buildPersonSchema(locale, siteUrl);
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [websiteNode, profilePageNode, personNode],
+  };
+} else if (structuredDataType === 'profile') {
+  const profilePageNode = buildProfilePageSchema({
+    canonicalUrl,
+    title: fullTitle,
+    description,
+    inLanguage: schemaLang,
+    siteUrl,
+  });
+  const personNode = buildPersonSchema(locale, siteUrl);
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [profilePageNode, personNode],
+  };
+} else if (structuredDataType === 'collection') {
+  const collectionPageNode = {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl}#collectionpage`,
+    url: canonicalUrl,
+    name: fullTitle,
+    description,
+    inLanguage: schemaLang,
+    isPartOf: { '@id': `${origin}/#website` },
+  };
+  jsonLd = breadcrumbNode
+    ? { '@context': 'https://schema.org', '@graph': [collectionPageNode, breadcrumbNode] }
+    : { '@context': 'https://schema.org', ...collectionPageNode };
+} else {
+  jsonLd = breadcrumbNode
+    ? { '@context': 'https://schema.org', '@graph': [websiteNode, breadcrumbNode] }
+    : { '@context': 'https://schema.org', ...websiteNode };
+}
 ---
 
 <meta charset="utf-8" />
@@ -69,10 +143,16 @@ const jsonLd =
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
-<link rel="alternate" hreflang="es" href={alternateUrls.es} />
-<link rel="alternate" hreflang="en" href={alternateUrls.en} />
-<link rel="alternate" hreflang="x-default" href={alternateUrls.xDefault} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={alternateUrls.es} />
+    <link rel="alternate" hreflang="en" href={alternateUrls.en} />
+    <link rel="alternate" hreflang="x-default" href={alternateUrls.xDefault} />
+  </>
+)}
 
 <meta property="og:type" content={type} />
 <meta property="og:locale" content={meta.ogLocale} />

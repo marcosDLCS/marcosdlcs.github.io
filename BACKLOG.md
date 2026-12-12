@@ -27,8 +27,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task |
 | :---: | :--- | :--- |
-| `P2` | `Features` | Bilingual Custom 404 Page |
-| `P2` | `Architecture` | Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`) |
 | `P2` | `Cohesion` | Unified Pagefind Client Search Helper |
 | `P2` | `Documentation` | Editorial Voice & Machine-Readable Endpoints Guide |
 | `P2` | `Simplicity` | Remove Legacy Single-Locale Wrappers & Declutter CV Skills Matrix |
@@ -39,24 +37,13 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 ## 🚀 Features
 
-### `P2` — Bilingual Custom 404 Page
-- **Goal:** Provide an on-brand bilingual recovery path for invalid URLs.
-- **Target Components:** `src/pages/404.astro`.
-- **Acceptance Criteria:**
-  - Create `src/pages/404.astro` styled with `BaseLayout` offering clear ES/EN navigation back to `/`, `/en/`, `/cv/`, `/posts/`, and search.
-  - `dist/404.html` renders cleanly with 100/100 accessibility and zero broken links.
+_No active tasks._
 
 ---
 
 ## 🏗️ Architecture
 
-### `P2` — Rich Structured Data (`Person`, `ProfilePage`, `BreadcrumbList`)
-- **Goal:** Strengthen entity resolution and rich metadata for search engines, recruiters, and AI agents.
-- **Target Components:** `src/components/SEOHead.astro`, `src/views/HomePage.astro`, `src/views/CvPage.astro`, `src/layouts/PostLayout.astro`.
-- **Acceptance Criteria:**
-  - Emit `ProfilePage` + `Person` JSON-LD (`jobTitle`, `worksFor`, `knowsAbout`, `alumniOf`, `hasCredential`, `knowsLanguage`, `sameAs`) on Home and CV routes.
-  - Emit `BreadcrumbList` JSON-LD on post and taxonomy pages.
-  - Valid schema.org JSON-LD renders on both `/` and `/en/` routes with accurate `inLanguage` and no duplicate/conflicting `@type` blocks.
+_No active tasks._
 
 ---
 

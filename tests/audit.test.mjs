@@ -25,6 +25,7 @@ const ROUTES = [
   '/en/mentoring/',
   '/en/search/',
   '/en/posts/2026-01-documentation-iii/',
+  '/404.html',
 ];
 
 const MIME_TYPES = {

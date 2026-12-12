@@ -13,9 +13,20 @@ const { locale = 'es' } = Astro.props;
 const t = getTranslations(locale);
 const posts = await getPublishedPosts();
 const tags = collectTaxonomyCounts(posts, 'tags');
+const breadcrumbs = [
+  { name: t.nav.links.home, path: localizePath('/', locale) },
+  { name: t.nav.links.blog, path: localizePath('/posts/', locale) },
+  { name: t.taxonomies.tagsTitle, path: localizePath('/tags/', locale) },
+];
 ---
 
-<BaseLayout title={t.taxonomies.tagsTitle} description={t.taxonomies.tagsDescription} locale={locale}>
+<BaseLayout
+  title={t.taxonomies.tagsTitle}
+  description={t.taxonomies.tagsDescription}
+  locale={locale}
+  structuredDataType="collection"
+  breadcrumbs={breadcrumbs}
+>
   <header class="mb-8 border-b border-[var(--border)] pb-5">
     <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
       {t.taxonomies.tagsTitle}

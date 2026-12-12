@@ -10,6 +10,7 @@ export interface Translations {
     mobileLabel: string;
     openMobileMenu: string;
     links: {
+      home: string;
       cv: string;
       blog: string;
       books: string;
@@ -193,6 +194,7 @@ export const translations: Record<Locale, Translations> = {
       mobileLabel: 'Menú móvil',
       openMobileMenu: 'Abrir menú de navegación',
       links: {
+        home: 'Inicio',
         cv: 'CV',
         blog: 'Blog',
         books: 'Club de lectura',
@@ -419,6 +421,7 @@ export const translations: Record<Locale, Translations> = {
       mobileLabel: 'Mobile menu',
       openMobileMenu: 'Open navigation menu',
       links: {
+        home: 'Home',
         cv: 'CV',
         blog: 'Blog',
         books: 'Reading Club',
