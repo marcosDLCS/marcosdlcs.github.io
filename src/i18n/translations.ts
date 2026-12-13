@@ -13,6 +13,7 @@ export interface Translations {
       home: string;
       cv: string;
       blog: string;
+      aiClub: string;
       books: string;
       mentoring: string;
     };
@@ -65,6 +66,7 @@ export interface Translations {
       emoji: string;
       html: string;
     }>;
+    exploreAiClub: string;
     exploreReadingClub: string;
     viewCv: string;
     latestPosts: string;
@@ -150,6 +152,51 @@ export interface Translations {
     };
     categories: Record<string, string>;
   };
+  aiClub: {
+    title: string;
+    description: string;
+    introPrefix: string;
+    introStrong1: string;
+    introMiddle: string;
+    introStrong2: string;
+    introSuffix: string;
+    stats: {
+      total: string;
+      finished: string;
+      inProgress: string;
+      pending: string;
+    };
+    filters: {
+      statusLabel: string;
+      all: string;
+      finished: string;
+      inProgress: string;
+      pending: string;
+      languageLabel: string;
+      sectionLabel: string;
+      allSections: (count: number) => string;
+      showingPrefix: string;
+      showingMiddle: string;
+      showingSuffix: string;
+      clearFilters: string;
+      resetFilters: string;
+      emptyFiltered: string;
+    };
+    sections: Record<
+      'books' | 'training' | 'resources',
+      {
+        label: string;
+        empty: string;
+      }
+    >;
+    syncedWithReadingClub: string;
+    card: {
+      status: Record<'finished' | 'in_progress' | 'pending', string>;
+      ratingSr: (n: number) => string;
+      noRating: string;
+    };
+    formats: Record<string, string>;
+  };
   cv: {
     pageTitle: string;
     pageDescription: string;
@@ -197,6 +244,7 @@ export const translations: Record<Locale, Translations> = {
         home: 'Inicio',
         cv: 'CV',
         blog: 'Blog',
+        aiClub: 'Club de IA',
         books: 'Club de lectura',
         mentoring: 'Mentoría',
       },
@@ -223,8 +271,9 @@ export const translations: Record<Locale, Translations> = {
     },
     search: {
       pageTitle: 'Buscar',
-      pageDescription: 'Busca artículos, libros y contenido en mdlcs.dev.',
-      pageIntroPrefix: 'Búsqueda estática instantánea en entradas, libros y páginas (atajo rápido ',
+      pageDescription: 'Busca artículos, libros, recursos de IA y contenido en mdlcs.dev.',
+      pageIntroPrefix:
+        'Búsqueda estática instantánea en entradas, libros, recursos de IA y páginas (atajo rápido ',
       pageIntroSuffix: ').',
       inputLabel: 'Buscar en la web',
       inputPlaceholder: 'Buscar en la web...',
@@ -265,6 +314,7 @@ export const translations: Record<Locale, Translations> = {
           html: 'Más allá del código, soy un apasionado de la tecnología, un <strong class="text-[var(--ink)]">ávido lector</strong> de casi cualquier tema y un profesional del sarcasmo.',
         },
       ],
+      exploreAiClub: 'Explorar Club de IA →',
       exploreReadingClub: 'Explorar Club de lectura →',
       viewCv: 'Ver CV →',
       latestPosts: 'Últimas entradas',
@@ -370,6 +420,77 @@ export const translations: Record<Locale, Translations> = {
         Varios: 'Varios',
       },
     },
+    aiClub: {
+      title: 'Club de IA',
+      description:
+        'Selección personal de libros, formación y otros recursos sobre inteligencia artificial que he completado, estoy explorando o tengo en el radar.',
+      introPrefix: 'Aquí reúno una ',
+      introStrong1: 'selección personal',
+      introMiddle:
+        ' de libros, formación y recursos sobre inteligencia artificial que ya he completado, estoy explorando o tengo en el radar. Al igual que el Club de lectura, es totalmente ',
+      introStrong2: 'subjetiva',
+      introSuffix:
+        '. Si quieres recomendarme algún recurso o comentarlo, escríbeme por redes.',
+      stats: {
+        total: 'Total en lista',
+        finished: 'Terminados',
+        inProgress: 'En progreso',
+        pending: 'Pendientes',
+      },
+      filters: {
+        statusLabel: 'Estado',
+        all: 'Todos',
+        finished: 'Terminados',
+        inProgress: 'En progreso',
+        pending: 'Pendientes',
+        languageLabel: 'Idioma',
+        sectionLabel: 'Sección',
+        allSections: (count) => `Todas las secciones (${count})`,
+        showingPrefix: 'Mostrando ',
+        showingMiddle: ' de ',
+        showingSuffix: ' recursos',
+        clearFilters: 'Limpiar filtros',
+        resetFilters: 'Restablecer filtros',
+        emptyFiltered: 'No hay recursos que coincidan con los filtros seleccionados.',
+      },
+      sections: {
+        books: {
+          label: 'Libros de IA',
+          empty: 'Próximamente añadiré libros a esta sección.',
+        },
+        training: {
+          label: 'Formación en IA',
+          empty: 'Próximamente añadiré cursos y formación a esta sección.',
+        },
+        resources: {
+          label: 'Otros recursos de IA',
+          empty: 'Próximamente añadiré newsletters, herramientas y otros recursos a esta sección.',
+        },
+      },
+      syncedWithReadingClub: 'Ver en el Club de lectura →',
+      card: {
+        status: {
+          finished: 'Terminado',
+          in_progress: 'En progreso',
+          pending: 'Pendiente',
+        },
+        ratingSr: (n) => `${n} de 5 estrellas`,
+        noRating: 'Sin nota',
+      },
+      formats: {
+        course: 'Curso',
+        certification: 'Certificación',
+        workshop: 'Taller',
+        newsletter: 'Newsletter',
+        podcast: 'Podcast',
+        tool: 'Herramienta',
+        paper: 'Paper',
+        video: 'Vídeo',
+        blog: 'Blog',
+        guide: 'Guía',
+        talk: 'Charla',
+      },
+    },
     cv: {
       pageTitle: 'Currículum',
       pageDescription:
@@ -424,6 +545,7 @@ export const translations: Record<Locale, Translations> = {
         home: 'Home',
         cv: 'CV',
         blog: 'Blog',
+        aiClub: 'AI Club',
         books: 'Reading Club',
         mentoring: 'Mentoring',
       },
@@ -450,8 +572,9 @@ export const translations: Record<Locale, Translations> = {
     },
     search: {
       pageTitle: 'Search',
-      pageDescription: 'Search articles, books, and content on mdlcs.dev.',
-      pageIntroPrefix: 'Instant static search across posts, books, and pages (quick shortcut ',
+      pageDescription: 'Search articles, books, AI resources, and content on mdlcs.dev.',
+      pageIntroPrefix:
+        'Instant static search across posts, books, AI resources, and pages (quick shortcut ',
       pageIntroSuffix: ').',
       inputLabel: 'Search the site',
       inputPlaceholder: 'Search the site...',
@@ -492,6 +615,7 @@ export const translations: Record<Locale, Translations> = {
           html: 'Outside of code, I am a tech enthusiast, an <strong class="text-[var(--ink)]">avid reader</strong> across all kinds of subjects, and fluent in sarcasm.',
         },
       ],
+      exploreAiClub: 'Explore AI Club →',
       exploreReadingClub: 'Explore Reading Club →',
       viewCv: 'View CV →',
       latestPosts: 'Latest posts',
@@ -595,6 +719,77 @@ export const translations: Record<Locale, Translations> = {
         Energía: 'Energy',
         Novelas: 'Novels',
         Varios: 'Miscellaneous',
+      },
+    },
+    aiClub: {
+      title: 'AI Club',
+      description:
+        'A personal curation of AI books, training, and other resources—items I have completed, am exploring now, or keep on my radar.',
+      introPrefix: 'Here is a ',
+      introStrong1: 'personal curation',
+      introMiddle:
+        ' of AI books, training, and resources I have completed, am currently exploring, or keep on my radar. Just like the Reading Club, it is unapologetically ',
+      introStrong2: 'subjective',
+      introSuffix:
+        '. Have a resource recommendation or want to compare notes? Reach out on social media.',
+      stats: {
+        total: 'Total resources',
+        finished: 'Completed',
+        inProgress: 'In progress',
+        pending: 'Pending',
+      },
+      filters: {
+        statusLabel: 'Status',
+        all: 'All',
+        finished: 'Completed',
+        inProgress: 'In progress',
+        pending: 'Pending',
+        languageLabel: 'Language',
+        sectionLabel: 'Section',
+        allSections: (count) => `All sections (${count})`,
+        showingPrefix: 'Showing ',
+        showingMiddle: ' of ',
+        showingSuffix: ' resources',
+        clearFilters: 'Clear filters',
+        resetFilters: 'Reset filters',
+        emptyFiltered: 'No resources match the selected filters.',
+      },
+      sections: {
+        books: {
+          label: 'AI Books',
+          empty: 'More AI books coming soon.',
+        },
+        training: {
+          label: 'AI Training',
+          empty: 'Courses and training coming to this section soon.',
+        },
+        resources: {
+          label: 'Other AI Resources',
+          empty: 'Newsletters, tools, and other resources coming to this section soon.',
+        },
+      },
+      syncedWithReadingClub: 'View in Reading Club →',
+      card: {
+        status: {
+          finished: 'Completed',
+          in_progress: 'In progress',
+          pending: 'Pending',
+        },
+        ratingSr: (n) => `${n} out of 5 stars`,
+        noRating: 'Unrated',
+      },
+      formats: {
+        course: 'Course',
+        certification: 'Certification',
+        workshop: 'Workshop',
+        newsletter: 'Newsletter',
+        podcast: 'Podcast',
+        tool: 'Tool',
+        paper: 'Paper',
+        video: 'Video',
+        blog: 'Blog',
+        guide: 'Guide',
+        talk: 'Talk',
       },
     },
     cv: {

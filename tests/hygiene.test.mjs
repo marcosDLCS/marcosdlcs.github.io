@@ -97,6 +97,8 @@ describe('Static HTML, Link, hreflang & Metadata Hygiene', () => {
     const llms = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8');
     assert.ok(llms.includes(`${SITE_ORIGIN}/`), 'llms.txt missing home URL');
     assert.ok(llms.includes(`${SITE_ORIGIN}/en/`), 'llms.txt missing English home URL');
+    assert.ok(llms.includes(`${SITE_ORIGIN}/ai/`), 'llms.txt missing AI Club URL');
+    assert.ok(llms.includes(`${SITE_ORIGIN}/en/ai/`), 'llms.txt missing English AI Club URL');
     assert.ok(llms.includes(`${SITE_ORIGIN}/cv.json`), 'llms.txt missing cv.json URL');
 
     const cvJson = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'cv.json'), 'utf8'));

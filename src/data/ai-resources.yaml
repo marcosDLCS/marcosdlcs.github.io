@@ -1,0 +1,18 @@
+# AI Club catalog for AI Training and Other AI Resources.
+# AI Books are automatically synced from category: "IA" entries in src/data/books.yaml.
+#
+# Example entry:
+# - id: unique-slug
+#   title: Resource Title
+#   provider: Author or Organization
+#   url: https://example.com/...
+#   section: training        # training | resources
+#   format: course           # optional: course | certification | workshop | newsletter | podcast | tool | paper | video | blog | guide | talk
+#   description:             # optional: string or { es: "...", en: "..." }
+#     es: Breve descripción en español.
+#     en: Short description in English.
+#   language: en             # es | en
+#   status: pending          # finished | in_progress | pending
+#   rating: null             # 1..5 or null
+
+[]

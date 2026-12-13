@@ -16,6 +16,7 @@ const pathname = Astro.url.pathname;
 const navLinks = [
   { href: localizePath('/cv/', locale), label: t.nav.links.cv },
   { href: localizePath('/posts/', locale), label: t.nav.links.blog },
+  { href: localizePath('/ai/', locale), label: t.nav.links.aiClub },
   { href: localizePath('/books/', locale), label: t.nav.links.books },
   { href: localizePath('/mentoring/', locale), label: t.nav.links.mentoring },
 ];
@@ -44,7 +45,7 @@ function isActive(href: string): boolean {
           href={link.href}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class:list={[
-            'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+            'whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors lg:px-3',
             isActive(link.href)
               ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
               : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
@@ -77,8 +78,8 @@ function isActive(href: string): boolean {
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <span class="hidden sm:inline">{t.nav.searchButton}</span>
-        <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] sm:inline">
+        <span class="hidden lg:inline">{t.nav.searchButton}</span>
+        <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] lg:inline">
           ⌘K
         </kbd>
       </a>

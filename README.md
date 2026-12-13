@@ -11,10 +11,10 @@
 
 ## 👋 Personal Blog
 
-Personal blog project hosted on GitHub Pages featuring technical articles, an interactive reading club (`/books/`), and mentoring info (`/mentoring/`).
+Personal blog project hosted on GitHub Pages featuring technical articles, an AI Club (`/ai/`), an interactive reading club (`/books/`), and mentoring info (`/mentoring/`).
 
 > [!NOTE]
-> The user-facing UI, CV, mentoring page, and Reading Club chrome are localized in **Spanish (`es-ES`, default at `/`)** and **English (`en-US`, `/en/`)**, while blog posts and book titles remain in their original language. All opinions reflected are my own and independent from those of my employers.
+> The user-facing UI, CV, mentoring page, AI Club, and Reading Club chrome are localized in **Spanish (`es-ES`, default at `/`)** and **English (`en-US`, `/en/`)**, while blog posts and book titles remain in their original language. All opinions reflected are my own and independent from those of my employers.
 
 ---
 
@@ -43,11 +43,11 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an in
 ├── public/                 # Static files served at root (CNAME, robots.txt, favicons)
 ├── scripts/                # Authoring & build helpers (new-post.mjs, prune-pagefind.mjs)
 ├── src/
-│   ├── components/         # Header, LanguageSwitcher, Footer, PostCard, BookCard, SearchModal, ToC, OG/SEO
+│   ├── components/         # Header, LanguageSwitcher, Footer, PostCard, BookCard, AiResourceCard, SearchModal, ToC, OG/SEO
 │   ├── content/
 │   │   ├── pages/          # Standalone Markdown pages (mentoring.md, mentoring-en.md)
 │   │   └── posts/          # Colocated post bundles (YYYY_MM-slug/index.md + images/)
-│   ├── data/               # Club de lectura catalog (books.yaml) & bilingual CV (cv.ts)
+│   ├── data/               # Club de lectura (books.yaml), AI Club (ai-resources.yaml) & bilingual CV (cv.ts)
 │   ├── i18n/               # Locale config, route/date helpers, and ES/EN UI translations
 │   ├── layouts/            # BaseLayout, PostLayout, PageLayout
 │   ├── pages/              # ES & /en/ routes, 404.astro, /index.xml, /llms.txt, /cv.json, /og/[slug].png
@@ -118,6 +118,26 @@ Add or update books directly in [`src/data/books.yaml`](src/data/books.yaml):
 
 > [!IMPORTANT]
 > Whenever adding or updating a book in `src/data/books.yaml`, always verify that the Goodreads `url` is valid, resolves to the exact book, and points specifically to the edition matching the entry's `language` field (`es` → Spanish edition, `en` → English edition) rather than the default or original-language edition.
+
+### Club de IA / AI Club
+The **AI Club** (`/ai/` and `/en/ai/`) displays three sections:
+- **AI Books:** Automatically synced from `category: IA` entries in [`src/data/books.yaml`](src/data/books.yaml).
+- **AI Training & Other AI Resources:** Managed in [`src/data/ai-resources.yaml`](src/data/ai-resources.yaml):
+
+```yaml
+- id: unique-slug
+  title: Resource Title
+  provider: Author or Organization
+  url: https://example.com/...
+  section: training        # training | resources
+  format: course           # optional (e.g. course, newsletter, tool)
+  description:             # optional: string or { es: "...", en: "..." }
+    es: Breve descripción en español.
+    en: Short description in English.
+  language: en             # es | en
+  status: pending          # finished | in_progress | pending
+  rating: null             # 1..5 or null
+```
 
 ---
 

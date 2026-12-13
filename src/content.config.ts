@@ -42,4 +42,28 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { posts, pages, books };
+const aiResources = defineCollection({
+  loader: file('src/data/ai-resources.yaml'),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    provider: z.string(),
+    url: z.url(),
+    section: z.enum(['training', 'resources']),
+    format: z.string().optional(),
+    description: z
+      .union([
+        z.string(),
+        z.object({
+          es: z.string(),
+          en: z.string(),
+        }),
+      ])
+      .optional(),
+    language: z.enum(['es', 'en']),
+    status: z.enum(['finished', 'in_progress', 'pending']),
+    rating: z.number().int().min(1).max(5).nullable().default(null),
+  }),
+});
+
+export const collections = { posts, pages, books, aiResources };

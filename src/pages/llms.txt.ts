@@ -12,6 +12,9 @@ export async function GET(context: APIContext) {
   const cv = getCvData('en');
   const posts = await getPublishedPosts();
   const books = await getCollection('books');
+  const aiResources = await getCollection('aiResources');
+  const aiBooksCount = books.filter((b) => b.data.category === 'IA').length;
+  const aiClubCount = aiBooksCount + aiResources.length;
 
   const lines: string[] = [
     `# ${cv.profile.name} — mdlcs.dev`,
@@ -67,10 +70,12 @@ export async function GET(context: APIContext) {
 
   lines.push(
     '',
-    '## Mentoring & Reading Club',
+    '## Mentoring, AI Club & Reading Club',
     '',
     `- Volunteer IT Mentoring (ES): ${siteUrl}/mentoring/`,
     `- Volunteer IT Mentoring (EN): ${siteUrl}/en/mentoring/`,
+    `- AI Club (${aiClubCount} curated resources, ES): ${siteUrl}/ai/`,
+    `- AI Club (${aiClubCount} curated resources, EN): ${siteUrl}/en/ai/`,
     `- Reading Club (${books.length} curated books, ES): ${siteUrl}/books/`,
     `- Reading Club (${books.length} curated books, EN): ${siteUrl}/en/books/`,
     '',
