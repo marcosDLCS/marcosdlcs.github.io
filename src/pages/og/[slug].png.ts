@@ -73,6 +73,7 @@ export const GET: APIRoute = async ({ props }) => {
       type: 'div',
       props: {
         style: {
+          boxSizing: 'border-box',
           width: '1200px',
           height: '630px',
           display: 'flex',
@@ -100,23 +101,102 @@ export const GET: APIRoute = async ({ props }) => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '14px',
-                      fontSize: '28px',
+                      fontSize: '30px',
                       fontWeight: 700,
-                      color: '#2dd4bf',
+                      color: '#f8fafc',
                     },
                     children: [
                       {
-                        type: 'div',
+                        type: 'svg',
                         props: {
-                          style: {
-                            width: '14px',
-                            height: '14px',
-                            borderRadius: '9999px',
-                            backgroundColor: '#2dd4bf',
-                          },
+                          width: 40,
+                          height: 40,
+                          viewBox: '0 0 512 512',
+                          fill: 'none',
+                          children: [
+                            {
+                              type: 'rect',
+                              props: {
+                                x: 0,
+                                y: 0,
+                                width: 512,
+                                height: 512,
+                                rx: 116,
+                                fill: '#0b1120',
+                              },
+                            },
+                            {
+                              type: 'rect',
+                              props: {
+                                x: 4,
+                                y: 4,
+                                width: 504,
+                                height: 504,
+                                rx: 112,
+                                stroke: '#2dd4bf',
+                                strokeOpacity: 0.55,
+                                strokeWidth: 8,
+                              },
+                            },
+                            {
+                              type: 'rect',
+                              props: {
+                                x: 96,
+                                y: 112,
+                                width: 60,
+                                height: 288,
+                                rx: 14,
+                                fill: '#f8fafc',
+                              },
+                            },
+                            {
+                              type: 'rect',
+                              props: {
+                                x: 356,
+                                y: 112,
+                                width: 60,
+                                height: 288,
+                                rx: 14,
+                                fill: '#e2e8f0',
+                              },
+                            },
+                            {
+                              type: 'path',
+                              props: {
+                                d: 'M108 112H168L256 232V314L108 112Z',
+                                fill: '#2dd4bf',
+                              },
+                            },
+                            {
+                              type: 'path',
+                              props: {
+                                d: 'M256 232L344 112H404L256 314V232Z',
+                                fill: '#38bdf8',
+                              },
+                            },
+                            {
+                              type: 'path',
+                              props: {
+                                d: 'M256 344L284 372L256 400L228 372Z',
+                                fill: '#5eead4',
+                              },
+                            },
+                          ],
                         },
                       },
-                      { type: 'span', props: { children: 'mdlcs.dev' } },
+                      {
+                        type: 'span',
+                        props: {
+                          style: { display: 'flex' },
+                          children: [
+                            { type: 'span', props: { children: 'mdlcs' } },
+                            {
+                              type: 'span',
+                              props: { style: { color: '#2dd4bf' }, children: '.dev' },
+                            },
+                          ],
+                        },
+                      },
                     ],
                   },
                 },
