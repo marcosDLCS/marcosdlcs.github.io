@@ -22,8 +22,9 @@ const socialLinks = [
 
 <footer
   data-pagefind-ignore
-  class="mt-16 border-t border-[var(--border)] bg-[var(--surface)] py-8 text-sm text-[var(--ink-muted)]"
+  class="relative z-10 mt-16 border-t border-[var(--border)] bg-[var(--surface)] py-8 text-sm text-[var(--ink-muted)]"
 >
+  <div class="season-footer-accent" aria-hidden="true"></div>
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
     <p>
       © {year} <a href={localizePath('/', locale)} class="font-medium text-[var(--ink)] hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle

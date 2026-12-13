@@ -1,0 +1,84 @@
+---
+const xmasBulbs = [
+  { x: 45, y: 5, color: '#fde68a', cls: 'season-twinkle-a' },
+  { x: 105, y: 10, color: '#34d399', cls: 'season-twinkle-b' },
+  { x: 168, y: 12, color: '#f59e0b', cls: 'season-twinkle-c' },
+  { x: 232, y: 12, color: '#e0f2fe', cls: 'season-twinkle-a' },
+  { x: 295, y: 10, color: '#fde68a', cls: 'season-twinkle-b' },
+  { x: 355, y: 5, color: '#34d399', cls: 'season-twinkle-c' },
+  { x: 445, y: 6, color: '#f59e0b', cls: 'season-twinkle-b' },
+  { x: 505, y: 11, color: '#e0f2fe', cls: 'season-twinkle-c' },
+  { x: 568, y: 13, color: '#fde68a', cls: 'season-twinkle-a' },
+  { x: 632, y: 13, color: '#34d399', cls: 'season-twinkle-b' },
+  { x: 695, y: 11, color: '#f59e0b', cls: 'season-twinkle-c' },
+  { x: 755, y: 6, color: '#e0f2fe', cls: 'season-twinkle-a' },
+  { x: 845, y: 5, color: '#fde68a', cls: 'season-twinkle-c' },
+  { x: 905, y: 10, color: '#34d399', cls: 'season-twinkle-a' },
+  { x: 968, y: 12, color: '#f59e0b', cls: 'season-twinkle-b' },
+  { x: 1032, y: 12, color: '#e0f2fe', cls: 'season-twinkle-c' },
+  { x: 1095, y: 10, color: '#fde68a', cls: 'season-twinkle-a' },
+  { x: 1155, y: 5, color: '#34d399', cls: 'season-twinkle-b' },
+];
+---
+
+{/* Christmas delicate fairy-light garland beneath header border */}
+<div class="season-header-xmas" aria-hidden="true">
+  <svg
+    viewBox="0 0 1200 24"
+    fill="none"
+    preserveAspectRatio="xMidYMin slice"
+    class="block h-6 w-full"
+  >
+    <path
+      d="M0 1 Q200 20 400 2 Q600 20 800 2 Q1000 20 1200 1"
+      stroke="currentColor"
+      stroke-opacity="0.22"
+      stroke-width="1"
+    />
+    {xmasBulbs.map((bulb) => (
+      <g class={bulb.cls}>
+        <circle cx={bulb.x} cy={bulb.y + 3} r="5.5" fill={bulb.color} fill-opacity="0.24" />
+        <line
+          x1={bulb.x}
+          y1={bulb.y - 1}
+          x2={bulb.x}
+          y2={bulb.y + 1.5}
+          stroke="currentColor"
+          stroke-opacity="0.35"
+          stroke-width="1"
+        />
+        <circle cx={bulb.x} cy={bulb.y + 3} r="2.1" fill={bulb.color} />
+      </g>
+    ))}
+  </svg>
+</div>
+
+{/* Summer Mediterranean dual sine-wave shimmer beneath header border */}
+<div class="season-header-summer h-[10px]" aria-hidden="true">
+  <div class="relative h-full w-full">
+    <div class="season-wave-track absolute inset-0">
+      {[0, 1].map(() => (
+        <svg viewBox="0 0 600 10" fill="none" preserveAspectRatio="none" class="h-[10px] w-1/2 shrink-0">
+          <path
+            d="M0 5 Q75 1 150 5 T300 5 T450 5 T600 5"
+            stroke="#0ea5e9"
+            stroke-opacity="0.34"
+            stroke-width="1.35"
+          />
+        </svg>
+      ))}
+    </div>
+    <div class="season-wave-track-slow absolute inset-0">
+      {[0, 1].map(() => (
+        <svg viewBox="0 0 600 10" fill="none" preserveAspectRatio="none" class="h-[10px] w-1/2 shrink-0">
+          <path
+            d="M0 4 Q75 8 150 4 T300 4 T450 4 T600 4"
+            stroke="#f59e0b"
+            stroke-opacity="0.30"
+            stroke-width="1.1"
+          />
+        </svg>
+      ))}
+    </div>
+  </div>
+</div>

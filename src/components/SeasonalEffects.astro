@@ -1,0 +1,264 @@
+<div class="season-atmosphere" aria-hidden="true"></div>
+<canvas id="season-canvas" class="season-canvas" aria-hidden="true"></canvas>
+
+<script is:inline>
+  (() => {
+    const canvas = document.getElementById('season-canvas');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+    let resizeTimer = 0;
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let running = false;
+
+    const getSeason = () => document.documentElement.dataset.season || 'none';
+    const isDark = () => document.documentElement.classList.contains('dark');
+    const isHighContrast = () => document.documentElement.classList.contains('high-contrast');
+    const isSubtle = () => document.body.dataset.seasonDensity === 'subtle';
+
+    function drawSnowStar(x, y, radius, rotation, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = Math.max(0.8, radius * 0.16);
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < 3; i += 1) {
+        const angle = (i * Math.PI) / 3;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        ctx.beginPath();
+        ctx.moveTo(-cos * radius, -sin * radius);
+        ctx.lineTo(cos * radius, sin * radius);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function createParticles() {
+      const season = getSeason();
+      const subtle = isSubtle();
+      particles = [];
+
+      if (season === 'christmas') {
+        const total = subtle ? 16 : 38;
+        const starCount = subtle ? 3 : 6;
+
+        for (let i = 0; i < total; i += 1) {
+          const isStar = i < starCount;
+          const plane = isStar ? 2 : i % 3 === 0 ? 0 : 1;
+          const radius =
+            plane === 0
+              ? 1.1 + Math.random() * 0.9
+              : plane === 1
+                ? 2.1 + Math.random() * 1.6
+                : 4.2 + Math.random() * 2.4;
+
+          particles.push({
+            kind: isStar ? 'star' : 'flake',
+            plane,
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: radius,
+            vy: plane === 0 ? 14 + Math.random() * 10 : plane === 1 ? 24 + Math.random() * 14 : 20 + Math.random() * 12,
+            vx: (Math.random() - 0.5) * 8,
+            phase: Math.random() * Math.PI * 2,
+            swayAmp: plane === 0 ? 6 : 12 + Math.random() * 10,
+            swayFreq: 0.4 + Math.random() * 0.5,
+            rot: Math.random() * Math.PI,
+            rotSpeed: (Math.random() - 0.5) * 0.45,
+            alpha: (plane === 0 ? 0.34 : plane === 1 ? 0.55 : 0.62) * (subtle ? 0.55 : 1),
+            tintIndex: i % 3,
+          });
+        }
+      } else if (season === 'summer') {
+        const total = subtle ? 12 : 26;
+        for (let i = 0; i < total; i += 1) {
+          const plane = i % 2;
+          particles.push({
+            kind: 'mote',
+            plane,
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: plane === 0 ? 2.4 + Math.random() * 2.2 : 4.2 + Math.random() * 4.5,
+            vy: -(9 + Math.random() * 11),
+            vx: (Math.random() - 0.5) * 6,
+            phase: Math.random() * Math.PI * 2,
+            swayAmp: 8 + Math.random() * 12,
+            swayFreq: 0.3 + Math.random() * 0.4,
+            alpha: (plane === 0 ? 0.28 : 0.22) * (subtle ? 0.55 : 1),
+            tintIndex: i % 3,
+          });
+        }
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+    }
+
+    function getChristmasColors() {
+      if (isDark()) {
+        return ['#f8fafc', '#bae6fd', '#fde68a'];
+      }
+      return ['#5b8278', '#6899ad', '#c59436'];
+    }
+
+    function getSummerColors() {
+      if (isDark()) {
+        return ['#fbbf24', '#fb923c', '#38bdf8'];
+      }
+      return ['#d97706', '#ea580c', '#0284c7'];
+    }
+
+    let lastTime = 0;
+
+    function tick(now) {
+      if (!running) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
+      lastTime = now;
+      const t = now * 0.001;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const season = getSeason();
+      const colors = season === 'christmas' ? getChristmasColors() : getSummerColors();
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        const color = colors[p.tintIndex];
+
+        p.y += p.vy * dt;
+        p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt;
+
+        if (season === 'christmas') {
+          if (p.y > height + 16) {
+            p.y = -16;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 20) p.x = -20;
+          if (p.x < -20) p.x = width + 20;
+
+          if (p.kind === 'star') {
+            p.rot += p.rotSpeed * dt;
+            drawSnowStar(p.x, p.y, p.r, p.rot, color, p.alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            if (p.plane === 1) {
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.9);
+              grad.addColorStop(0, color);
+              grad.addColorStop(1, 'transparent');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * 1.9, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        } else if (season === 'summer') {
+          if (p.y < -20) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 20) p.x = -20;
+          if (p.x < -20) p.x = width + 20;
+
+          const pulse = 0.65 + 0.35 * Math.sin(t * 1.1 + p.phase);
+          ctx.save();
+          ctx.globalAlpha = p.alpha * pulse;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.1);
+          grad.addColorStop(0, color);
+          grad.addColorStop(1, 'transparent');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    function syncAndStart() {
+      const season = getSeason();
+      const shouldRun =
+        season !== 'none' &&
+        !isHighContrast() &&
+        !motionQuery.matches &&
+        document.visibilityState === 'visible';
+
+      if (!shouldRun) {
+        stop();
+        return;
+      }
+
+      if (!width || !height) {
+        resize();
+      } else if (!particles.length) {
+        createParticles();
+      }
+
+      if (!running) {
+        running = true;
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function scheduleStart() {
+      const start = () => syncAndStart();
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(start, { timeout: 600 });
+      } else {
+        window.setTimeout(start, 250);
+      }
+    }
+
+    document.addEventListener('visibilitychange', syncAndStart);
+    window.addEventListener('theme-change', () => {
+      createParticles();
+      syncAndStart();
+    });
+    motionQuery.addEventListener('change', syncAndStart);
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (getSeason() !== 'none' && !motionQuery.matches && !isHighContrast()) {
+          resize();
+        }
+      }, 180);
+    });
+
+    scheduleStart();
+  })();
+</script>

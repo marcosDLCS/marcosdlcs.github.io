@@ -220,3 +220,317 @@ html:not([data-theme-pref]) [data-theme-icon="system"] {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Seasonal Modes (Christmas: Dec 1 - Jan 6, Summer: Jul 1 - Aug 31)
+   Never overrides .high-contrast; hidden in print; motion-safe aware.
+   ========================================================================== */
+
+html[data-season="christmas"]:not(.dark):not(.high-contrast) {
+  --surface: #f8faf8;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eef3ef;
+  --ink: #14201b;
+  --ink-muted: #475850;
+  --accent: #0f5c47;
+  --accent-soft: #e2f3ec;
+  --border: #d7e3dc;
+}
+
+html.dark[data-season="christmas"]:not(.high-contrast) {
+  --surface: #071116;
+  --surface-elevated: #0d1a20;
+  --surface-subtle: #152830;
+  --ink: #f1f6f4;
+  --ink-muted: #9eb5b0;
+  --accent: #34d399;
+  --accent-soft: #0c3329;
+  --border: #1c333b;
+}
+
+html[data-season="summer"]:not(.dark):not(.high-contrast) {
+  --surface: #fffcf7;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f7f1e6;
+  --ink: #1c1917;
+  --ink-muted: #575049;
+  --accent: #0b6477;
+  --accent-soft: #dff4f8;
+  --border: #eae0d0;
+}
+
+html.dark[data-season="summer"]:not(.high-contrast) {
+  --surface: #0b1220;
+  --surface-elevated: #121b2e;
+  --surface-subtle: #1c2840;
+  --ink: #f8fafc;
+  --ink-muted: #a3b3cc;
+  --accent: #38bdf8;
+  --accent-soft: #0f3047;
+  --border: #23324d;
+}
+
+.season-atmosphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+
+html[data-season="christmas"]:not(.dark):not(.high-contrast) .season-atmosphere {
+  display: block;
+  background-image:
+    radial-gradient(ellipse 68% 72% at 16% -12%, rgb(16 185 129 / 0.11), transparent 72%),
+    radial-gradient(ellipse 58% 64% at 84% -8%, rgb(56 189 248 / 0.09), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 52% 0%, rgb(245 158 11 / 0.07), transparent 68%);
+}
+
+html.dark[data-season="christmas"]:not(.high-contrast) .season-atmosphere {
+  display: block;
+  background-image:
+    radial-gradient(ellipse 72% 76% at 18% -10%, rgb(52 211 153 / 0.16), transparent 72%),
+    radial-gradient(ellipse 60% 66% at 82% -12%, rgb(56 189 248 / 0.13), transparent 70%),
+    radial-gradient(ellipse 48% 54% at 50% -4%, rgb(253 230 138 / 0.09), transparent 68%);
+}
+
+html[data-season="summer"]:not(.dark):not(.high-contrast) .season-atmosphere {
+  display: block;
+  background-image:
+    radial-gradient(ellipse 62% 74% at 86% -12%, rgb(251 191 36 / 0.16), transparent 70%),
+    radial-gradient(ellipse 48% 58% at 62% -14%, rgb(251 146 60 / 0.09), transparent 68%),
+    radial-gradient(ellipse 58% 64% at 14% -10%, rgb(14 165 233 / 0.09), transparent 70%);
+}
+
+html.dark[data-season="summer"]:not(.high-contrast) .season-atmosphere {
+  display: block;
+  background-image:
+    radial-gradient(ellipse 64% 76% at 86% -10%, rgb(251 191 36 / 0.15), transparent 70%),
+    radial-gradient(ellipse 50% 58% at 64% -14%, rgb(251 146 60 / 0.09), transparent 68%),
+    radial-gradient(ellipse 60% 66% at 14% -12%, rgb(56 189 248 / 0.14), transparent 72%);
+}
+
+body[data-season-density="subtle"] .season-atmosphere {
+  opacity: 0.45;
+}
+
+.season-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  display: none;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-canvas,
+html[data-season="summer"]:not(.high-contrast) .season-canvas {
+  display: block;
+}
+
+.season-header-xmas,
+.season-header-summer {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-header-xmas {
+  display: block;
+}
+
+html[data-season="summer"]:not(.high-contrast) .season-header-summer {
+  display: block;
+}
+
+body[data-season-density="subtle"] .season-header-xmas {
+  opacity: 0.65;
+}
+
+body[data-season-density="subtle"] .season-header-summer {
+  opacity: 0.55;
+}
+
+@keyframes season-twinkle-a {
+  0%, 100% { opacity: 0.98; }
+  45% { opacity: 0.48; }
+  75% { opacity: 0.85; }
+}
+
+@keyframes season-twinkle-b {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+  80% { opacity: 0.68; }
+}
+
+@keyframes season-twinkle-c {
+  0%, 100% { opacity: 0.88; }
+  35% { opacity: 0.42; }
+  65% { opacity: 0.96; }
+}
+
+@keyframes season-wave-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes season-shimmer {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.season-twinkle-a {
+  animation: season-twinkle-a 3.4s ease-in-out infinite;
+}
+
+.season-twinkle-b {
+  animation: season-twinkle-b 4.3s ease-in-out infinite;
+}
+
+.season-twinkle-c {
+  animation: season-twinkle-c 5.2s ease-in-out infinite;
+}
+
+.season-wave-track {
+  display: flex;
+  width: 200%;
+  will-change: transform;
+  animation: season-wave-drift 18s linear infinite;
+}
+
+.season-wave-track-slow {
+  display: flex;
+  width: 200%;
+  will-change: transform;
+  animation: season-wave-drift 26s linear infinite reverse;
+}
+
+/* Home hero subtle top accent & ambient sheen */
+html[data-season="christmas"]:not(.high-contrast) .season-hero::before,
+html[data-season="summer"]:not(.high-contrast) .season-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-hero::before {
+  background: linear-gradient(90deg, #0f5c47 0%, #34d399 35%, #f59e0b 55%, #38bdf8 85%, #0f5c47 100%);
+  opacity: 0.78;
+}
+
+html[data-season="summer"]:not(.high-contrast) .season-hero::before {
+  background: linear-gradient(90deg, #f59e0b 0%, #fb923c 38%, #06b6d4 72%, #38bdf8 100%);
+  opacity: 0.82;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-hero {
+  background-image:
+    radial-gradient(circle at 96% 8%, rgb(253 230 138 / 0.14), transparent 38%),
+    radial-gradient(circle at 6% 96%, rgb(52 211 153 / 0.08), transparent 36%);
+}
+
+html[data-season="summer"]:not(.high-contrast) .season-hero {
+  background-image:
+    radial-gradient(circle at 96% 6%, rgb(251 191 36 / 0.16), transparent 40%),
+    radial-gradient(circle at 4% 96%, rgb(56 189 248 / 0.09), transparent 36%);
+}
+
+/* Footer horizon hairline */
+.season-footer-accent {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-footer-accent {
+  display: block;
+  background: linear-gradient(90deg, transparent 0%, rgb(52 211 153 / 0.55) 28%, rgb(245 158 11 / 0.55) 50%, rgb(56 189 248 / 0.5) 72%, transparent 100%);
+}
+
+html[data-season="summer"]:not(.high-contrast) .season-footer-accent {
+  display: block;
+  background: linear-gradient(90deg, transparent 0%, rgb(251 191 36 / 0.65) 32%, rgb(56 189 248 / 0.55) 68%, transparent 100%);
+}
+
+/* Seasonal greeting pill badges on Home */
+.season-badge-xmas,
+.season-badge-summer {
+  display: none;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .season-badge-xmas {
+  display: inline-flex;
+}
+
+html[data-season="summer"]:not(.high-contrast) .season-badge-summer {
+  display: inline-flex;
+}
+
+/* BrandMark seasonal micro-details */
+.brand-season-xmas,
+.brand-season-summer {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+html[data-season="christmas"]:not(.high-contrast) .brand-season-xmas {
+  opacity: 1;
+  animation: season-shimmer 4s ease-in-out infinite;
+}
+
+html[data-season="summer"]:not(.high-contrast) .brand-season-summer {
+  opacity: 1;
+  animation: season-shimmer 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-canvas {
+    display: none !important;
+  }
+
+  .season-twinkle-a,
+  .season-twinkle-b,
+  .season-twinkle-c,
+  .season-wave-track,
+  .season-wave-track-slow,
+  .brand-season-xmas,
+  .brand-season-summer {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .season-atmosphere,
+  .season-canvas,
+  .season-header-xmas,
+  .season-header-summer,
+  .season-footer-accent,
+  .season-badge-xmas,
+  .season-badge-summer {
+    display: none !important;
+  }
+
+  .season-hero {
+    background-image: none !important;
+  }
+
+  .season-hero::before {
+    display: none !important;
+  }
+}

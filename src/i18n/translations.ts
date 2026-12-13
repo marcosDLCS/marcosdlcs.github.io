@@ -61,6 +61,10 @@ export interface Translations {
   };
   home: {
     badge: string;
+    seasonBadges: {
+      christmas: string;
+      summer: string;
+    };
     greeting: string;
     cards: Array<{
       emoji: string;
@@ -295,6 +299,10 @@ export const translations: Record<Locale, Translations> = {
     },
     home: {
       badge: '{y soy desarrollador de software}',
+      seasonBadges: {
+        christmas: '✦ Felices fiestas',
+        summer: '☀ Modo verano',
+      },
       greeting: '¡Hola! 👋🏻 Soy Marcos',
       cards: [
         {
@@ -596,6 +604,10 @@ export const translations: Record<Locale, Translations> = {
     },
     home: {
       badge: "{and I'm a software developer}",
+      seasonBadges: {
+        christmas: '✦ Happy Holidays',
+        summer: '☀ Summer Mode',
+      },
       greeting: "Hi! 👋🏻 I'm Marcos",
       cards: [
         {

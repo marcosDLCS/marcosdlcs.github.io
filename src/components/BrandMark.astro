@@ -100,5 +100,28 @@ const { class: className = 'h-7 w-7 shrink-0', idPrefix = 'brand-mark' } = Astro
   <path d="M256 344L284 372L256 400L228 372Z" fill={`url(#${idPrefix}-spark)`} />
   <path d="M256 344L270 372L256 400L242 372Z" fill="#ffffff" fill-opacity="0.45" />
 
+  {/* Christmas subtle champagne-gold starlight & frost glint */}
+  <g class="brand-season-xmas">
+    <path d="M256 340L288 372L256 404L224 372Z" fill="#fde68a" fill-opacity="0.6" />
+    <path
+      d="M428 62L434 78L450 84L434 90L428 106L422 90L406 84L422 78Z"
+      fill="#fde68a"
+      fill-opacity="0.92"
+    />
+  </g>
+
+  {/* Summer subtle warm golden sun-flare & micro-rays */}
+  <g class="brand-season-summer">
+    <circle cx="256" cy="372" r="46" fill="#fbbf24" fill-opacity="0.22" />
+    <path d="M256 340L288 372L256 404L224 372Z" fill="#fbbf24" fill-opacity="0.65" />
+    <path
+      d="M256 326V336M256 408V418M210 372H220M292 372H302"
+      stroke="#fde68a"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-opacity="0.85"
+    />
+  </g>
+
   <rect x="3" y="3" width="506" height="506" rx="113" stroke={`url(#${idPrefix}-bezel)`} stroke-width="6" />
 </svg>

@@ -21,7 +21,7 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an AI
 ## 🛠️ Tech Stack & Architecture
 
 - **Framework:** [Astro](https://astro.build/) (`src/content.config.ts` with Zod-validated Content Collections)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite` + `@tailwindcss/typography`) with dark/light theme support
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite` + `@tailwindcss/typography`) with dark/light/high-contrast themes and automatic seasonal modes (Christmas Dec 1–Jan 6, Summer Jul 1–Aug 31; previewable via `?season=christmas|summer|off|auto`, and automatically disabled in `high-contrast`, `prefers-reduced-motion`, and print)
 - **Search:** [Pagefind](https://pagefind.app/) static index (`⌘K` modal + `/search/`) powered by a shared client module (`src/scripts/pagefindSearch.ts`)
 - **Social Cards, Metadata & Syndication:** Build-time PNG OG images (`satori` + `@resvg/resvg-js`), schema.org JSON-LD (`Person`, `ProfilePage`, `BlogPosting`, `CollectionPage`, `BreadcrumbList`), RSS (`/index.xml`), Sitemap (`/sitemap-index.xml`), `/robots.txt`, `/llms.txt`, and JSON Resume (`/cv.json`)
 - **CI/CD:** GitHub Actions native Pages artifact deployment ([`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml))
@@ -70,7 +70,8 @@ npm run dev                    # Start dev server at http://localhost:4321
 npm run check                  # Run Astro + TypeScript diagnostics
 npm run build                  # Build static site to dist/ and index with Pagefind
 npm run preview                # Preview production build (required to test Pagefind locally)
-npm run test:audit             # Run Lighthouse 100/100 performance & accessibility audit
+npm run test:season              # Run seasonal date boundary & override unit tests
+npm run test:audit               # Run Lighthouse 100/100 performance & accessibility audit
 ```
 
 ---

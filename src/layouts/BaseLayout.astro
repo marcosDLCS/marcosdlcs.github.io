@@ -6,6 +6,7 @@ import SEOHead from '../components/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
+import SeasonalEffects from '../components/SeasonalEffects.astro';
 import { LOCALE_META, type Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
 import { getLocaleFromPath } from '../i18n/utils';
@@ -24,6 +25,7 @@ interface Props {
   noindex?: boolean;
   structuredDataType?: 'default' | 'home' | 'profile' | 'collection';
   breadcrumbs?: BreadcrumbItem[];
+  seasonDensity?: 'full' | 'subtle';
 }
 
 const detectedLocale = getLocaleFromPath(Astro.url.pathname);
@@ -42,6 +44,7 @@ const {
   noindex = false,
   structuredDataType = 'default',
   breadcrumbs,
+  seasonDensity = 'full',
 } = Astro.props;
 
 const htmlLang = LOCALE_META[locale].htmlLang;
@@ -69,7 +72,43 @@ const htmlLang = LOCALE_META[locale].htmlLang;
     <script is:inline>
       (() => {
         const VALID = ['light', 'dark', 'system', 'high-contrast'];
+        const VALID_SEASONS = ['christmas', 'summer', 'none'];
         const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const resolveCalendarSeason = () => {
+          const now = new Date();
+          const m = now.getMonth();
+          const d = now.getDate();
+          if ((m === 11 && d >= 1) || (m === 0 && d <= 6)) return 'christmas';
+          if (m === 6 || m === 7) return 'summer';
+          return 'none';
+        };
+
+        const resolveBaseSeason = () => {
+          try {
+            const param = new URLSearchParams(window.location.search).get('season');
+            const q = param ? param.trim().toLowerCase() : '';
+            if (q === 'auto') {
+              sessionStorage.removeItem('season-override');
+              return resolveCalendarSeason();
+            }
+            if (q === 'off' || q === 'none') {
+              sessionStorage.setItem('season-override', 'none');
+              return 'none';
+            }
+            if (q === 'christmas' || q === 'summer') {
+              sessionStorage.setItem('season-override', q);
+              return q;
+            }
+            const stored = sessionStorage.getItem('season-override');
+            if (stored && VALID_SEASONS.includes(stored)) {
+              return stored;
+            }
+          } catch {}
+          return resolveCalendarSeason();
+        };
+
+        const baseSeason = resolveBaseSeason();
 
         const applyTheme = (rawPref, persist = false) => {
           const pref = VALID.includes(rawPref) ? rawPref : 'system';
@@ -82,6 +121,7 @@ const htmlLang = LOCALE_META[locale].htmlLang;
           root.style.colorScheme = resolved === 'light' ? 'light' : 'dark';
           root.dataset.themePref = pref;
           root.dataset.theme = resolved;
+          root.dataset.season = resolved === 'high-contrast' ? 'none' : baseSeason;
 
           if (persist) {
             try {
@@ -113,15 +153,19 @@ const htmlLang = LOCALE_META[locale].htmlLang;
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)] antialiased">
+  <body
+    data-season-density={seasonDensity}
+    class="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)] antialiased"
+  >
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--surface)] focus:shadow-lg"
     >
       {t.site.skipToContent}
     </a>
+    <SeasonalEffects />
     <Header locale={locale} />
-    <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+    <main id="main-content" tabindex="-1" class="relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <slot />
     </main>
     <Footer locale={locale} />
