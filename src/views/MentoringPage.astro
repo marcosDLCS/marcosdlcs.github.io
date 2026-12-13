@@ -1,19 +1,247 @@
 ---
-import { getEntry, render } from 'astro:content';
-import PageLayout from '../layouts/PageLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getMentoringData } from '../data/mentoring';
 import type { Locale } from '../i18n/config';
+import { getTranslations } from '../i18n/translations';
+import { localizePath } from '../i18n/utils';
 
 interface Props {
   locale?: Locale;
 }
 
 const { locale = 'es' } = Astro.props;
-const entryId = locale === 'en' ? 'mentoring-en' : 'mentoring';
-const page = await getEntry('pages', entryId);
-if (!page) throw new Error(`Missing pages/${entryId} entry`);
-const { Content } = await render(page);
+const t = getTranslations(locale);
+const data = getMentoringData(locale);
+
+const breadcrumbs = [
+  { name: t.nav.links.home, path: localizePath('/', locale) },
+  { name: t.nav.links.mentoring, path: localizePath('/mentoring/', locale) },
+];
 ---
 
-<PageLayout title={page.data.title} description={page.data.description} locale={locale}>
-  <Content />
-</PageLayout>
+<BaseLayout
+  title={data.pageTitle}
+  description={data.pageDescription}
+  locale={locale}
+  breadcrumbs={breadcrumbs}
+>
+  <div data-pagefind-body class="space-y-10">
+    {/* Hero Card */}
+    <header class="season-hero relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+          <span
+            class="h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
+            aria-hidden="true"
+          ></span>
+          <span>{data.hero.statusBadge}</span>
+        </span>
+        <span class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs font-medium text-[var(--ink-muted)]">
+          {data.hero.metaBadge}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+        {data.hero.title}
+      </h1>
+
+      <p class="mt-3 max-w-[68ch] text-base leading-relaxed text-[var(--ink-muted)]">
+        {data.hero.leadPrefix}<strong class="text-[var(--ink)]">{data.hero.leadStrong}</strong>{data.hero.leadSuffix}
+      </p>
+
+      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {data.hero.highlights.map((item) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
+            <p class="font-mono text-lg font-bold text-[var(--ink)] sm:text-xl">{item.value}</p>
+            <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">{item.label}</p>
+            <p class="mt-1 text-xs leading-snug text-[var(--ink-muted)]">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div
+        data-pagefind-ignore
+        class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5"
+      >
+        <a
+          href={`#${data.contactSectionId}`}
+          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--surface)] transition-opacity hover:opacity-90 sm:text-sm"
+        >
+          <span>{data.hero.primaryCta}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={localizePath('/cv/', locale)}
+            class="text-xs font-semibold text-[var(--accent)] hover:underline"
+          >
+            {data.hero.viewCv}
+          </a>
+          <a
+            href={localizePath('/posts/', locale)}
+            class="text-xs font-semibold text-[var(--accent)] hover:underline"
+          >
+            {data.hero.readBlog}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {/* How It Works */}
+    <section aria-labelledby="mentoring-how-heading" class="space-y-4">
+      <div class="border-b border-[var(--border)] pb-3">
+        <h2
+          id="mentoring-how-heading"
+          class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+        >
+          {data.how.heading}
+        </h2>
+        <p class="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+          {data.how.intro}
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        {data.how.items.map((item) => (
+          <article class="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <span
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-lg"
+              aria-hidden="true"
+            >
+              {item.emoji}
+            </span>
+            <h3 class="mt-3.5 text-base font-bold text-[var(--ink)]">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {/* Topics & Requirements */}
+    <div class="grid gap-6 lg:grid-cols-3">
+      <section aria-labelledby="mentoring-topics-heading" class="space-y-4 lg:col-span-2">
+        <div class="border-b border-[var(--border)] pb-3">
+          <h2
+            id="mentoring-topics-heading"
+            class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+          >
+            {data.topics.heading}
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+            {data.topics.intro}
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {data.topics.items.map((topic) => (
+            <article class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg" aria-hidden="true">{topic.emoji}</span>
+                <h3 class="text-base font-bold text-[var(--ink)]">{topic.title}</h3>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{topic.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="mentoring-requirements-heading"
+        class="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+      >
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider uppercase text-[var(--accent)]">
+            Checklist
+          </span>
+          <h2
+            id="mentoring-requirements-heading"
+            class="mt-3 text-xl font-bold tracking-tight text-[var(--ink)]"
+          >
+            {data.requirements.heading}
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+            {data.requirements.intro}
+          </p>
+
+          <ul class="mt-5 space-y-3">
+            {data.requirements.items.map((req) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  class="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <span>{req}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    {/* Contact CTA Card */}
+    <section
+      id={data.contactSectionId}
+      aria-labelledby="mentoring-contact-heading"
+      class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8"
+    >
+      <h2
+        id="mentoring-contact-heading"
+        class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+      >
+        {data.contact.heading}
+      </h2>
+      <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+        {data.contact.intro}
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-3">
+        {data.contact.links.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              'inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
+              item.primary
+                ? 'bg-[var(--accent)] text-[var(--surface)] hover:opacity-90'
+                : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+            ]}
+          >
+            <svg
+              class="h-4 w-4 shrink-0"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={item.path} />
+            </svg>
+            <span>{item.name}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-4">
+        <p class="text-xs font-bold tracking-wider uppercase text-[var(--accent)]">
+          {data.contact.firstDmTip.label}
+        </p>
+        <p class="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+          {data.contact.firstDmTip.text}
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -45,11 +45,10 @@ Personal blog project hosted on GitHub Pages featuring technical articles, an AI
 ├── src/
 │   ├── components/         # Header, LanguageSwitcher, Footer, PostCard, BookCard, AiResourceCard, SearchModal, ToC, OG/SEO
 │   ├── content/
-│   │   ├── pages/          # Standalone Markdown pages (mentoring.md, mentoring-en.md)
 │   │   └── posts/          # Colocated post bundles (YYYY_MM-slug/index.md + images/)
-│   ├── data/               # Club de lectura (books.yaml), AI Club (ai-resources.yaml) & bilingual CV (cv.ts)
+│   ├── data/               # Reading Club (books.yaml), AI Club (ai-resources.yaml), CV (cv.ts) & mentoring (mentoring.ts)
 │   ├── i18n/               # Locale config, route/date helpers, and ES/EN UI translations
-│   ├── layouts/            # BaseLayout, PostLayout, PageLayout
+│   ├── layouts/            # BaseLayout, PostLayout
 │   ├── pages/              # ES & /en/ routes, 404.astro, /index.xml, /llms.txt, /cv.json, /og/[slug].png
 │   ├── scripts/            # Client-side runtime modules (pagefindSearch.ts)
 │   ├── styles/global.css   # Tailwind CSS v4 tokens & editorial prose rules

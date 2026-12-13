@@ -20,14 +20,6 @@ const posts = defineCollection({
   }),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-  }),
-});
-
 const books = defineCollection({
   loader: file('src/data/books.yaml'),
   schema: z.object({
@@ -66,4 +58,4 @@ const aiResources = defineCollection({
   }),
 });
 
-export const collections = { posts, pages, books, aiResources };
+export const collections = { posts, books, aiResources };

@@ -33,7 +33,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 | `P1` | `Features` | Add accessible copy-to-clipboard buttons to article code blocks | [`src/layouts/PostLayout.astro`](src/layouts/PostLayout.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts), [`src/styles/global.css`](src/styles/global.css) |
 | `P1` | `Security` | Extend hygiene suite with webmanifest, brand asset, and unsafe-DOM checks | [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs) |
 | `P2` | `Simplicity` | Eliminate empty `aiResources` collection warnings during check & build | [`src/content.config.ts`](src/content.config.ts), [`src/data/ai-resources.yaml`](src/data/ai-resources.yaml) |
-| `P2` | `Architecture` | Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Club and Mentoring views | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/views/MentoringPage.astro`](src/views/MentoringPage.astro) |
+| `P2` | `Architecture` | Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Reading Club and AI Club views | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
 | `P2` | `Cohesion` | Extract shared modal focus-trap and `inert` background helper | [`src/scripts/modalA11y.ts`](src/scripts/modalA11y.ts), [`src/components/SearchModal.astro`](src/components/SearchModal.astro), [`src/components/Lightbox.astro`](src/components/Lightbox.astro) |
 | `P2` | `Design` | Switch `ReadingProgress` to GPU `scaleX`, add `aria-current` to ToC, and add Club links to 404 | [`src/components/ReadingProgress.astro`](src/components/ReadingProgress.astro), [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro) |
 | `P2` | `Features` | Add URL-synced filter state and text search to Reading Club & AI Club | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts) |
@@ -65,9 +65,9 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 - **Target:** [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml), [`tests/audit.test.mjs`](tests/audit.test.mjs).
 - **Acceptance Criteria:** CI runs `npm run test:season` before deployment, and `tests/audit.test.mjs` covers representative routes under `?season=christmas`, `?season=summer`, and `?season=off` at 100/100.
 
-### `[P2]` Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Club and Mentoring views
-- **Goal:** Align structured data richness across all hub pages so Reading Club, AI Club, and Mentoring emit consistent schema.org `BreadcrumbList` and `CollectionPage` / `WebPage` nodes.
-- **Target:** [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/views/MentoringPage.astro`](src/views/MentoringPage.astro).
+### `[P2]` Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Reading Club and AI Club views
+- **Goal:** Align structured data richness across all hub pages so Reading Club and AI Club emit consistent schema.org `BreadcrumbList` and `CollectionPage` nodes.
+- **Target:** [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro).
 - **Acceptance Criteria:** Each view passes localized `breadcrumbs` (and `structuredDataType="collection"` on `BooksPage.astro`) to `BaseLayout`, and `npm run test:hygiene` passes with zero duplicate JSON-LD `@type` nodes.
 
 ---
