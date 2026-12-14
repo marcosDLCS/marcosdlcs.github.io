@@ -30,10 +30,10 @@ const isConfigured = Boolean(enabled && site.giscus.categoryId && site.giscus.ca
       data-lang={locale}
     ></div>
 
-    <script is:inline>
+    <script>
       (() => {
         const container = document.getElementById('giscus-container');
-        if (!container) return;
+        if (!(container instanceof HTMLElement)) return;
 
         const getGiscusTheme = () => {
           const theme = document.documentElement.dataset.theme;
@@ -81,7 +81,7 @@ const isConfigured = Boolean(enabled && site.giscus.categoryId && site.giscus.ca
 
         window.addEventListener('theme-change', () => {
           const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe || !iframe.contentWindow) return;
+          if (!(iframe instanceof HTMLIFrameElement) || !iframe.contentWindow) return;
           iframe.contentWindow.postMessage(
             { giscus: { setConfig: { theme: getGiscusTheme() } } },
             'https://giscus.app',

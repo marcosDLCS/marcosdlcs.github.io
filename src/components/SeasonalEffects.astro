@@ -1,49 +1,107 @@
 <div class="season-atmosphere" aria-hidden="true"></div>
 <canvas id="season-canvas" class="season-canvas" aria-hidden="true"></canvas>
 
-<script is:inline>
+<script>
+  interface Particle {
+    kind: 'star' | 'flake' | 'mote';
+    plane: number;
+    x: number;
+    y: number;
+    r: number;
+    vy: number;
+    vx: number;
+    phase: number;
+    swayAmp: number;
+    swayFreq: number;
+    rot: number;
+    rotSpeed: number;
+    alpha: number;
+    tintIndex: number;
+  }
+
   (() => {
-    const canvas = document.getElementById('season-canvas');
-    if (!(canvas instanceof HTMLCanvasElement)) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const canvasEl = document.getElementById('season-canvas');
+    if (!(canvasEl instanceof HTMLCanvasElement)) return;
+    const maybeCtx = canvasEl.getContext('2d');
+    if (!maybeCtx) return;
+    const canvas: HTMLCanvasElement = canvasEl;
+    const ctx: CanvasRenderingContext2D = maybeCtx;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const FRAME_INTERVAL_MS = 1000 / 32;
+    const SPRITE_BASE_SIZE = 32;
+
     let rafId = 0;
     let resizeTimer = 0;
-    let particles = [];
+    let particles: Particle[] = [];
     let width = 0;
     let height = 0;
     let dpr = 1;
     let running = false;
+    let lastDrawTime = 0;
 
-    const getSeason = () => document.documentElement.dataset.season || 'none';
-    const isDark = () => document.documentElement.classList.contains('dark');
-    const isHighContrast = () => document.documentElement.classList.contains('high-contrast');
-    const isSubtle = () => document.body.dataset.seasonDensity === 'subtle';
+    const glowSpriteCache = new Map<string, HTMLCanvasElement>();
+    const starSpriteCache = new Map<string, HTMLCanvasElement>();
 
-    function drawSnowStar(x, y, radius, rotation, color, alpha) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.lineWidth = Math.max(0.8, radius * 0.16);
-      ctx.lineCap = 'round';
+    const getSeason = (): string => document.documentElement.dataset.season || 'none';
+    const isDark = (): boolean => document.documentElement.classList.contains('dark');
+    const isHighContrast = (): boolean => document.documentElement.classList.contains('high-contrast');
+    const isSubtle = (): boolean => document.body.dataset.seasonDensity === 'subtle';
 
-      for (let i = 0; i < 3; i += 1) {
-        const angle = (i * Math.PI) / 3;
-        const cos = Math.cos(angle);
-        const sin = Math.sin(angle);
-        ctx.beginPath();
-        ctx.moveTo(-cos * radius, -sin * radius);
-        ctx.lineTo(cos * radius, sin * radius);
-        ctx.stroke();
+    function getGlowSprite(color: string): HTMLCanvasElement {
+      const key = `${color}@${dpr}`;
+      const cached = glowSpriteCache.get(key);
+      if (cached) return cached;
+
+      const size = Math.ceil(SPRITE_BASE_SIZE * dpr);
+      const offscreen = document.createElement('canvas');
+      offscreen.width = size;
+      offscreen.height = size;
+      const octx = offscreen.getContext('2d');
+      if (octx) {
+        const half = size / 2;
+        const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, 'transparent');
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, size, size);
       }
-      ctx.restore();
+      glowSpriteCache.set(key, offscreen);
+      return offscreen;
     }
 
-    function createParticles() {
+    function getStarSprite(color: string): HTMLCanvasElement {
+      const key = `${color}@${dpr}`;
+      const cached = starSpriteCache.get(key);
+      if (cached) return cached;
+
+      const size = Math.ceil(SPRITE_BASE_SIZE * dpr);
+      const offscreen = document.createElement('canvas');
+      offscreen.width = size;
+      offscreen.height = size;
+      const octx = offscreen.getContext('2d');
+      if (octx) {
+        const half = size / 2;
+        const radius = half * 0.78;
+        octx.translate(half, half);
+        octx.strokeStyle = color;
+        octx.lineWidth = Math.max(1.2, radius * 0.18);
+        octx.lineCap = 'round';
+        for (let i = 0; i < 3; i += 1) {
+          const angle = (i * Math.PI) / 3;
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+          octx.beginPath();
+          octx.moveTo(-cos * radius, -sin * radius);
+          octx.lineTo(cos * radius, sin * radius);
+          octx.stroke();
+        }
+      }
+      starSpriteCache.set(key, offscreen);
+      return offscreen;
+    }
+
+    function createParticles(): void {
       const season = getSeason();
       const subtle = isSubtle();
       particles = [];
@@ -94,6 +152,8 @@
             phase: Math.random() * Math.PI * 2,
             swayAmp: 8 + Math.random() * 12,
             swayFreq: 0.3 + Math.random() * 0.4,
+            rot: 0,
+            rotSpeed: 0,
             alpha: (plane === 0 ? 0.28 : 0.22) * (subtle ? 0.55 : 1),
             tintIndex: i % 3,
           });
@@ -101,36 +161,51 @@
       }
     }
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function getChristmasColors(): [string, string, string] {
+      return isDark() ? ['#f8fafc', '#bae6fd', '#fde68a'] : ['#ffffff', '#4a7a6e', '#bd8928'];
+    }
+
+    function getSummerColors(): [string, string, string] {
+      return isDark() ? ['#fbbf24', '#fb923c', '#38bdf8'] : ['#d97706', '#ea580c', '#0284c7'];
+    }
+
+    function warmSpriteCaches(): void {
+      const season = getSeason();
+      if (season === 'none') return;
+      const colors = season === 'christmas' ? getChristmasColors() : getSummerColors();
+      colors.forEach((color) => {
+        getGlowSprite(color);
+        if (season === 'christmas') {
+          getStarSprite(color);
+        }
+      });
+    }
+
+    function resize(): void {
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextDpr !== dpr) {
+        glowSpriteCache.clear();
+        starSpriteCache.clear();
+      }
+      dpr = nextDpr;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      warmSpriteCaches();
       createParticles();
     }
 
-    function getChristmasColors() {
-      if (isDark()) {
-        return ['#f8fafc', '#bae6fd', '#fde68a'];
-      }
-      return ['#ffffff', '#4a7a6e', '#bd8928'];
-    }
-
-    function getSummerColors() {
-      if (isDark()) {
-        return ['#fbbf24', '#fb923c', '#38bdf8'];
-      }
-      return ['#d97706', '#ea580c', '#0284c7'];
-    }
-
-    let lastTime = 0;
-
-    function tick(now) {
+    function tick(now: number): void {
       if (!running) return;
-      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
-      lastTime = now;
+      if (lastDrawTime && now - lastDrawTime < FRAME_INTERVAL_MS) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      const dt = lastDrawTime ? Math.min((now - lastDrawTime) / 1000, 0.06) : 0.032;
+      lastDrawTime = now;
       const t = now * 0.001;
 
       ctx.clearRect(0, 0, width, height);
@@ -155,25 +230,25 @@
 
           if (p.kind === 'star') {
             p.rot += p.rotSpeed * dt;
-            drawSnowStar(p.x, p.y, p.r, p.rot, color, p.alpha);
-          } else {
+            const sprite = getStarSprite(color);
+            const drawRadius = p.r / 0.78;
             ctx.save();
             ctx.globalAlpha = p.alpha;
-            if (p.plane === 1) {
-              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.9);
-              grad.addColorStop(0, color);
-              grad.addColorStop(1, 'transparent');
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r * 1.9, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              ctx.fillStyle = color;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fill();
-            }
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.drawImage(sprite, -drawRadius, -drawRadius, drawRadius * 2, drawRadius * 2);
             ctx.restore();
+          } else if (p.plane === 1) {
+            const sprite = getGlowSprite(color);
+            const drawRadius = p.r * 1.9;
+            ctx.globalAlpha = p.alpha;
+            ctx.drawImage(sprite, p.x - drawRadius, p.y - drawRadius, drawRadius * 2, drawRadius * 2);
+          } else {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
           }
         } else if (season === 'summer') {
           if (p.y < -20) {
@@ -184,23 +259,18 @@
           if (p.x < -20) p.x = width + 20;
 
           const pulse = 0.65 + 0.35 * Math.sin(t * 1.1 + p.phase);
-          ctx.save();
+          const sprite = getGlowSprite(color);
+          const drawRadius = p.r * 2.1;
           ctx.globalAlpha = p.alpha * pulse;
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.1);
-          grad.addColorStop(0, color);
-          grad.addColorStop(1, 'transparent');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          ctx.drawImage(sprite, p.x - drawRadius, p.y - drawRadius, drawRadius * 2, drawRadius * 2);
         }
       }
 
+      ctx.globalAlpha = 1;
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function stop() {
+    function stop(): void {
       running = false;
       if (rafId) {
         window.cancelAnimationFrame(rafId);
@@ -209,7 +279,7 @@
       ctx.clearRect(0, 0, width, height);
     }
 
-    function syncAndStart() {
+    function syncAndStart(): void {
       const season = getSeason();
       const shouldRun =
         season !== 'none' &&
@@ -224,18 +294,21 @@
 
       if (!width || !height) {
         resize();
-      } else if (!particles.length) {
-        createParticles();
+      } else {
+        warmSpriteCaches();
+        if (!particles.length) {
+          createParticles();
+        }
       }
 
       if (!running) {
         running = true;
-        lastTime = 0;
+        lastDrawTime = 0;
         rafId = window.requestAnimationFrame(tick);
       }
     }
 
-    function scheduleStart() {
+    function scheduleStart(): void {
       const start = () => syncAndStart();
       if (typeof window.requestIdleCallback === 'function') {
         window.requestIdleCallback(start, { timeout: 600 });
@@ -246,6 +319,7 @@
 
     document.addEventListener('visibilitychange', syncAndStart);
     window.addEventListener('theme-change', () => {
+      warmSpriteCaches();
       createParticles();
       syncAndStart();
     });

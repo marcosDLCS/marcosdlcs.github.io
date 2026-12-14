@@ -65,17 +65,19 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </div>
     </aside>
 
-    <script is:inline>
+    <script>
       (() => {
-        const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
         if (!links.length) return;
-        const slugs = links.map((l) => l.getAttribute('data-toc-link')).filter(Boolean);
+        const slugs = links
+          .map((l) => l.getAttribute('data-toc-link'))
+          .filter((id): id is string => Boolean(id));
         const targets = slugs
           .map((id) => document.getElementById(id))
-          .filter(Boolean);
+          .filter((el): el is HTMLElement => el instanceof HTMLElement);
         if (!targets.length) return;
 
-        const setActive = (id) => {
+        const setActive = (id: string) => {
           links.forEach((link) => {
             const active = link.getAttribute('data-toc-link') === id;
             link.classList.toggle('bg-[var(--surface-subtle)]', active);

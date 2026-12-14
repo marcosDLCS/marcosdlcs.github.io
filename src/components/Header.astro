@@ -145,11 +145,11 @@ function isActive(href: string): boolean {
   <SeasonalHeaderOrnament />
 </header>
 
-<script is:inline>
+<script>
   (() => {
     const btn = document.querySelector('[data-mobile-menu-btn]');
     const nav = document.getElementById('mobile-nav');
-    if (!btn || !nav || btn.dataset.bound === 'true') return;
+    if (!(btn instanceof HTMLButtonElement) || !(nav instanceof HTMLElement) || btn.dataset.bound === 'true') return;
     btn.dataset.bound = 'true';
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';

@@ -40,22 +40,30 @@ const t = getTranslations(locale);
   </div>
 </div>
 
-<script is:inline>
+<script>
   (() => {
     const modal = document.getElementById('image-lightbox');
     const modalImg = document.getElementById('lightbox-img');
     const modalCaption = document.getElementById('lightbox-caption');
     const closeBtn = modal?.querySelector('[data-lightbox-close]');
-    if (!modal || !modalImg || !modalCaption || !closeBtn) return;
+    if (
+      !(modal instanceof HTMLElement) ||
+      !(modalImg instanceof HTMLImageElement) ||
+      !(modalCaption instanceof HTMLElement) ||
+      !(closeBtn instanceof HTMLElement)
+    ) {
+      return;
+    }
 
-    let lastFocused = null;
-    let inertedElements = [];
+    let lastFocused: HTMLElement | null = null;
+    let inertedElements: HTMLElement[] = [];
 
-    const setBackgroundInert = (active) => {
+    const setBackgroundInert = (active: boolean) => {
       if (active) {
         inertedElements = [];
         Array.from(document.body.children).forEach((child) => {
           if (
+            child instanceof HTMLElement &&
             child !== modal &&
             !child.contains(modal) &&
             child.tagName !== 'SCRIPT' &&
@@ -74,12 +82,12 @@ const t = getTranslations(locale);
       }
     };
 
-    const getFocusableElements = () =>
+    const getFocusableElements = (): HTMLElement[] =>
       Array.from(
         modal.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
-      ).filter((el) => el instanceof HTMLElement && !el.hidden && el.offsetParent !== null);
+      ).filter((el): el is HTMLElement => el instanceof HTMLElement && !el.hidden && el.offsetParent !== null);
 
     const close = () => {
       if (modal.classList.contains('hidden')) return;
@@ -94,7 +102,7 @@ const t = getTranslations(locale);
       lastFocused = null;
     };
 
-    const open = (img) => {
+    const open = (img: HTMLImageElement) => {
       if (!modal.classList.contains('hidden')) return;
       lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : img;
       modalImg.setAttribute('src', img.currentSrc || img.src);
@@ -107,7 +115,7 @@ const t = getTranslations(locale);
       closeBtn.focus();
     };
 
-    document.querySelectorAll('[data-lightbox-scope] img').forEach((img) => {
+    document.querySelectorAll<HTMLImageElement>('[data-lightbox-scope] img').forEach((img) => {
       img.setAttribute('tabindex', '0');
       img.setAttribute('role', 'button');
       img.addEventListener('click', () => open(img));

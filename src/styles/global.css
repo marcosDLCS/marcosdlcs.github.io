@@ -570,6 +570,12 @@ html[data-season="summer"]:not(.high-contrast) .brand-season-summer {
   }
 }
 
+[data-book-card],
+[data-ai-card] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
 @media print {
   :root {
     --surface: #ffffff;
@@ -602,5 +608,10 @@ html[data-season="summer"]:not(.high-contrast) .brand-season-summer {
 
   .season-hero::before {
     display: none !important;
+  }
+
+  [data-book-card],
+  [data-ai-card] {
+    content-visibility: visible;
   }
 }

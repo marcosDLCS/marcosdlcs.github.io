@@ -28,14 +28,13 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 | Priority | Category | Task | Target |
 | :---: | :--- | :--- | :--- |
 | `P1` | `Architecture` | Run `test:season` and multi-season Lighthouse audits in CI | [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml), [`tests/audit.test.mjs`](tests/audit.test.mjs) |
-| `P1` | `Cohesion` | Extract shared catalog filter controller for Reading Club & AI Club | [`src/scripts/catalogFilter.ts`](src/scripts/catalogFilter.ts), [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
 | `P1` | `Design` | Add `Escape`, click-outside, and focus-restoration ergonomics to mobile nav | [`src/components/Header.astro`](src/components/Header.astro) |
 | `P1` | `Features` | Add accessible copy-to-clipboard buttons to article code blocks | [`src/layouts/PostLayout.astro`](src/layouts/PostLayout.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts), [`src/styles/global.css`](src/styles/global.css) |
 | `P1` | `Security` | Extend hygiene suite with webmanifest, brand asset, and unsafe-DOM checks | [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs) |
 | `P2` | `Simplicity` | Eliminate empty `aiResources` collection warnings during check & build | [`src/content.config.ts`](src/content.config.ts), [`src/data/ai-resources.yaml`](src/data/ai-resources.yaml) |
 | `P2` | `Architecture` | Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Reading Club and AI Club views | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
 | `P2` | `Cohesion` | Extract shared modal focus-trap and `inert` background helper | [`src/scripts/modalA11y.ts`](src/scripts/modalA11y.ts), [`src/components/SearchModal.astro`](src/components/SearchModal.astro), [`src/components/Lightbox.astro`](src/components/Lightbox.astro) |
-| `P2` | `Design` | Switch `ReadingProgress` to GPU `scaleX`, add `aria-current` to ToC, and add Club links to 404 | [`src/components/ReadingProgress.astro`](src/components/ReadingProgress.astro), [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro) |
+| `P2` | `Design` | Add `aria-current` to ToC and Club links to 404 | [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro) |
 | `P2` | `Features` | Add URL-synced filter state and text search to Reading Club & AI Club | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts) |
 | `P2` | `Security` | Add opt-in catalog link & duplicate-entry verification script | [`scripts/verify-catalog-links.mjs`](scripts/verify-catalog-links.mjs), [`package.json`](package.json) |
 | `P2` | `Documentation` | Sync `README.md` and `AGENTS.md` with brand asset generator and seasonal architecture | [`README.md`](README.md), [`AGENTS.md`](AGENTS.md) |
@@ -73,11 +72,6 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ---
 
 ## 🔗 Cohesion
-
-### `[P1]` Extract shared catalog filter controller for Reading Club & AI Club
-- **Goal:** Remove the duplicated inline `<script is:inline>` filtering logic shared by `BooksPage.astro` and `AiClubPage.astro`.
-- **Target:** [`src/scripts/catalogFilter.ts`](src/scripts/catalogFilter.ts), [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro).
-- **Acceptance Criteria:** Both pages use a single typed controller accepting status, language, and section/category selectors without changing DOM behavior, accessibility attributes, or Lighthouse scores.
 
 ### `[P2]` Extract shared modal focus-trap and `inert` background helper
 - **Goal:** Deduplicate background `inert` toggling, `Escape` closing, `Tab` focus trapping, and focus-restoration logic duplicated between `SearchModal.astro` and `Lightbox.astro`.
@@ -135,7 +129,7 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 - **Target:** [`src/components/Header.astro`](src/components/Header.astro).
 - **Acceptance Criteria:** Pressing `Escape` or clicking outside `#mobile-nav` closes the drawer, resets `aria-expanded="false"`, and restores focus to `[data-mobile-menu-btn]` on `Escape`.
 
-### `[P2]` Switch `ReadingProgress` to GPU `scaleX`, add `aria-current` to ToC, and add Club links to 404
-- **Goal:** Eliminate layout-paint jitter on the scroll progress bar, expose active ToC state to screen readers, and keep [`src/pages/404.astro`](src/pages/404.astro) navigation aligned with `/ai/` and `/books/`.
-- **Target:** [`src/components/ReadingProgress.astro`](src/components/ReadingProgress.astro), [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro).
-- **Acceptance Criteria:** `ReadingProgress.astro` animates `transform: scaleX(...)` with `origin-left`, `TableOfContents.astro` toggles `aria-current="location"` on the active heading link, and `404.astro` includes bilingual links to AI Club and Reading Club.
+### `[P2]` Add `aria-current` to ToC and Club links to 404
+- **Goal:** Expose active ToC state to screen readers and keep [`src/pages/404.astro`](src/pages/404.astro) navigation aligned with `/ai/` and `/books/`.
+- **Target:** [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro).
+- **Acceptance Criteria:** `TableOfContents.astro` toggles `aria-current="location"` on the active heading link, and `404.astro` includes bilingual links to AI Club and Reading Club.

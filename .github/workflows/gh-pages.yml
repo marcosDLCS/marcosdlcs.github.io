@@ -37,8 +37,8 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: npx astro check && npm run build
 
-      - name: Verify static links, hreflang, and metadata hygiene
-        run: npm run test:hygiene
+      - name: Run seasonal and static hygiene tests
+        run: npm run test:season && npm run test:hygiene
 
       - name: Audit accessibility and performance (Lighthouse 100/100)
         run: npm run test:audit
@@ -67,3 +67,53 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Verify live deployment
+        run: |
+          set -euo pipefail
+          ROUTES=(
+            "/"
+            "/cv/"
+            "/posts/"
+            "/ai/"
+            "/books/"
+            "/mentoring/"
+            "/search/"
+            "/en/"
+            "/en/cv/"
+            "/en/posts/"
+            "/en/books/"
+            "/posts/2026-01-documentation-iii/"
+          )
+
+          echo "Waiting 15s for GitHub Pages edge propagation..."
+          sleep 15
+
+          for attempt in 1 2 3 4; do
+            failed=0
+            for route in "${ROUTES[@]}"; do
+              for pass in 1 2; do
+                url="https://mdlcs.dev${route}?deploy_verify=${GITHUB_RUN_ID}_${attempt}_${pass}"
+                body=$(mktemp)
+                meta=$(curl -sS --compressed -o "$body" -w "%{http_code} %{size_download}" "$url" || echo "000 0")
+                code=$(echo "$meta" | awk '{print $1}')
+                size=$(echo "$meta" | awk '{print $2}')
+                if [ "$code" != "200" ] || [ "$size" -lt 1000 ] || ! grep -qi "</html>" "$body"; then
+                  echo "Attempt $attempt (pass $pass) failed for $route: code=$code size=$size"
+                  failed=1
+                fi
+                rm -f "$body"
+              done
+            done
+            if [ "$failed" -eq 0 ]; then
+              echo "All ${#ROUTES[@]} live routes verified non-empty (200 OK) on attempt $attempt."
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              echo "Retrying live verification in 15s..."
+              sleep 15
+            fi
+          done
+
+          echo "Live deployment verification failed: one or more routes returned empty or invalid responses."
+          exit 1

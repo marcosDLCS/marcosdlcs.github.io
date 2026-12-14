@@ -285,117 +285,19 @@ const counts = {
     </div>
   </section>
 
-  <script is:inline>
-    (() => {
-      const statusButtons = Array.from(document.querySelectorAll('[data-status-filter]'));
-      const languageButtons = Array.from(document.querySelectorAll('[data-language-filter]'));
-      const sectionSelect = document.getElementById('ai-section-filter');
-      const visibleCountEl = document.getElementById('ai-visible-count');
-      const resetButton = document.getElementById('ai-reset-filters');
-      const emptyResetButton = document.getElementById('ai-empty-reset');
-      const emptyState = document.getElementById('ai-empty-state');
-      const sections = Array.from(document.querySelectorAll('[data-ai-section]'));
-      const cards = Array.from(document.querySelectorAll('[data-ai-card]'));
+  <script>
+    import { initCatalogFilter } from '../scripts/catalogFilter';
 
-      if (!cards.length && !sections.length) return;
-
-      let activeStatus = 'all';
-      let activeLanguage = 'all';
-      let activeSection = 'all';
-
-      const syncSegmentedButtons = (buttons, attr, activeValue) => {
-        buttons.forEach((btn) => {
-          const selected = btn.getAttribute(attr) === activeValue;
-          btn.setAttribute('aria-pressed', String(selected));
-          btn.classList.toggle('bg-[var(--accent-soft)]', selected);
-          btn.classList.toggle('text-[var(--accent)]', selected);
-          btn.classList.toggle('ring-1', selected);
-          btn.classList.toggle('ring-[var(--accent)]/30', selected);
-          btn.classList.toggle('text-[var(--ink-muted)]', !selected);
-          btn.classList.toggle('hover:text-[var(--ink)]', !selected);
-        });
-      };
-
-      const applyFilters = () => {
-        let visibleTotal = 0;
-        let visibleSections = 0;
-        const hasItemFilters = activeStatus !== 'all' || activeLanguage !== 'all';
-        const hasAnyFilter = hasItemFilters || activeSection !== 'all';
-
-        sections.forEach((section) => {
-          const sectionKey = section.getAttribute('data-ai-section');
-          const sectionCards = Array.from(section.querySelectorAll('[data-ai-card]'));
-          const matchesSection = activeSection === 'all' || sectionKey === activeSection;
-          let sectionVisible = 0;
-
-          sectionCards.forEach((card) => {
-            const matchesStatus =
-              activeStatus === 'all' || card.getAttribute('data-status') === activeStatus;
-            const matchesLanguage =
-              activeLanguage === 'all' || card.getAttribute('data-language') === activeLanguage;
-
-            const show = matchesStatus && matchesSection && matchesLanguage;
-            card.classList.toggle('hidden', !show);
-            if (show) {
-              sectionVisible += 1;
-              visibleTotal += 1;
-            }
-          });
-
-          const showSection =
-            sectionVisible > 0 || (sectionCards.length === 0 && matchesSection && !hasItemFilters);
-          section.classList.toggle('hidden', !showSection);
-          if (showSection) {
-            visibleSections += 1;
-          }
-          const countEl = section.querySelector('[data-section-count]');
-          if (countEl) countEl.textContent = String(sectionVisible);
-        });
-
-        if (visibleCountEl) {
-          visibleCountEl.textContent = String(visibleTotal);
-        }
-        if (resetButton) {
-          resetButton.classList.toggle('hidden', !hasAnyFilter);
-        }
-        if (emptyState) {
-          emptyState.classList.toggle('hidden', visibleSections > 0);
-        }
-        syncSegmentedButtons(statusButtons, 'data-status-filter', activeStatus);
-        syncSegmentedButtons(languageButtons, 'data-language-filter', activeLanguage);
-      };
-
-      const resetFilters = () => {
-        activeStatus = 'all';
-        activeLanguage = 'all';
-        activeSection = 'all';
-        if (sectionSelect) {
-          sectionSelect.value = 'all';
-        }
-        applyFilters();
-      };
-
-      statusButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeStatus = btn.getAttribute('data-status-filter') || 'all';
-          applyFilters();
-        });
-      });
-
-      languageButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeLanguage = btn.getAttribute('data-language-filter') || 'all';
-          applyFilters();
-        });
-      });
-
-      sectionSelect?.addEventListener('change', (e) => {
-        activeSection = e.target.value || 'all';
-        applyFilters();
-      });
-
-      resetButton?.addEventListener('click', resetFilters);
-      emptyResetButton?.addEventListener('click', resetFilters);
-    })();
+    initCatalogFilter({
+      sectionAttr: 'data-ai-section',
+      cardSelector: '[data-ai-card]',
+      sectionCountSelector: '[data-section-count]',
+      selectId: 'ai-section-filter',
+      visibleCountId: 'ai-visible-count',
+      resetButtonId: 'ai-reset-filters',
+      emptyResetButtonId: 'ai-empty-reset',
+      emptyStateId: 'ai-empty-state',
+      allowEmptySectionsOnly: true,
+    });
   </script>
 </BaseLayout>

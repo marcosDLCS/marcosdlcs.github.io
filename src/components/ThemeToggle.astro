@@ -171,16 +171,20 @@ const options = [
   </div>
 </div>
 
-<script is:inline>
+<script>
+  interface ThemeWindow extends Window {
+    __applyTheme?: (pref: string, persist?: boolean) => void;
+  }
+
   (() => {
     const root = document.querySelector('[data-theme-selector]');
-    if (!root || root.dataset.bound === 'true') return;
+    if (!(root instanceof HTMLElement) || root.dataset.bound === 'true') return;
     root.dataset.bound = 'true';
 
     const btn = root.querySelector('[data-theme-menu-btn]');
     const menu = root.querySelector('#theme-menu');
-    const items = Array.from(root.querySelectorAll('[data-theme-option]'));
-    if (!btn || !menu || !items.length) return;
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-theme-option]'));
+    if (!(btn instanceof HTMLButtonElement) || !(menu instanceof HTMLElement) || !items.length) return;
 
     const syncUI = () => {
       const currentPref = document.documentElement.dataset.themePref || 'system';
@@ -231,8 +235,9 @@ const options = [
     items.forEach((item, index) => {
       item.addEventListener('click', () => {
         const pref = item.getAttribute('data-theme-option') || 'system';
-        if (typeof window.__applyTheme === 'function') {
-          window.__applyTheme(pref, true);
+        const win = window as ThemeWindow;
+        if (typeof win.__applyTheme === 'function') {
+          win.__applyTheme(pref, true);
         }
         syncUI();
         closeMenu(true);
