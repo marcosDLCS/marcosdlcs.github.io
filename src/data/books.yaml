@@ -151,19 +151,19 @@
   status: finished
   rating: 4
 
-- id: teoria-critica-inteligencia-artificial
-  title: Una teoría crítica de la inteligencia artificial
-  author: Daniel Innerarity
-  url: https://www.goodreads.com/book/show/223219005-una-teor-a-critica-de-la-inteligencia-artificial
-  category: IA
-  language: es
-  status: pending
-  rating: null
-
 - id: la-hostia-que-viene
   title: La hostIA que viene
   author: Jon Hernández
   url: https://www.goodreads.com/book/show/249598416-la-hostia-que-viene
+  category: IA
+  language: es
+  status: finished
+  rating: 1
+
+- id: teoria-critica-inteligencia-artificial
+  title: Una teoría crítica de la inteligencia artificial
+  author: Daniel Innerarity
+  url: https://www.goodreads.com/book/show/223219005-una-teor-a-critica-de-la-inteligencia-artificial
   category: IA
   language: es
   status: pending
@@ -439,6 +439,15 @@
   status: finished
   rating: 4
 
+- id: here-comes-the-sun
+  title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
+  author: Bill McKibben
+  url: https://www.goodreads.com/book/show/255405302-here-comes-the-sun-aqu-llega-el-sol
+  category: Energía
+  language: es
+  status: finished
+  rating: 4
+
 - id: el-arte-de-impulsar-el-cambio
   title: "El arte de impulsar el cambio: Una visión optimista de la transición energética para tiempos inciertos"
   author: Pedro Fresco
@@ -447,15 +456,6 @@
   language: es
   status: finished
   rating: 3
-
-- id: here-comes-the-sun
-  title: "Here comes the sun: La última oportunidad para el clima y un cambio para la civilización"
-  author: Bill McKibben
-  url: https://www.goodreads.com/book/show/255405302-here-comes-the-sun-aqu-llega-el-sol
-  category: Energía
-  language: es
-  status: reading
-  rating: null
 
 - id: matar-a-un-ruisenor
   title: Matar a un ruiseñor
