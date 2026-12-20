@@ -32,7 +32,7 @@
     "lighthouse": "^13.8.0",
     "pagefind": "^1.6.0",
     "rehype-external-links": "^3.0.0",
-    "satori": "^0.65.0",
+    "satori": "^0.66.1",
     "typescript": "^6.0.3"
   },
   "overrides": {
