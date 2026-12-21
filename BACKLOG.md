@@ -27,98 +27,104 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 
 | Priority | Category | Task | Target |
 | :---: | :--- | :--- | :--- |
-| `P1` | `Architecture` | Run `test:season` and multi-season Lighthouse audits in CI | [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml), [`tests/audit.test.mjs`](tests/audit.test.mjs) |
 | `P1` | `Design` | Add `Escape`, click-outside, and focus-restoration ergonomics to mobile nav | [`src/components/Header.astro`](src/components/Header.astro) |
+| `P1` | `Security` | Extend hygiene suite with webmanifest, favicon binary, and unsafe-DOM checks | [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs) |
+| `P1` | `Architecture` | Standardize `CollectionPage` and `BreadcrumbList` JSON-LD on Reading Club and AI Club | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
+| `P1` | `Cohesion` | Extract shared modal focus-trap and `inert` background helper | [`src/scripts/modalA11y.ts`](src/scripts/modalA11y.ts), [`src/components/SearchModal.astro`](src/components/SearchModal.astro), [`src/components/Lightbox.astro`](src/components/Lightbox.astro) |
 | `P1` | `Features` | Add accessible copy-to-clipboard buttons to article code blocks | [`src/layouts/PostLayout.astro`](src/layouts/PostLayout.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts), [`src/styles/global.css`](src/styles/global.css) |
-| `P1` | `Security` | Extend hygiene suite with webmanifest, brand asset, and unsafe-DOM checks | [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs) |
-| `P2` | `Simplicity` | Eliminate empty `aiResources` collection warnings during check & build | [`src/content.config.ts`](src/content.config.ts), [`src/data/ai-resources.yaml`](src/data/ai-resources.yaml) |
-| `P2` | `Architecture` | Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Reading Club and AI Club views | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
-| `P2` | `Cohesion` | Extract shared modal focus-trap and `inert` background helper | [`src/scripts/modalA11y.ts`](src/scripts/modalA11y.ts), [`src/components/SearchModal.astro`](src/components/SearchModal.astro), [`src/components/Lightbox.astro`](src/components/Lightbox.astro) |
-| `P2` | `Design` | Add `aria-current` to ToC and Club links to 404 | [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro) |
-| `P2` | `Features` | Add URL-synced filter state and text search to Reading Club & AI Club | [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts) |
-| `P2` | `Security` | Add opt-in catalog link & duplicate-entry verification script | [`scripts/verify-catalog-links.mjs`](scripts/verify-catalog-links.mjs), [`package.json`](package.json) |
-| `P2` | `Documentation` | Sync `README.md` and `AGENTS.md` with brand asset generator and seasonal architecture | [`README.md`](README.md), [`AGENTS.md`](AGENTS.md) |
-| `P3` | `Simplicity` | Centralize `BrandMark` geometric SVG constants across favicons, header, and OG cards | [`src/config/brand.ts`](src/config/brand.ts), [`scripts/generate-brand-assets.mjs`](scripts/generate-brand-assets.mjs), [`src/components/BrandMark.astro`](src/components/BrandMark.astro), [`src/pages/og/[slug].png.ts`](src/pages/og/%5Bslug%5D.png.ts) |
-| `P3` | `Documentation` | Add `--lang` option to `scripts/new-post.mjs` and document bilingual scaffolding | [`scripts/new-post.mjs`](scripts/new-post.mjs), [`README.md`](README.md) |
+| `P2` | `Architecture` | Audit multi-season states in Lighthouse and verify all EN routes after deploy | [`tests/audit.test.mjs`](tests/audit.test.mjs), [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml) |
+| `P2` | `Security` | Add offline YAML catalog integrity checks for duplicate URLs and link hygiene | [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs) |
+| `P2` | `Cohesion` | Centralize social profile links and icons in a single config module | [`src/config/site.ts`](src/config/site.ts), [`src/views/HomePage.astro`](src/views/HomePage.astro), [`src/components/Footer.astro`](src/components/Footer.astro), [`src/data/mentoring.ts`](src/data/mentoring.ts), [`src/data/cv.ts`](src/data/cv.ts) |
+| `P2` | `Features` | Sync Reading Club and AI Club filters with URL query parameters | [`src/scripts/catalogFilter.ts`](src/scripts/catalogFilter.ts), [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro) |
+| `P2` | `Design` | Add `aria-current="location"` to ToC and complete section links on 404 | [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro) |
+| `P2` | `Simplicity` | Share `BrandMark` geometry and palette constants across favicons, header, and OG cards | [`src/config/brand.ts`](src/config/brand.ts), [`scripts/generate-brand-assets.mjs`](scripts/generate-brand-assets.mjs), [`src/components/BrandMark.astro`](src/components/BrandMark.astro), [`src/pages/og/[slug].png.ts`](src/pages/og/%5Bslug%5D.png.ts) |
+| `P2` | `Documentation` | Sync `README.md` and `AGENTS.md` with current scripts, components, and tests | [`README.md`](README.md), [`AGENTS.md`](AGENTS.md) |
+| `P3` | `Simplicity` | Deduplicate inline theme icon SVGs in `ThemeToggle.astro` | [`src/components/ThemeToggle.astro`](src/components/ThemeToggle.astro) |
+| `P3` | `Documentation` | Add `--lang` flag to `scripts/new-post.mjs` and document bilingual scaffolding | [`scripts/new-post.mjs`](scripts/new-post.mjs), [`README.md`](README.md) |
 
 ---
 
 ## 🚀 Features
 
 ### `[P1]` Add accessible copy-to-clipboard buttons to article code blocks
-- **Goal:** Improve technical article ergonomics by letting readers copy fenced code blocks in one click/keypress with localized feedback (`Copiar` / `Copiado`, `Copy` / `Copied`).
+- **Goal:** Let readers copy fenced code blocks in technical articles with one click or keypress and localized status feedback (`Copiar` / `Copiado`, `Copy` / `Copied`).
 - **Target:** [`src/layouts/PostLayout.astro`](src/layouts/PostLayout.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts), [`src/styles/global.css`](src/styles/global.css).
-- **Acceptance Criteria:** Every `.prose-editorial pre` receives a keyboard-focusable copy button (hidden in `@media print`) with an `aria-live="polite"` status announcement, crisp light/dark/high-contrast contrast, and 100/100 Lighthouse Performance & Accessibility.
+- **Acceptance Criteria:** Every `.prose-editorial pre` includes a keyboard-focusable copy button (hidden in `@media print`) with an `aria-live="polite"` announcement, accessible contrast in light/dark/high-contrast modes, and 100/100 Lighthouse Performance & Accessibility.
 
-### `[P2]` Add URL-synced filter state and text search to Reading Club & AI Club
-- **Goal:** Allow readers to share filtered Reading Club and AI Club views via URL query params (e.g., `?status=finished&lang=en`) and filter items by title/author/provider text.
-- **Target:** [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro), [`src/i18n/translations.ts`](src/i18n/translations.ts).
-- **Acceptance Criteria:** Filter state syncs via `history.replaceState`, restores on initial load, includes a bilingual search input alongside existing segmented controls, and preserves 100/100 Lighthouse scores.
+### `[P2]` Sync Reading Club and AI Club filters with URL query parameters
+- **Goal:** Make filtered Reading Club and AI Club views reload-safe and shareable via query parameters (e.g., `?status=finished&lang=en`, `?category=...`, `?section=training`).
+- **Target:** [`src/scripts/catalogFilter.ts`](src/scripts/catalogFilter.ts), [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro).
+- **Acceptance Criteria:** `initCatalogFilter` hydrates valid initial filter values from `URLSearchParams`, updates the URL via `history.replaceState` without polluting history, clears params on reset, and preserves 100/100 Lighthouse scores.
 
 ---
 
 ## 🏗️ Architecture
 
-### `[P1]` Run `test:season` and multi-season Lighthouse audits in CI
-- **Goal:** Ensure GitHub Actions exercises [`tests/season.test.mjs`](tests/season.test.mjs) and validates 100/100 Performance & Accessibility across `christmas`, `summer`, and `off` seasonal states rather than only the runner's calendar date.
-- **Target:** [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml), [`tests/audit.test.mjs`](tests/audit.test.mjs).
-- **Acceptance Criteria:** CI runs `npm run test:season` before deployment, and `tests/audit.test.mjs` covers representative routes under `?season=christmas`, `?season=summer`, and `?season=off` at 100/100.
-
-### `[P2]` Standardize `CollectionPage` & `BreadcrumbList` JSON-LD across Reading Club and AI Club views
-- **Goal:** Align structured data richness across all hub pages so Reading Club and AI Club emit consistent schema.org `BreadcrumbList` and `CollectionPage` nodes.
+### `[P1]` Standardize `CollectionPage` and `BreadcrumbList` JSON-LD on Reading Club and AI Club
+- **Goal:** Align structured data across all hub pages so both Reading Club and AI Club emit consistent schema.org `CollectionPage` and `BreadcrumbList` nodes matching Blog, Mentoring, and taxonomy views.
 - **Target:** [`src/views/BooksPage.astro`](src/views/BooksPage.astro), [`src/views/AiClubPage.astro`](src/views/AiClubPage.astro).
-- **Acceptance Criteria:** Each view passes localized `breadcrumbs` (and `structuredDataType="collection"` on `BooksPage.astro`) to `BaseLayout`, and `npm run test:hygiene` passes with zero duplicate JSON-LD `@type` nodes.
+- **Acceptance Criteria:** `BooksPage.astro` passes `structuredDataType="collection"` and localized `breadcrumbs` to `BaseLayout`, `AiClubPage.astro` passes localized `breadcrumbs`, and `npm run test:hygiene` passes with zero duplicate JSON-LD `@type` nodes.
+
+### `[P2]` Audit multi-season states in Lighthouse and verify all EN routes after deploy
+- **Goal:** Catch seasonal contrast or animation regressions year-round and ensure post-deploy smoke checks cover every bilingual top-level route.
+- **Target:** [`tests/audit.test.mjs`](tests/audit.test.mjs), [`.github/workflows/gh-pages.yml`](.github/workflows/gh-pages.yml).
+- **Acceptance Criteria:** `tests/audit.test.mjs` verifies representative routes under `?season=christmas`, `?season=summer`, and `?season=off` at 100/100, and the `Verify live deployment` step in `gh-pages.yml` includes `/en/ai/`, `/en/mentoring/`, and `/en/search/`.
 
 ---
 
 ## 🔗 Cohesion
 
-### `[P2]` Extract shared modal focus-trap and `inert` background helper
-- **Goal:** Deduplicate background `inert` toggling, `Escape` closing, `Tab` focus trapping, and focus-restoration logic duplicated between `SearchModal.astro` and `Lightbox.astro`.
+### `[P1]` Extract shared modal focus-trap and `inert` background helper
+- **Goal:** Remove ~75 lines of duplicated `setBackgroundInert`, `getFocusableElements`, `Tab` focus-trapping, `Escape` closing, and focus-restoration code shared between `SearchModal.astro` and `Lightbox.astro`.
 - **Target:** [`src/scripts/modalA11y.ts`](src/scripts/modalA11y.ts), [`src/components/SearchModal.astro`](src/components/SearchModal.astro), [`src/components/Lightbox.astro`](src/components/Lightbox.astro).
-- **Acceptance Criteria:** Both dialogs share the same tested TypeScript helper, preserve `aria-modal="true"` keyboard behavior, and avoid bundling inline duplication.
+- **Acceptance Criteria:** Both dialogs delegate open/close/focus-trap lifecycle to a single typed helper in `src/scripts/modalA11y.ts` while preserving existing `aria-modal="true"` keyboard behavior and backdrop dismissal.
+
+### `[P2]` Centralize social profile links and icons in a single config module
+- **Goal:** Eliminate four-way duplication of LinkedIn, GitHub, Telegram, and Bluesky URLs (and identical SVG `<path>` icons) currently repeated across Home, Footer, Mentoring, and CV data.
+- **Target:** [`src/config/site.ts`](src/config/site.ts), [`src/views/HomePage.astro`](src/views/HomePage.astro), [`src/components/Footer.astro`](src/components/Footer.astro), [`src/data/mentoring.ts`](src/data/mentoring.ts), [`src/data/cv.ts`](src/data/cv.ts).
+- **Acceptance Criteria:** Social URLs and SVG icon paths are defined once in `src/config/site.ts` and consumed by all four modules with zero visual or link changes and passing `npx astro check` + `npm run test:hygiene`.
 
 ---
 
 ## 🛡️ Security
 
-### `[P1]` Extend hygiene suite with webmanifest, brand asset, and unsafe-DOM checks
-- **Goal:** Guard new brand/seasonal assets and future scripts against broken manifest icons, malformed `.ico` headers, or accidental `innerHTML`/`eval` regressions.
+### `[P1]` Extend hygiene suite with webmanifest, favicon binary, and unsafe-DOM checks
+- **Goal:** Automatically guard PWA metadata, binary favicon integrity, and client scripts against broken icons or accidental DOM XSS sinks.
 - **Target:** [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs).
-- **Acceptance Criteria:** `npm run test:hygiene` verifies `dist/site.webmanifest` parses cleanly and all referenced icon paths exist in `dist/`, validates `dist/favicon.ico` binary signature, and asserts no `innerHTML` or `document.write` usage in `src/scripts/` or `src/components/`.
+- **Acceptance Criteria:** `npm run test:hygiene` validates `dist/site.webmanifest` JSON and icon file existence in `dist/`, verifies `dist/favicon.ico` starts with the ICO header (`00 00 01 00`), and fails if `src/scripts/` or `src/components/` introduce `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, or `eval`.
 
-### `[P2]` Add opt-in catalog link & duplicate-entry verification script
-- **Goal:** Provide a fast local check for `src/data/books.yaml` and `src/data/ai-resources.yaml` that detects duplicate IDs/URLs offline and optionally verifies HTTP status + Goodreads language alignment when run explicitly.
-- **Target:** [`scripts/verify-catalog-links.mjs`](scripts/verify-catalog-links.mjs), [`package.json`](package.json).
-- **Acceptance Criteria:** Offline validation runs cleanly inside the sandbox (checking uniqueness and Goodreads URL format), and `--online` checks live HTTP status codes without breaking sandboxed CI/agent workflows.
+### `[P2]` Add offline YAML catalog integrity checks for duplicate URLs and link hygiene
+- **Goal:** Catch duplicate entries or malformed links in `src/data/books.yaml` and `src/data/ai-resources.yaml` automatically during CI without requiring network access.
+- **Target:** [`tests/hygiene.test.mjs`](tests/hygiene.test.mjs).
+- **Acceptance Criteria:** `npm run test:hygiene` parses both YAML files (or generated catalog links) and asserts unique `id`s and unique `https://` `url`s across entries, plus valid `goodreads.com` hostnames on all `books.yaml` entries.
 
 ---
 
 ## 📚 Documentation
 
-### `[P2]` Sync `README.md` and `AGENTS.md` with brand asset generator and seasonal architecture
-- **Goal:** Document [`scripts/generate-brand-assets.mjs`](scripts/generate-brand-assets.mjs), [`src/components/BrandMark.astro`](src/components/BrandMark.astro), [`src/components/SeasonalEffects.astro`](src/components/SeasonalEffects.astro), [`src/utils/season.ts`](src/utils/season.ts), and `public/site.webmanifest` in the project structure and guides.
+### `[P2]` Sync `README.md` and `AGENTS.md` with current scripts, components, and tests
+- **Goal:** Keep repository documentation aligned with the current codebase after recent brand, seasonal, AI Club, and test-suite additions.
 - **Target:** [`README.md`](README.md), [`AGENTS.md`](AGENTS.md).
-- **Acceptance Criteria:** Both files accurately reflect the current directory structure, scripts, and brand regeneration workflow with zero stale paths.
+- **Acceptance Criteria:** Both files document [`scripts/generate-brand-assets.mjs`](scripts/generate-brand-assets.mjs), [`src/scripts/catalogFilter.ts`](src/scripts/catalogFilter.ts), `BrandMark`, `SeasonalEffects`, `SeasonalHeaderOrnament`, `public/site.webmanifest`, and all test scripts (`test:season`, `test:hygiene`, `test:audit`, `test`) with zero stale paths.
 
-### `[P3]` Add `--lang` option to `scripts/new-post.mjs` and document bilingual scaffolding
-- **Goal:** Let authors scaffold either Spanish or English draft posts via `npm run new-post -- <slug> --lang=en` instead of always hardcoding Spanish template frontmatter.
+### `[P3]` Add `--lang` flag to `scripts/new-post.mjs` and document bilingual scaffolding
+- **Goal:** Let authors scaffold Spanish or English draft posts via `npm run new-post -- <slug> --lang=en` instead of always generating Spanish template copy.
 - **Target:** [`scripts/new-post.mjs`](scripts/new-post.mjs), [`README.md`](README.md).
-- **Acceptance Criteria:** `--lang=es|en` switches template `language`, placeholder `description`, and intro heading, while preserving default `es` behavior when omitted.
+- **Acceptance Criteria:** `--lang=es|en` sets template `language`, placeholder `description`, and intro heading while preserving default `es` behavior when omitted, and `README.md` documents the flag.
 
 ---
 
 ## 🧹 Simplicity
 
-### `[P2]` Eliminate empty `aiResources` collection warnings during check & build
-- **Goal:** Remove the noisy `[WARN] [file-loader] No items found in src/data/ai-resources.yaml` and `The collection "aiResources" does not exist or is empty` warnings while `ai-resources.yaml` is intentionally `[]`.
-- **Target:** [`src/content.config.ts`](src/content.config.ts), [`src/data/ai-resources.yaml`](src/data/ai-resources.yaml).
-- **Acceptance Criteria:** Replace or wrap the `file()` loader with a concise Zod-validated inline loader reading `src/data/ai-resources.yaml` so `npx astro check` and `npm run build` emit zero warnings when the YAML array is empty.
-
-### `[P3]` Centralize `BrandMark` geometric SVG constants across favicons, header, and OG cards
-- **Goal:** Prevent visual drift between the header emblem, generated favicon assets, and Satori OG card icon by sharing a single geometry/palette definition.
+### `[P2]` Share `BrandMark` geometry and palette constants across favicons, header, and OG cards
+- **Goal:** Keep the header emblem, generated favicon suite, and Satori OG card monogram sourced from one shared geometry and color definition.
 - **Target:** [`src/config/brand.ts`](src/config/brand.ts), [`scripts/generate-brand-assets.mjs`](scripts/generate-brand-assets.mjs), [`src/components/BrandMark.astro`](src/components/BrandMark.astro), [`src/pages/og/[slug].png.ts`](src/pages/og/%5Bslug%5D.png.ts).
-- **Acceptance Criteria:** Monogram paths and brand hex constants live in one typed module consumed by all three renderers without altering the generated SVG/PNG pixels.
+- **Acceptance Criteria:** Monogram paths, dimensions, and hex constants live in `src/config/brand.ts` imported by all three renderers without altering rendered SVG/PNG output.
+
+### `[P3]` Deduplicate inline theme icon SVGs in `ThemeToggle.astro`
+- **Goal:** Trim ~65 lines of repeated SVG markup where the same four theme icons (light, dark, system, high-contrast) are written twice inside `ThemeToggle.astro`.
+- **Target:** [`src/components/ThemeToggle.astro`](src/components/ThemeToggle.astro).
+- **Acceptance Criteria:** Each icon path definition is declared once and reused for both the trigger button and menu items, preserving `data-theme-icon` zero-FOUC CSS behavior and visual output.
 
 ---
 
@@ -127,9 +133,9 @@ This document tracks prioritized, actionable improvement tasks for **`mdlcs.dev`
 ### `[P1]` Add `Escape`, click-outside, and focus-restoration ergonomics to mobile nav
 - **Goal:** Bring the mobile navigation drawer up to the same keyboard and pointer accessibility bar as `ThemeToggle.astro` and `SearchModal.astro`.
 - **Target:** [`src/components/Header.astro`](src/components/Header.astro).
-- **Acceptance Criteria:** Pressing `Escape` or clicking outside `#mobile-nav` closes the drawer, resets `aria-expanded="false"`, and restores focus to `[data-mobile-menu-btn]` on `Escape`.
+- **Acceptance Criteria:** Pressing `Escape` or clicking outside `#mobile-nav` closes the drawer, sets `aria-expanded="false"`, and restores focus to `[data-mobile-menu-btn]` on `Escape`.
 
-### `[P2]` Add `aria-current` to ToC and Club links to 404
-- **Goal:** Expose active ToC state to screen readers and keep [`src/pages/404.astro`](src/pages/404.astro) navigation aligned with `/ai/` and `/books/`.
+### `[P2]` Add `aria-current="location"` to ToC and complete section links on 404
+- **Goal:** Expose active heading state to assistive technologies in the desktop Table of Contents and ensure the bilingual 404 page links to all main sections.
 - **Target:** [`src/components/TableOfContents.astro`](src/components/TableOfContents.astro), [`src/pages/404.astro`](src/pages/404.astro).
-- **Acceptance Criteria:** `TableOfContents.astro` toggles `aria-current="location"` on the active heading link, and `404.astro` includes bilingual links to AI Club and Reading Club.
+- **Acceptance Criteria:** `TableOfContents.astro` sets `aria-current="location"` on the active heading link (removing it from inactive ones), and `404.astro` includes ES/EN links to AI Club, Reading Club, and Mentoring alongside Home, CV, Blog, and Search.
