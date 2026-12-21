@@ -15,4 +15,142 @@
 #   status: pending          # finished | in_progress | pending
 #   rating: null             # 1..5 or null
 
-[]
+- id: ai-coding-crash-course
+  title: AI Coding Crash Course
+  provider: AI Hero (Matt Pocock)
+  url: https://www.aihero.dev/workshops/ai-coding-crash-course
+  section: training
+  format: course
+  language: en
+  status: pending
+  rating: null
+
+- id: codely-programacion-agentica-ia
+  title: "Programación agéntica con IA: Fundamentos prácticos"
+  provider: Codely
+  url: https://codely.com/cursos/programacion-agentica-con-ia-fundamentos-practicos-ag3n
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-sdd-rpi
+  title: Spec-Driven Development con Research, Plan, Implement (RPI)
+  provider: Codely
+  url: https://codely.com/cursos/spec-driven-development-con-research-plan-implement-rpi-rp12
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-sdd-openspec
+  title: Spec-Driven Development con OpenSpec
+  provider: Codely
+  url: https://codely.com/cursos/spec-driven-development-con-openspec-0p3n
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-agent-harness
+  title: "Agent Harness: De revisar código a revisar outputs"
+  provider: Codely
+  url: https://codely.com/cursos/agent-harness-de-revisar-codigo-a-revisar-outputs-4g4r
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-jev-system-one
+  title: "Jev y modelos System One: Usos prácticos"
+  provider: Codely
+  url: https://codely.com/cursos/jev-y-modelos-system-one-usos-practicos-s0n3
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-system-zero
+  title: "Modelos System Zero: Decisiones en tiempo real"
+  provider: Codely
+  url: https://codely.com/cursos/modelos-system-zero-decisiones-en-tiempo-real-z3r0
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-modelos-extraccion
+  title: "Modelos de extracción: De texto e imágenes a datos tipados"
+  provider: Codely
+  url: https://codely.com/cursos/modelos-de-extraccion-de-texto-e-imagenes-a-datos-tipados-3xtr
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-anade-ia-buenas-practicas
+  title: Añade Inteligencia Artificial siguiendo buenas prácticas
+  provider: Codely
+  url: https://codely.com/cursos/anade-inteligencia-artificial-siguiendo-buenas-practicas-iabp
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-ia-embeddings-rag
+  title: "IA: Embeddings y RAG"
+  provider: Codely
+  url: https://codely.com/cursos/ia-embeddings-y-rag-ir4g
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-ia-en-local
+  title: "IA en local: Privacidad y escalabilidad"
+  provider: Codely
+  url: https://codely.com/cursos/ia-en-local-privacidad-y-escalabilidad-a1l0
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-embeddings-automaticos-postgres
+  title: Embeddings automáticos en Postgres
+  provider: Codely
+  url: https://codely.com/cursos/embeddings-automaticos-en-postgres-4ut0
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-mcp-a-fondo
+  title: "MCP a fondo: Crea tu servidor siguiendo buenas prácticas"
+  provider: Codely
+  url: https://codely.com/cursos/mcp-a-fondo-crea-tu-servidor-siguiendo-buenas-practicas-3cp2
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
+
+- id: codely-webmcp
+  title: "WebMCP: Añade capacidades agénticas a tu web"
+  provider: Codely
+  url: https://codely.com/es/cursos/webmcp-w3bm
+  section: training
+  format: course
+  language: es
+  status: pending
+  rating: null
