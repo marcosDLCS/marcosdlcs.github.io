@@ -26,7 +26,7 @@ const options = [
     aria-controls="theme-menu"
     aria-label={t.theme.selectTheme}
     title={t.theme.selectTheme}
-    class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+    class="inline-flex h-10 cursor-pointer items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
   >
     {/* Light (Sun) */}
     <svg
@@ -115,7 +115,7 @@ const options = [
     id="theme-menu"
     role="menu"
     aria-label={t.theme.menuLabel}
-    class="absolute right-0 z-40 mt-2 hidden w-44 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-1.5 shadow-lg"
+    class="absolute right-0 z-40 mt-2 hidden w-44 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-1 shadow-md"
   >
     {options.map((option) => (
       <button
@@ -123,7 +123,7 @@ const options = [
         role="menuitemradio"
         aria-checked="false"
         data-theme-option={option.value}
-        class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+        class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
       >
         <span class="flex items-center gap-2">
           {option.value === 'light' && (

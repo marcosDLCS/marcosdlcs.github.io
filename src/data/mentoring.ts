@@ -7,7 +7,7 @@ export interface MentoringHighlight {
 }
 
 export interface MentoringCardItem {
-  emoji: string;
+  icon: 'heart' | 'clock' | 'terminal' | 'compass' | 'wrench' | 'trending' | 'message';
   title: string;
   description: string;
 }
@@ -125,19 +125,19 @@ const mentoringByLocale: Record<Locale, MentoringData> = {
         'Aún no tengo decidida una fórmula fija, así que iré haciendo pruebas y ensayos poco a poco. Lo que sí puedo asegurar desde el primer día es:',
       items: [
         {
-          emoji: '🤝',
+          icon: 'heart',
           title: 'Siempre gratuita y desinteresada',
           description:
             'Si lo hago será siempre de manera gratuita y pro bono, simplemente por devolver parte de lo que he aprendido en el sector.',
         },
         {
-          emoji: '⏳',
+          icon: 'clock',
           title: 'Según disponibilidad real',
           description:
             'No aseguro disponibilidad fija ni compromiso continuo; el único límite será mi tiempo libre y que pueda aceptar en ese momento.',
         },
         {
-          emoji: '💻',
+          icon: 'terminal',
           title: 'Desde mi experiencia real',
           description:
             'Soy desarrollador de software, no economista ni psicólogo. Me limitaré a darte opiniones honestas y consejos basados en mi trayectoria.',
@@ -149,25 +149,25 @@ const mentoringByLocale: Record<Locale, MentoringData> = {
       intro: 'Algunas conversaciones habituales en las que creo que puedo aportar valor:',
       items: [
         {
-          emoji: '🧭',
+          icon: 'compass',
           title: 'Redes de empleo y búsqueda',
           description:
             'Cómo moverte por bolsas de trabajo, preparar tu perfil y detectar oportunidades reales cuando estás empezando o cambiando.',
         },
         {
-          emoji: '🛠️',
+          icon: 'wrench',
           title: 'Anécdotas y aprendizajes IT',
           description:
             'Cómo funciona el día a día en equipos de ingeniería, errores comunes y lecciones aprendidas trabajando en producción.',
         },
         {
-          emoji: '📈',
+          icon: 'trending',
           title: 'Desarrollo personal y carrera',
           description:
             'Ideas para trazar un plan de aprendizaje sostenible, orientar tus próximos pasos técnicos o salir de un bloqueo.',
         },
         {
-          emoji: '💬',
+          icon: 'message',
           title: 'Cualquier duda del sector',
           description:
             'Entrevistas técnicas, cultura de equipo, transición profesional o cualquier otro tema relacionado con trabajar en tecnología.',
@@ -237,19 +237,19 @@ const mentoringByLocale: Record<Locale, MentoringData> = {
         "I don't have a rigid format yet—I'm keeping it flexible and iterating as I go. A few clear ground rules from day one:",
       items: [
         {
-          emoji: '🤝',
+          icon: 'heart',
           title: 'Always free and pro bono',
           description:
             'It is—and will always be—completely free and pro bono, simply as a way to give back to the tech community.',
         },
         {
-          emoji: '⏳',
+          icon: 'clock',
           title: 'Bandwidth-based availability',
           description:
             "I can't guarantee fixed availability or ongoing commitment; it simply depends on my free time and current bandwidth.",
         },
         {
-          emoji: '💻',
+          icon: 'terminal',
           title: 'Software engineering lens',
           description:
             "I'm a software developer, not an economist, therapist, or career coach. I'll share honest opinions and practical advice from my own path.",
@@ -261,25 +261,25 @@ const mentoringByLocale: Record<Locale, MentoringData> = {
       intro: 'A few areas where I can usually share useful perspective:',
       items: [
         {
-          emoji: '🧭',
+          icon: 'compass',
           title: 'Job boards & networking',
           description:
             'Navigating job boards, sharpening how you present your profile, and spotting solid opportunities when starting out or switching roles.',
         },
         {
-          emoji: '🛠️',
+          icon: 'wrench',
           title: 'Real IT stories & lessons',
           description:
             'How engineering teams actually work day to day, common pitfalls, and practical lessons from shipping software.',
         },
         {
-          emoji: '📈',
+          icon: 'trending',
           title: 'Personal growth & career planning',
           description:
             'Structuring a sustainable learning plan, choosing your next technical focus, or getting unstuck in your career.',
         },
         {
-          emoji: '💬',
+          icon: 'message',
           title: 'Anything else in tech',
           description:
             'Technical interviews, team dynamics, career transitions, or any other question on your mind about working in tech.',

@@ -17,7 +17,7 @@ const enHref = isNotFound ? '/en/' : localizePath(Astro.url.pathname, 'en');
 <div
   role="group"
   aria-label={t.nav.languageSwitcherLabel}
-  class="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-0.5 font-mono text-xs font-semibold"
+  class="inline-flex h-10 items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] p-0.5 font-mono text-xs font-semibold"
 >
   <a
     href={esHref}
@@ -27,7 +27,7 @@ const enHref = isNotFound ? '/en/' : localizePath(Astro.url.pathname, 'en');
     aria-label="ES — Español"
     title={locale === 'es' ? 'Español' : t.nav.switchToEs}
     class:list={[
-      'inline-flex h-7 items-center rounded-md px-2 transition-colors',
+      'inline-flex h-8 items-center rounded px-2 transition-colors',
       locale === 'es'
         ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
         : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
@@ -43,7 +43,7 @@ const enHref = isNotFound ? '/en/' : localizePath(Astro.url.pathname, 'en');
     aria-label="EN — English"
     title={locale === 'en' ? 'English' : t.nav.switchToEn}
     class:list={[
-      'inline-flex h-7 items-center rounded-md px-2 transition-colors',
+      'inline-flex h-8 items-center rounded px-2 transition-colors',
       locale === 'en'
         ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
         : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',

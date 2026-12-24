@@ -35,17 +35,18 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
   structuredDataType="profile"
   seasonDensity="subtle"
 >
-  <article data-pagefind-body class="cv-article space-y-12">
-    <header class="cv-card relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-xs sm:p-10">
-      <div class="cv-meta-badges flex flex-wrap items-center gap-2.5">
-        <span class="cv-badge inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+  <article data-pagefind-body class="cv-article space-y-14">
+    <header class="cv-card relative pt-2 sm:pt-4">
+      <div class="cv-meta-badges flex flex-wrap items-center gap-3">
+        <span class="cv-badge inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--accent)]">
           <span
-            class="cv-status-dot h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
+            class="cv-status-dot h-2 w-2 rounded-full bg-[var(--accent)]"
             aria-hidden="true"
           ></span>
           <span>{cvProfile.currentStatus}</span>
         </span>
-        <span class="cv-badge inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
+        <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+        <span class="cv-badge inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)]">
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
@@ -62,14 +63,14 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
         </span>
       </div>
 
-      <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+      <h1 class="font-display mt-4 text-[clamp(2.5rem,5.2vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.028em] text-[var(--ink)]">
         {cvProfile.name}
       </h1>
-      <p class="mt-2 text-base font-semibold text-[var(--accent)] sm:text-lg">
+      <p class="mt-2.5 text-base font-medium text-[var(--accent)] sm:text-lg">
         {cvProfile.headline}
       </p>
 
-      <p class="mt-4 max-w-[70ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+      <p class="mt-4 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
         {cvProfile.summary}
       </p>
 
@@ -77,11 +78,11 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
         mdlcs.dev · linkedin.com/in/marcosdlcs · github.com/marcosDLCS
       </p>
 
-      <div class="cv-highlights mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="cv-highlights mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[var(--border)] py-5 lg:grid-cols-4">
         {cvProfile.highlights.map((item) => (
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
-            <p class="font-mono text-lg font-bold text-[var(--ink)] sm:text-xl">{item.value}</p>
-            <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">{item.label}</p>
+          <div>
+            <p class="font-display text-2xl font-medium tabular-nums text-[var(--ink)] sm:text-3xl">{item.value}</p>
+            <p class="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--accent)]">{item.label}</p>
             <p class="mt-1 text-xs leading-snug text-[var(--ink-muted)]">{item.detail}</p>
           </div>
         ))}
@@ -89,12 +90,12 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
       <div
         data-pagefind-ignore
-        class="print-hidden mt-6 flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-6"
+        class="print-hidden mt-6 flex flex-wrap items-center gap-3"
       >
         <button
           type="button"
           id="cv-print-btn"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--surface)] transition-opacity hover:opacity-90 sm:text-sm"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--surface)] transition-opacity hover:opacity-90 sm:text-sm"
         >
           <svg
             viewBox="0 0 20 20"
@@ -111,58 +112,53 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
           <span>{t.cv.printPdf}</span>
         </button>
 
-        <a
-          href={cvProfile.links.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-sm"
-        >
-          <span>LinkedIn</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={cvProfile.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-sm"
-        >
-          <span>GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={cvProfile.links.cvRepo}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-sm"
-        >
-          <span>{t.cv.atsSource}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={localizePath('/mentoring/', locale)}
-          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-sm"
-        >
-          <span>{t.cv.mentoring}</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pl-1 text-xs font-semibold sm:text-sm">
+          <a
+            href={cvProfile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href={cvProfile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={cvProfile.links.cvRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--ink-muted)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
+          >
+            {t.cv.atsSource} ↗
+          </a>
+          <a
+            href={localizePath('/mentoring/', locale)}
+            class="text-[var(--accent)] underline-offset-4 transition-colors hover:underline"
+          >
+            {t.cv.mentoring} →
+          </a>
+        </div>
       </div>
     </header>
 
     <nav
       data-pagefind-ignore
       aria-label={t.cv.sectionsNavAria}
-      class="print-hidden flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-2.5"
+      class="print-hidden flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--border)] py-3"
     >
-      <span class="px-2 font-mono text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+      <span class="font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
         {t.cv.jumpTo}
       </span>
       {t.cv.quickNav.map((item) => (
         <a
           href={`#${item.id}`}
-          class="rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+          class="text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)] hover:underline underline-offset-4 sm:text-[0.8125rem]"
         >
           {item.label}
         </a>
@@ -170,63 +166,63 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     </nav>
 
     <section id={expId} aria-labelledby={`${expId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
-        <h2 id={`${expId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <h2 id={`${expId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.experienceHeading}
         </h2>
-        <span class="font-mono text-xs text-[var(--ink-muted)]">{t.cv.experienceRange}</span>
+        <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">{t.cv.experienceRange}</span>
       </div>
 
-      <div class="cv-timeline relative space-y-6 sm:border-l-2 sm:border-[var(--border)] sm:pl-6">
+      <div class="cv-timeline relative space-y-10 sm:border-l sm:border-[var(--border)] sm:pl-7">
         {cvExperience.map((item) => (
-          <article class="cv-card cv-experience-card relative rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6">
+          <article class="cv-card cv-experience-card relative border-b border-[var(--border)] pb-10 last:border-b-0 last:pb-0">
             <span
               class:list={[
-                'cv-timeline-dot hidden sm:block absolute -left-[31px] top-7 h-3 w-3 rounded-full ring-4 ring-[var(--surface)]',
-                item.current ? 'bg-[var(--accent)]' : 'bg-[var(--border)]',
+                'cv-timeline-dot hidden sm:block absolute -left-[33.5px] top-2 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--surface)]',
+                item.current ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]',
               ]}
               aria-hidden="true"
             ></span>
 
-            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4">
               <div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <h3 class="text-xl font-bold text-[var(--ink)]">{item.company}</h3>
+                  <h3 class="font-display text-2xl font-medium tracking-[-0.018em] text-[var(--ink)]">{item.company}</h3>
                   {item.current && (
-                    <span class="cv-badge rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                    <span class="cv-badge rounded-sm bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
                       {t.cv.currentBadge}
                     </span>
                   )}
                 </div>
                 {item.summary && (
-                  <p class="mt-1.5 max-w-[65ch] text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                  <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)]">
                     {item.summary}
                   </p>
                 )}
               </div>
 
               <div class="text-left sm:text-right">
-                <p class="font-mono text-xs font-semibold text-[var(--ink)]">{item.period}</p>
+                <p class="font-mono text-xs font-medium tabular-nums text-[var(--ink)]">{item.period}</p>
                 <p class="mt-0.5 text-xs text-[var(--ink-muted)]">{item.location}</p>
               </div>
             </div>
 
-            <div class="mt-4 divide-y divide-[var(--border)]">
+            <div class="divide-y divide-[var(--border)]">
               {item.roles.map((role, idx) => (
-                <div class:list={['cv-role-block', idx > 0 ? 'pt-5' : '', idx < item.roles.length - 1 ? 'pb-5' : '']}>
+                <div class:list={['cv-role-block', idx > 0 ? 'pt-6' : 'pt-2', idx < item.roles.length - 1 ? 'pb-6' : '']}>
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
-                      <h4 class="text-base font-bold text-[var(--ink)]">{role.title}</h4>
+                      <h4 class="text-base font-semibold text-[var(--ink)]">{role.title}</h4>
                       {role.team && (
                         <p class="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">{role.team}</p>
                       )}
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="cv-badge rounded-md bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <span class="cv-badge font-mono text-[11px] text-[var(--ink-muted)]">
                         {role.sector}
                       </span>
                       {item.roles.length > 1 && (
-                        <span class="font-mono text-xs text-[var(--ink-muted)]">{role.period}</span>
+                        <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">· {role.period}</span>
                       )}
                     </div>
                   </div>
@@ -235,7 +231,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                     {role.bullets.map((bullet) => (
                       <li class="flex items-start gap-2.5">
                         <span
-                          class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
                           aria-hidden="true"
                         ></span>
                         <span>
@@ -254,7 +250,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
                   <ul class="cv-tag-list mt-4 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(role.title)}>
                     {role.stack.map((tech) => (
-                      <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink)]">
+                      <li class="rounded-sm border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
                         {tech}
                       </li>
                     ))}
@@ -265,26 +261,26 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
           </article>
         ))}
 
-        <div class="pt-2">
-          <p class="mb-3 font-mono text-xs font-semibold tracking-wider uppercase text-[var(--ink-muted)]">
+        <div class="pt-4">
+          <p class="mb-4 font-mono text-xs font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
             {t.cv.earlyExperienceHeading}
           </p>
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class="grid gap-6 sm:grid-cols-2">
             {cvEarlyExperience.map((item) => (
-              <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+              <article class="cv-card border-t border-[var(--border)] pt-4">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <h3 class="text-base font-bold text-[var(--ink)]">{item.company}</h3>
+                    <h3 class="font-display text-lg font-medium text-[var(--ink)]">{item.company}</h3>
                     <p class="text-xs font-semibold text-[var(--accent)]">{item.role}</p>
                   </div>
-                  <span class="font-mono text-xs text-[var(--ink-muted)]">{item.period}</span>
+                  <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">{item.period}</span>
                 </div>
-                <p class="mt-1.5 text-[11px] font-medium text-[var(--ink-muted)]">{item.sector}</p>
+                <p class="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">{item.sector}</p>
                 <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
                   {item.bullets.map((bullet) => (
                     <li class="flex items-start gap-2">
                       <span
-                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
                         aria-hidden="true"
                       ></span>
                       <span>{bullet}</span>
@@ -293,7 +289,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                 </ul>
                 <ul class="cv-tag-list mt-3 flex flex-wrap gap-1.5" aria-label={t.cv.techAria(item.company)}>
                   {item.stack.map((tech) => (
-                    <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
+                    <li class="rounded-sm border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
                       {tech}
                     </li>
                   ))}
@@ -306,22 +302,22 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     </section>
 
     <section id={skillsId} aria-labelledby={`${skillsId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
-        <h2 id={`${skillsId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <h2 id={`${skillsId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.skillsHeading}
         </h2>
-        <span class="text-xs font-medium text-[var(--ink-muted)]">
+        <span class="font-mono text-xs text-[var(--ink-muted)]">
           {t.cv.skillsCount}
         </span>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
         {cvSkillGroups.map((group) => (
-          <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-            <h3 class="text-base font-bold text-[var(--ink)]">{group.title}</h3>
+          <article class="cv-card border-b border-[var(--border)] pb-5">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.03em] text-[var(--ink)]">{group.title}</h3>
             <ul class="cv-tag-list mt-3 flex flex-wrap gap-1.5">
               {group.items.map((skill) => (
-                <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ink)]">
+                <li class="rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink)]">
                   {skill}
                 </li>
               ))}
@@ -332,15 +328,15 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     </section>
 
     <section id={projectsId} aria-labelledby={`${projectsId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
-        <h2 id={`${projectsId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <h2 id={`${projectsId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.projectsHeading}
         </h2>
         <a
           href={cvProfile.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="print-hidden text-xs font-semibold text-[var(--accent)] hover:underline"
+          class="print-hidden font-mono text-xs font-medium text-[var(--accent)] underline-offset-4 hover:underline"
         >
           {t.cv.viewAllGithub}
         </a>
@@ -348,10 +344,10 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
       <div class="grid gap-5 lg:grid-cols-3">
         {cvProjects.map((project) => (
-          <article class="cv-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+          <article class="cv-card flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="cv-badge rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                <span class="cv-badge font-mono text-[11px] font-medium text-[var(--accent)]">
                   {project.slug}
                 </span>
                 <div class="flex items-center gap-3 text-xs font-semibold">
@@ -360,7 +356,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)] hover:underline"
+                      class="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)] hover:underline underline-offset-4"
                     >
                       {project.liveLabel || t.cv.webFallback} ↗
                     </a>
@@ -369,19 +365,19 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-[var(--accent)] hover:underline"
+                    class="text-[var(--accent)] underline-offset-4 hover:underline"
                   >
                     {t.cv.repository}
                   </a>
                 </div>
               </div>
 
-              <h3 class="mt-3 text-lg font-bold text-[var(--ink)]">
+              <h3 class="font-display mt-3 text-xl font-medium tracking-[-0.015em] text-[var(--ink)]">
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-[var(--accent)] hover:underline"
+                  class="transition-colors hover:text-[var(--accent)] hover:underline underline-offset-4"
                 >
                   {project.name}
                 </a>
@@ -391,7 +387,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
                 {project.bullets.map((bullet) => (
                   <li class="flex items-start gap-2">
                     <span
-                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                      class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
                       aria-hidden="true"
                     ></span>
                     <span>{bullet}</span>
@@ -402,7 +398,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
 
             <ul class="cv-tag-list mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
               {project.stack.map((tech) => (
-                <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
+                <li class="rounded-sm bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
                   {tech}
                 </li>
               ))}
@@ -413,44 +409,44 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     </section>
 
     <section id={eduId} aria-labelledby={`${eduId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
-        <h2 id={`${eduId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <h2 id={`${eduId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.educationHeading}
         </h2>
-        <span class="font-mono text-xs text-[var(--ink-muted)]">{t.cv.educationRange}</span>
+        <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">{t.cv.educationRange}</span>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-6 sm:grid-cols-2">
         {cvEducation.map((edu) => (
-          <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+          <article class="cv-card border-b border-[var(--border)] pb-5">
             <div class="flex flex-wrap items-start justify-between gap-2">
-              <h3 class="text-base font-bold text-[var(--ink)]">{edu.degree}</h3>
+              <h3 class="font-display text-lg font-medium text-[var(--ink)]">{edu.degree}</h3>
               {edu.badge && (
-                <span class="cv-badge shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+                <span class="cv-badge shrink-0 rounded-sm bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
                   {edu.badge}
                 </span>
               )}
             </div>
             <p class="mt-1.5 text-sm text-[var(--ink-muted)]">{edu.institution}</p>
-            <p class="mt-1 font-mono text-xs text-[var(--ink-muted)]">{edu.period}</p>
+            <p class="mt-1 font-mono text-xs tabular-nums text-[var(--ink-muted)]">{edu.period}</p>
           </article>
         ))}
       </div>
     </section>
 
     <section id={recId} aria-labelledby={`${recId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 border-b border-[var(--border)] pb-2">
-        <h2 id={`${recId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-6 border-b border-[var(--border)] pb-3">
+        <h2 id={`${recId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.recognitionHeading}
         </h2>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-          <h3 class="text-sm font-bold tracking-wider uppercase text-[var(--ink-muted)]">
+      <div class="grid gap-8 md:grid-cols-3">
+        <article class="cv-card">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
             {t.cv.certificationsHeading}
           </h3>
-          <ul class="mt-3 space-y-2.5">
+          <ul class="mt-4 space-y-3">
             {cvCertifications.map((cert) => (
               <li class="border-l-2 border-[var(--accent)] pl-3">
                 <p class="text-sm font-semibold text-[var(--ink)]">{cert.name}</p>
@@ -462,15 +458,15 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
           </ul>
         </article>
 
-        <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-          <h3 class="text-sm font-bold tracking-wider uppercase text-[var(--ink-muted)]">
+        <article class="cv-card">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
             {t.cv.awardsHeading}
           </h3>
-          <ul class="mt-3 space-y-2.5">
+          <ul class="mt-4 space-y-3">
             {cvAwards.map((award) => (
               <li class="border-l-2 border-[var(--accent)] pl-3">
                 <p class="text-sm font-semibold text-[var(--ink)]">{award.title}</p>
-                <p class="text-xs text-[var(--ink-muted)]">
+                <p class="text-xs tabular-nums text-[var(--ink-muted)]">
                   {award.issuer}
                   {award.year ? ` · ${award.year}` : ''}
                 </p>
@@ -479,11 +475,11 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
           </ul>
         </article>
 
-        <article class="cv-card rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-          <h3 class="text-sm font-bold tracking-wider uppercase text-[var(--ink-muted)]">
+        <article class="cv-card">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
             {t.cv.languagesHeading}
           </h3>
-          <ul class="mt-3 space-y-3">
+          <ul class="mt-4 space-y-3">
             {cvLanguages.map((lang) => (
               <li class="flex items-start gap-2.5">
                 <LanguageFlag
@@ -502,19 +498,19 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     </section>
 
     <section id={commId} aria-labelledby={`${commId}-heading`} class="scroll-mt-20">
-      <div class="mb-6 border-b border-[var(--border)] pb-2">
-        <h2 id={`${commId}-heading`} class="text-2xl font-bold tracking-tight text-[var(--ink)]">
+      <div class="mb-6 border-b border-[var(--border)] pb-3">
+        <h2 id={`${commId}-heading`} class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]">
           {t.cv.communityHeading}
         </h2>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-3">
         {cvCommunity.map((item) => (
-          <article class="cv-card flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+          <article class="cv-card flex flex-col justify-between border-t border-[var(--border)] pt-4">
             <div>
-              <h3 class="text-base font-bold text-[var(--ink)]">{item.title}</h3>
+              <h3 class="font-display text-lg font-medium text-[var(--ink)]">{item.title}</h3>
               {(item.period || item.location) && (
-                <p class="mt-1 font-mono text-xs text-[var(--ink-muted)]">
+                <p class="mt-1 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
                   {[item.period, item.location].filter(Boolean).join(' · ')}
                 </p>
               )}
@@ -523,13 +519,13 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
               </p>
             </div>
             {item.links.length > 0 && (
-              <div class="print-hidden mt-4 flex flex-wrap gap-3 border-t border-[var(--border)] pt-3">
+              <div class="print-hidden mt-4 flex flex-wrap gap-3">
                 {item.links.map((link) => (
                   <a
                     href={link.href}
                     target={link.external ? '_blank' : undefined}
                     rel={link.external ? 'noopener noreferrer' : undefined}
-                    class="text-xs font-semibold text-[var(--accent)] hover:underline"
+                    class="text-xs font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
                   >
                     {link.label} {link.external ? '↗' : '→'}
                   </a>
@@ -544,23 +540,23 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
     <section
       data-pagefind-ignore
       aria-labelledby="cv-ats-heading"
-      class="print-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8"
+      class="print-hidden rounded-b-lg border-x border-b border-t-2 border-[var(--border)] border-t-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:p-8"
     >
       <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 id="cv-ats-heading" class="text-xl font-bold text-[var(--ink)]">
+          <h2 id="cv-ats-heading" class="font-display text-2xl font-medium tracking-[-0.018em] text-[var(--ink)]">
             {t.cv.atsFooterHeading}
           </h2>
           <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-[var(--ink-muted)]">
             {t.cv.atsFooterDescription}
           </p>
         </div>
-        <div class="flex flex-wrap gap-2.5">
+        <div class="flex flex-wrap gap-2">
           <a
             href={cvProfile.links.cvEs}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>cv-es.md</span>
             <span aria-hidden="true">↗</span>
@@ -569,14 +565,14 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
             href={cvProfile.links.cvEn}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>cv-en.md</span>
             <span aria-hidden="true">↗</span>
           </a>
           <a
             href="/cv.json"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>cv.json</span>
           </a>
@@ -584,7 +580,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
             href={cvProfile.links.bluesky}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>Bluesky</span>
             <span aria-hidden="true">↗</span>
@@ -593,7 +589,7 @@ const [expId, skillsId, projectsId, eduId, recId, commId] = t.cv.quickNav.map((q
             href={cvProfile.links.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <span>Telegram</span>
             <span aria-hidden="true">↗</span>

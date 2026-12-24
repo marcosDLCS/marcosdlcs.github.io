@@ -30,12 +30,12 @@ function isActive(href: string): boolean {
 
 <header
   data-pagefind-ignore
-  class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md"
+  class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md"
 >
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
     <a
       href={localizePath('/', locale)}
-      class="group inline-flex shrink-0 items-center gap-2.5 font-mono text-base font-bold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+      class="group inline-flex shrink-0 items-center gap-2 font-mono text-[15px] font-medium tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)] sm:gap-2.5 sm:text-base"
     >
       <BrandMark
         class="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
@@ -44,16 +44,16 @@ function isActive(href: string): boolean {
       <span>mdlcs<span class="text-[var(--accent)]">.dev</span></span>
     </a>
 
-    <nav aria-label={t.nav.mainLabel} class="hidden items-center gap-1 md:flex">
+    <nav aria-label={t.nav.mainLabel} class="hidden items-center gap-1 md:flex lg:gap-2">
       {navLinks.map((link) => (
         <a
           href={link.href}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class:list={[
-            'whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors lg:px-3',
+            'relative whitespace-nowrap px-2.5 py-2 text-sm transition-colors lg:px-3',
             isActive(link.href)
-              ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
-              : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+              ? 'font-semibold text-[var(--ink)] after:absolute after:inset-x-2.5 after:-bottom-[13px] after:h-0.5 after:bg-[var(--accent)] lg:after:inset-x-3'
+              : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]',
           ]}
         >
           {link.label}
@@ -67,7 +67,7 @@ function isActive(href: string): boolean {
         data-open-search
         aria-label={t.nav.searchAria}
         title={t.nav.searchTitle}
-        class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+        class="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] lg:w-auto lg:px-3"
       >
         <svg
           class="h-4 w-4"
@@ -99,7 +99,7 @@ function isActive(href: string): boolean {
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={t.nav.openMobileMenu}
-        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] md:hidden"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] md:hidden"
       >
         <svg
           class="h-4 w-4"
@@ -123,21 +123,24 @@ function isActive(href: string): boolean {
   <nav
     id="mobile-nav"
     aria-label={t.nav.mobileLabel}
-    class="hidden border-t border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 md:hidden"
+    class="hidden border-t border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1 md:hidden"
   >
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-col divide-y divide-[var(--border)]">
       {navLinks.map((link) => (
         <a
           href={link.href}
           aria-current={isActive(link.href) ? 'page' : undefined}
           class:list={[
-            'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+            'flex min-h-[44px] items-center justify-between py-2.5 text-sm transition-colors',
             isActive(link.href)
-              ? 'bg-[var(--surface-subtle)] text-[var(--accent)]'
-              : 'text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]',
+              ? 'font-semibold text-[var(--accent)]'
+              : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]',
           ]}
         >
-          {link.label}
+          <span>{link.label}</span>
+          {isActive(link.href) && (
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          )}
         </a>
       ))}
     </div>

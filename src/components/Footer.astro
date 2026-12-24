@@ -22,12 +22,12 @@ const socialLinks = [
 
 <footer
   data-pagefind-ignore
-  class="relative z-10 mt-16 border-t border-[var(--border)] bg-[var(--surface)] py-8 text-sm text-[var(--ink-muted)]"
+  class="relative z-10 mt-20 border-t border-[var(--border)] bg-[var(--surface)] py-10 text-sm text-[var(--ink-muted)]"
 >
   <div class="season-footer-accent" aria-hidden="true"></div>
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-    <p>
-      © {year} <a href={localizePath('/', locale)} class="font-medium text-[var(--ink)] hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle
+    <p class="tabular-nums">
+      © {year} <a href={localizePath('/', locale)} class="font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]">mdlcs.dev</a> · Marcos de la Calle
     </p>
     <div class="flex flex-wrap items-center gap-4">
       {socialLinks.map((item) => (
@@ -43,13 +43,13 @@ const socialLinks = [
       <a href="/index.xml" class="font-mono text-xs transition-colors hover:text-[var(--accent)]">
         RSS
       </a>
-      <span aria-hidden="true" class="text-[var(--border)]">·</span>
+      <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
       <span
-        class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-muted)]"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]"
         title={t.footer.lighthouseTitle(audit.performance, audit.accessibility)}
         aria-label={t.footer.lighthouseAria(audit.performance, audit.accessibility)}
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400" aria-hidden="true"></span>
         <span>LH {audit.performance}/{audit.accessibility}</span>
       </span>
     </div>

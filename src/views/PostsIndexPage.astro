@@ -26,15 +26,15 @@ const breadcrumbs = [
   structuredDataType="collection"
   breadcrumbs={breadcrumbs}
 >
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+  <header class="mb-4 border-b border-[var(--border)] pb-6">
+    <h1 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.022em] text-[var(--ink)]">
       {t.posts.blogHeading}
     </h1>
-    <p class="mt-2 text-sm text-[var(--ink-muted)]">
-      {t.posts.publishedCount(posts.length)} · <a href={localizePath('/tags/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">{t.posts.tags}</a> · <a href={localizePath('/categories/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/60 underline-offset-2 hover:decoration-[var(--accent)]">{t.posts.categories}</a>
+    <p class="mt-2.5 font-mono text-xs tabular-nums text-[var(--ink-muted)] sm:text-sm">
+      {t.posts.publishedCount(posts.length)} · <a href={localizePath('/tags/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.tags}</a> · <a href={localizePath('/categories/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.categories}</a>
     </p>
   </header>
-  <div class="grid gap-5">
+  <div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
     {posts.map((post) => <PostCard post={post} locale={locale} />)}
   </div>
 </BaseLayout>

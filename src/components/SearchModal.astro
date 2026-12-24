@@ -22,10 +22,10 @@ const t = getTranslations(locale);
   data-msg-results-one={t.search.resultsCountOne}
   data-msg-results-many={t.search.resultsCountMany}
   data-msg-build-hint={t.search.modalBuildHint}
-  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/55 px-4 pt-16 backdrop-blur-xs sm:pt-24"
 >
-  <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl">
-    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
+  <div class="w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] shadow-xl">
+    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3.5">
       <svg
         class="h-4 w-4 shrink-0 text-[var(--ink-muted)]"
         xmlns="http://www.w3.org/2000/svg"
@@ -111,9 +111,9 @@ const t = getTranslations(locale);
         limit: 8,
         messageClassName: 'px-2 py-4 text-center text-xs text-[var(--ink-muted)]',
         linkClassName:
-          'block rounded-xl border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]',
+          'block rounded-md border border-transparent p-3 transition-colors hover:bg-[var(--surface-subtle)]',
         titleTag: 'div',
-        titleClassName: 'font-semibold text-[var(--ink)]',
+        titleClassName: 'font-display text-base font-medium text-[var(--ink)]',
         excerptClassName: 'mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]',
         activeClasses: ['bg-[var(--surface-subtle)]', 'border-[var(--accent)]'],
         autoSelectFirst: true,

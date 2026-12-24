@@ -22,28 +22,28 @@ const t = getTranslations(locale);
     data-msg-results-many={t.search.resultsCountMany}
     data-msg-build-hint={t.search.buildHint}
   >
-    <header class="mb-6 border-b border-[var(--border)] pb-5">
-      <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+    <header class="mb-8 border-b border-[var(--border)] pb-5">
+      <h1 class="font-display text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.022em] text-[var(--ink)]">
         {t.search.pageTitle}
       </h1>
-      <p class="mt-2 text-sm text-[var(--ink-muted)]">
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
         {t.search.pageIntroPrefix}<kbd class="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs">⌘K</kbd>{t.search.pageIntroSuffix}
       </p>
     </header>
 
-    <div class="mb-6">
+    <div class="mb-8">
       <label for="page-search-input" class="sr-only">{t.search.inputLabel}</label>
       <input
         id="page-search-input"
         type="search"
         placeholder={t.search.inputPlaceholder}
-        class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+        class="w-full rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:outline-none"
       />
     </div>
 
     <p id="page-search-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
 
-    <div id="page-search-results" class="space-y-3">
+    <div id="page-search-results" class="divide-y divide-[var(--border)]">
       <p class="text-sm text-[var(--ink-muted)]">
         {t.search.initialPrompt}
       </p>
@@ -81,12 +81,12 @@ const t = getTranslations(locale);
           limit: 15,
           messageClassName: 'text-sm text-[var(--ink-muted)]',
           linkClassName:
-            'block rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]',
+            'block py-4 px-2 -mx-2 rounded-md border border-transparent transition-colors hover:bg-[var(--surface-subtle)]/70',
           titleTag: 'h2',
-          titleClassName: 'text-base font-semibold text-[var(--ink)]',
-          excerptClassName: 'mt-1 text-xs leading-relaxed text-[var(--ink-muted)]',
-          activeClasses: ['border-[var(--accent)]', 'bg-[var(--surface-subtle)]'],
-          inactiveClasses: ['border-[var(--border)]', 'bg-[var(--surface-elevated)]'],
+          titleClassName: 'font-display text-xl font-medium tracking-tight text-[var(--ink)]',
+          excerptClassName: 'mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]',
+          activeClasses: ['bg-[var(--surface-subtle)]', 'border-[var(--accent)]'],
+          inactiveClasses: ['border-transparent'],
           autoSelectFirst: false,
         },
       });

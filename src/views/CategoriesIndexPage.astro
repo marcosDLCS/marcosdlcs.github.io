@@ -27,18 +27,18 @@ const breadcrumbs = [
   structuredDataType="collection"
   breadcrumbs={breadcrumbs}
 >
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+  <header class="mb-8 border-b border-[var(--border)] pb-6">
+    <h1 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.022em] text-[var(--ink)]">
       {t.taxonomies.categoriesTitle}
     </h1>
   </header>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap gap-2.5">
     {categories.map(({ name, count }) => (
       <a
         href={localizePath(`/categories/${name}/`, locale)}
-        class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        class="rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-1.5 text-sm font-medium tabular-nums text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
-        {name} <span class="text-[var(--ink-muted)]">({count})</span>
+        {name} <span class="font-mono text-xs text-[var(--ink-muted)]">({count})</span>
       </a>
     ))}
   </div>

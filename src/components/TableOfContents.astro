@@ -15,9 +15,27 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 {tocHeadings.length >= 2 && variant === 'mobile' && (
-  <details class="mb-8 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 xl:hidden">
-    <summary class="cursor-pointer list-none text-sm font-semibold text-[var(--ink)] select-none">
-      {t.posts.tocMobileTitle}
+  <details class="mb-8 border-y border-[var(--border)] py-3.5 xl:hidden">
+    <summary class="flex cursor-pointer list-none items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.04em] text-[var(--ink)] select-none">
+      <svg
+        class="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="8" x2="21" y1="6" y2="6" />
+        <line x1="8" x2="21" y1="12" y2="12" />
+        <line x1="8" x2="21" y1="18" y2="18" />
+        <line x1="3" x2="3.01" y1="6" y2="6" />
+        <line x1="3" x2="3.01" y1="12" y2="12" />
+        <line x1="3" x2="3.01" y1="18" y2="18" />
+      </svg>
+      <span>{t.posts.tocMobileTitle}</span>
     </summary>
     <nav aria-label={t.posts.tocDesktopTitle} class="mt-3 border-t border-[var(--border)] pt-3">
       <ul class="space-y-1.5 text-sm">
@@ -41,20 +59,20 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <aside
       aria-label={t.posts.tocDesktopTitle}
       data-pagefind-ignore
-      class="hidden w-64 shrink-0 xl:block"
+      class="hidden w-60 shrink-0 xl:block"
     >
-      <div class="sticky top-24 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
-        <p class="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+      <div class="sticky top-24 border-l border-[var(--border)] pl-4">
+        <p class="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--ink-muted)]">
           {t.posts.tocDesktopTitle}
         </p>
         <nav aria-label={t.posts.tocDesktopTitle}>
-          <ul class="space-y-1.5 text-xs leading-relaxed">
+          <ul class="space-y-1 text-xs leading-relaxed">
             {tocHeadings.map((heading) => (
               <li class={heading.depth === 3 ? 'pl-3' : ''}>
                 <a
                   href={`#${heading.slug}`}
                   data-toc-link={heading.slug}
-                  class="block rounded px-2 py-1 text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                  class="block py-1 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
                 >
                   {heading.text}
                 </a>
@@ -80,8 +98,11 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         const setActive = (id: string) => {
           links.forEach((link) => {
             const active = link.getAttribute('data-toc-link') === id;
-            link.classList.toggle('bg-[var(--surface-subtle)]', active);
-            link.classList.toggle('font-semibold', active);
+            link.classList.toggle('border-l-2', active);
+            link.classList.toggle('border-[var(--accent)]', active);
+            link.classList.toggle('-ml-[17px]', active);
+            link.classList.toggle('pl-4', active);
+            link.classList.toggle('font-medium', active);
             link.classList.toggle('text-[var(--accent)]', active);
           });
         };

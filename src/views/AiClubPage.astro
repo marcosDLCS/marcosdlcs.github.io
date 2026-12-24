@@ -65,48 +65,48 @@ const counts = {
   structuredDataType="collection"
 >
   <section data-pagefind-body>
-    <header class="mb-8 border-b border-[var(--border)] pb-6">
-      <h1 class="text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+    <header class="mb-8">
+      <h1 class="font-display text-[clamp(2.25rem,4.6vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
         {t.aiClub.title}
       </h1>
       <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--ink-muted)]">
         {t.aiClub.introPrefix}<strong class="text-[var(--ink)]">{t.aiClub.introStrong1}</strong>{t.aiClub.introMiddle}<strong class="text-[var(--ink)]">{t.aiClub.introStrong2}</strong>{t.aiClub.introSuffix}
       </p>
 
-      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
-          <p class="text-xs text-[var(--ink-muted)]">{t.aiClub.stats.total}</p>
-          <p class="mt-0.5 text-2xl font-bold text-[var(--ink)]">{counts.total}</p>
+      <div class="mt-7 grid grid-cols-2 gap-x-8 gap-y-4 border-y border-[var(--border)] py-4 sm:grid-cols-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">{t.aiClub.stats.total}</p>
+          <p class="font-display mt-0.5 text-2xl font-medium tabular-nums text-[var(--ink)] sm:text-3xl">{counts.total}</p>
         </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
-          <p class="text-xs text-[var(--ink-muted)]">{t.aiClub.stats.finished}</p>
-          <p class="mt-0.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400">{counts.finished}</p>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">{t.aiClub.stats.finished}</p>
+          <p class="font-display mt-0.5 text-2xl font-medium tabular-nums text-emerald-800 dark:text-emerald-400 sm:text-3xl">{counts.finished}</p>
         </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
-          <p class="text-xs text-[var(--ink-muted)]">{t.aiClub.stats.inProgress}</p>
-          <p class="mt-0.5 text-2xl font-bold text-amber-700 dark:text-amber-400">{counts.inProgress}</p>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">{t.aiClub.stats.inProgress}</p>
+          <p class="font-display mt-0.5 text-2xl font-medium tabular-nums text-amber-800 dark:text-amber-400 sm:text-3xl">{counts.inProgress}</p>
         </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3">
-          <p class="text-xs text-[var(--ink-muted)]">{t.aiClub.stats.pending}</p>
-          <p class="mt-0.5 text-2xl font-bold text-[var(--ink-muted)]">{counts.pending}</p>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">{t.aiClub.stats.pending}</p>
+          <p class="font-display mt-0.5 text-2xl font-medium tabular-nums text-[var(--ink-muted)] sm:text-3xl">{counts.pending}</p>
         </div>
       </div>
     </header>
 
     <div
       data-pagefind-ignore
-      class="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:p-5"
+      class="mb-10 border-b border-[var(--border)] pb-5"
     >
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <span
             id="ai-filter-status-label"
-            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
+            class="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ink-muted)]"
           >
             {t.aiClub.filters.statusLabel}
           </span>
           <div
-            class="grid grid-cols-2 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
+            class="grid grid-cols-2 gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
             role="group"
             aria-labelledby="ai-filter-status-label"
           >
@@ -121,7 +121,7 @@ const counts = {
                 data-status-filter={item.value}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 class:list={[
-                  'cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors',
+                  'cursor-pointer rounded px-3 py-1.5 text-center text-xs font-semibold transition-colors',
                   idx === 0
                     ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
@@ -136,12 +136,12 @@ const counts = {
         <div>
           <span
             id="ai-filter-language-label"
-            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
+            class="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ink-muted)]"
           >
             {t.aiClub.filters.languageLabel}
           </span>
           <div
-            class="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
+            class="grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:items-center"
             role="group"
             aria-labelledby="ai-filter-language-label"
           >
@@ -149,7 +149,7 @@ const counts = {
               type="button"
               data-language-filter="all"
               aria-pressed="true"
-              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/30 transition-colors"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/30 transition-colors"
             >
               {t.aiClub.filters.all}
             </button>
@@ -157,38 +157,38 @@ const counts = {
               type="button"
               data-language-filter="es"
               aria-pressed="false"
-              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
             >
               <LanguageFlag language="es" />
               <span>{t.posts.languages.es}</span>
-              <span class="hidden sm:inline">({languageCounts.es})</span>
+              <span class="hidden tabular-nums sm:inline">({languageCounts.es})</span>
             </button>
             <button
               type="button"
               data-language-filter="en"
               aria-pressed="false"
-              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
             >
               <LanguageFlag language="en" />
               <span>{t.posts.languages.en}</span>
-              <span class="hidden sm:inline">({languageCounts.en})</span>
+              <span class="hidden tabular-nums sm:inline">({languageCounts.en})</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div class="mt-4 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="w-full sm:max-w-sm">
           <label
             for="ai-section-filter"
-            class="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase text-[var(--ink-muted)]"
+            class="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ink-muted)]"
           >
             {t.aiClub.filters.sectionLabel}
           </label>
           <div class="relative">
             <select
               id="ai-section-filter"
-              class="w-full cursor-pointer appearance-none truncate rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pr-9 pl-3 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]/60"
+              class="w-full cursor-pointer appearance-none truncate rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] py-2 pr-9 pl-3 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)]/60"
             >
               <option value="all">{t.aiClub.filters.allSections(SECTIONS.length)}</option>
               {SECTIONS.map((sec) => (
@@ -214,14 +214,14 @@ const counts = {
           <span
             id="ai-result-count"
             aria-live="polite"
-            class="text-xs font-medium text-[var(--ink-muted)]"
+            class="font-mono text-xs tabular-nums text-[var(--ink-muted)]"
           >
             {t.aiClub.filters.showingPrefix}<strong id="ai-visible-count" class="font-semibold text-[var(--ink)]">{items.length}</strong>{t.aiClub.filters.showingMiddle}{items.length}{t.aiClub.filters.showingSuffix}
           </span>
           <button
             type="button"
             id="ai-reset-filters"
-            class="hidden cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+            class="hidden cursor-pointer rounded px-2.5 py-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
           >
             {t.aiClub.filters.clearFilters}
           </button>
@@ -229,26 +229,26 @@ const counts = {
       </div>
     </div>
 
-    <div class="space-y-10" id="ai-sections">
+    <div class="space-y-12" id="ai-sections">
       {SECTIONS.map((sectionKey) => {
         const sectionItems = items.filter((item) => item.section === sectionKey);
         return (
           <section data-ai-section={sectionKey}>
             <div class="mb-4 flex items-baseline justify-between gap-3 border-b border-[var(--border)] pb-2">
               <div class="flex flex-wrap items-baseline gap-3">
-                <h2 class="text-xl font-bold tracking-tight text-[var(--ink)]">
+                <h2 class="font-display text-2xl font-medium tracking-[-0.018em] text-[var(--ink)]">
                   {t.aiClub.sections[sectionKey].label}
                 </h2>
                 {sectionKey === 'books' && (
                   <a
                     href={localizePath('/books/', locale)}
-                    class="text-xs font-medium text-[var(--accent)] hover:underline"
+                    class="text-xs font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                   >
                     {t.aiClub.syncedWithReadingClub}
                   </a>
                 )}
               </div>
-              <span class="text-xs font-medium text-[var(--ink-muted)]" data-section-count>
+              <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]" data-section-count>
                 {sectionItems.length}
               </span>
             </div>
@@ -259,7 +259,7 @@ const counts = {
                 ))}
               </div>
             ) : (
-              <p class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-center text-sm text-[var(--ink-muted)]">
+              <p class="rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-center text-sm text-[var(--ink-muted)]">
                 {t.aiClub.sections[sectionKey].empty}
               </p>
             )}
@@ -270,7 +270,7 @@ const counts = {
 
     <div
       id="ai-empty-state"
-      class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center"
+      class="hidden rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center"
     >
       <p class="text-sm text-[var(--ink-muted)]">
         {t.aiClub.filters.emptyFiltered}
@@ -278,7 +278,7 @@ const counts = {
       <button
         type="button"
         id="ai-empty-reset"
-        class="mt-3 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+        class="mt-3 cursor-pointer rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
       >
         {t.aiClub.filters.resetFilters}
       </button>

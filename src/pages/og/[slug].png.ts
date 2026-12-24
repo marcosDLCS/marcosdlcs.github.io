@@ -13,16 +13,20 @@ interface OgProps {
   meta: string;
 }
 
+const fontDisplayPath = path.resolve(
+  'node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
+);
 const fontRegularPath = path.resolve(
   'node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff',
 );
-const fontBoldPath = path.resolve(
-  'node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff',
+const fontSemiBoldPath = path.resolve(
+  'node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff',
 );
 
-const [fontRegular, fontBold] = await Promise.all([
+const [fontDisplay, fontRegular, fontSemiBold] = await Promise.all([
+  fs.readFile(fontDisplayPath),
   fs.readFile(fontRegularPath),
-  fs.readFile(fontBoldPath),
+  fs.readFile(fontSemiBoldPath),
 ]);
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -80,8 +84,9 @@ export const GET: APIRoute = async ({ props }) => {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px',
-          background: 'linear-gradient(135deg, #0b1120 0%, #111827 60%, #134e4a 100%)',
-          color: '#f1f5f9',
+          background: 'linear-gradient(135deg, #111110 0%, #161816 58%, #102b25 100%)',
+          borderTop: '4px solid #4fd1b5',
+          color: '#f2efe9',
           fontFamily: 'Plus Jakarta Sans',
         },
         children: [
@@ -92,6 +97,8 @@ export const GET: APIRoute = async ({ props }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                borderBottom: '1px solid rgba(168, 162, 152, 0.2)',
+                paddingBottom: '24px',
               },
               children: [
                 {
@@ -101,9 +108,9 @@ export const GET: APIRoute = async ({ props }) => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '14px',
-                      fontSize: '30px',
-                      fontWeight: 700,
-                      color: '#f8fafc',
+                      fontSize: '28px',
+                      fontWeight: 600,
+                      color: '#f2efe9',
                     },
                     children: [
                       {
@@ -122,7 +129,7 @@ export const GET: APIRoute = async ({ props }) => {
                                 width: 512,
                                 height: 512,
                                 rx: 116,
-                                fill: '#0b1120',
+                                fill: '#111110',
                               },
                             },
                             {
@@ -133,8 +140,8 @@ export const GET: APIRoute = async ({ props }) => {
                                 width: 504,
                                 height: 504,
                                 rx: 112,
-                                stroke: '#2dd4bf',
-                                strokeOpacity: 0.55,
+                                stroke: '#4fd1b5',
+                                strokeOpacity: 0.52,
                                 strokeWidth: 8,
                               },
                             },
@@ -146,7 +153,7 @@ export const GET: APIRoute = async ({ props }) => {
                                 width: 60,
                                 height: 288,
                                 rx: 14,
-                                fill: '#f8fafc',
+                                fill: '#fcfbf8',
                               },
                             },
                             {
@@ -157,28 +164,28 @@ export const GET: APIRoute = async ({ props }) => {
                                 width: 60,
                                 height: 288,
                                 rx: 14,
-                                fill: '#e2e8f0',
+                                fill: '#ebe6dc',
                               },
                             },
                             {
                               type: 'path',
                               props: {
                                 d: 'M108 112H168L256 232V314L108 112Z',
-                                fill: '#2dd4bf',
+                                fill: '#4fd1b5',
                               },
                             },
                             {
                               type: 'path',
                               props: {
                                 d: 'M256 232L344 112H404L256 314V232Z',
-                                fill: '#38bdf8',
+                                fill: '#0f5c4d',
                               },
                             },
                             {
                               type: 'path',
                               props: {
                                 d: 'M256 344L284 372L256 400L228 372Z',
-                                fill: '#5eead4',
+                                fill: '#f2deb1',
                               },
                             },
                           ],
@@ -192,7 +199,7 @@ export const GET: APIRoute = async ({ props }) => {
                             { type: 'span', props: { children: 'mdlcs' } },
                             {
                               type: 'span',
-                              props: { style: { color: '#2dd4bf' }, children: '.dev' },
+                              props: { style: { color: '#4fd1b5' }, children: '.dev' },
                             },
                           ],
                         },
@@ -204,8 +211,8 @@ export const GET: APIRoute = async ({ props }) => {
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: '22px',
-                      color: '#94a3b8',
+                      fontSize: '20px',
+                      color: '#a8a298',
                     },
                     children: meta,
                   },
@@ -219,17 +226,19 @@ export const GET: APIRoute = async ({ props }) => {
               style: {
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '20px',
+                gap: '22px',
               },
               children: [
                 {
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: title.length > 48 ? '48px' : '56px',
-                      fontWeight: 700,
-                      lineHeight: 1.15,
-                      color: '#ffffff',
+                      fontFamily: 'Newsreader',
+                      fontSize: title.length > 48 ? '54px' : '64px',
+                      fontWeight: 500,
+                      lineHeight: 1.08,
+                      letterSpacing: '-0.02em',
+                      color: '#f2efe9',
                     },
                     children: title,
                   },
@@ -239,8 +248,8 @@ export const GET: APIRoute = async ({ props }) => {
                   props: {
                     style: {
                       fontSize: '24px',
-                      lineHeight: 1.4,
-                      color: '#cbd5e1',
+                      lineHeight: 1.45,
+                      color: '#a8a298',
                     },
                     children: trimmedDesc,
                   },
@@ -255,24 +264,21 @@ export const GET: APIRoute = async ({ props }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderTop: '1px solid rgba(148, 163, 184, 0.25)',
+                borderTop: '1px solid rgba(168, 162, 152, 0.2)',
                 paddingTop: '24px',
               },
               children: [
                 {
                   type: 'div',
                   props: {
-                    style: { display: 'flex', gap: '12px' },
+                    style: { display: 'flex', gap: '16px' },
                     children: tags.map((tag) => ({
                       type: 'div',
                       props: {
                         style: {
-                          padding: '6px 16px',
-                          borderRadius: '9999px',
-                          backgroundColor: 'rgba(45, 212, 191, 0.14)',
-                          border: '1px solid rgba(45, 212, 191, 0.35)',
-                          color: '#5eead4',
+                          color: '#4fd1b5',
                           fontSize: '20px',
+                          fontWeight: 600,
                         },
                         children: `#${tag}`,
                       },
@@ -282,7 +288,7 @@ export const GET: APIRoute = async ({ props }) => {
                 {
                   type: 'div',
                   props: {
-                    style: { fontSize: '22px', color: '#94a3b8' },
+                    style: { fontSize: '22px', color: '#a8a298' },
                     children: 'Marcos de la Calle',
                   },
                 },
@@ -296,8 +302,9 @@ export const GET: APIRoute = async ({ props }) => {
       width: 1200,
       height: 630,
       fonts: [
+        { name: 'Newsreader', data: fontDisplay, weight: 500, style: 'normal' },
         { name: 'Plus Jakarta Sans', data: fontRegular, weight: 400, style: 'normal' },
-        { name: 'Plus Jakarta Sans', data: fontBold, weight: 700, style: 'normal' },
+        { name: 'Plus Jakarta Sans', data: fontSemiBold, weight: 600, style: 'normal' },
       ],
     },
   );

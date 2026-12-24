@@ -29,13 +29,15 @@ const breadcrumbs = [
   structuredDataType="collection"
   breadcrumbs={breadcrumbs}
 >
-  <header class="mb-8 border-b border-[var(--border)] pb-5">
-    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+  <header class="mb-4 border-b border-[var(--border)] pb-6">
+    <p class="font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--accent)]">
       {t.taxonomies.categoryPrefix}
     </p>
-    <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{category}</h1>
+    <h1 class="font-display mt-1.5 text-[clamp(2rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.022em] text-[var(--ink)]">
+      {category}
+    </h1>
   </header>
-  <div class="grid gap-5">
+  <div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
     {posts.map((post) => <PostCard post={post} locale={locale} />)}
   </div>
 </BaseLayout>

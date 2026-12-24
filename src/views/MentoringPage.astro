@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getMentoringData } from '../data/mentoring';
+import { getMentoringData, type MentoringCardItem } from '../data/mentoring';
 import type { Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
 import { localizePath } from '../i18n/utils';
@@ -12,6 +12,16 @@ interface Props {
 const { locale = 'es' } = Astro.props;
 const t = getTranslations(locale);
 const data = getMentoringData(locale);
+
+const iconPaths: Record<MentoringCardItem['icon'], string> = {
+  heart: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z',
+  clock: 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2',
+  terminal: 'M4 17l6-6-6-6M12 19h8',
+  compass: 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z',
+  wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+  trending: 'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6',
+  message: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+};
 
 const breadcrumbs = [
   { name: t.nav.links.home, path: localizePath('/', locale) },
@@ -25,35 +35,31 @@ const breadcrumbs = [
   locale={locale}
   breadcrumbs={breadcrumbs}
 >
-  <div data-pagefind-body class="space-y-10">
-    {/* Hero Card */}
-    <header class="season-hero relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-xs sm:p-8">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
-          <span
-            class="h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
-            aria-hidden="true"
-          ></span>
+  <div data-pagefind-body class="space-y-14">
+    {/* Open Editorial Manifesto Hero */}
+    <header class="season-hero relative pt-2 sm:pt-4">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="inline-flex items-center gap-2 font-medium text-[var(--accent)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
           <span>{data.hero.statusBadge}</span>
         </span>
-        <span class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs font-medium text-[var(--ink-muted)]">
-          {data.hero.metaBadge}
-        </span>
+        <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+        <span class="text-[var(--ink-muted)]">{data.hero.metaBadge}</span>
       </div>
 
-      <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+      <h1 class="font-display mt-3 text-[clamp(2.5rem,5.2vw,3.85rem)] font-medium leading-[1.06] tracking-[-0.028em] text-[var(--ink)]">
         {data.hero.title}
       </h1>
 
-      <p class="mt-3 max-w-[68ch] text-base leading-relaxed text-[var(--ink-muted)]">
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-[1.0625rem]">
         {data.hero.leadPrefix}<strong class="text-[var(--ink)]">{data.hero.leadStrong}</strong>{data.hero.leadSuffix}
       </p>
 
-      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[var(--border)] py-5 lg:grid-cols-4">
         {data.hero.highlights.map((item) => (
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5">
-            <p class="font-mono text-lg font-bold text-[var(--ink)] sm:text-xl">{item.value}</p>
-            <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">{item.label}</p>
+          <div>
+            <p class="font-display text-2xl font-medium tabular-nums text-[var(--ink)] sm:text-3xl">{item.value}</p>
+            <p class="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--accent)]">{item.label}</p>
             <p class="mt-1 text-xs leading-snug text-[var(--ink-muted)]">{item.detail}</p>
           </div>
         ))}
@@ -61,25 +67,25 @@ const breadcrumbs = [
 
       <div
         data-pagefind-ignore
-        class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5"
+        class="mt-6 flex flex-wrap items-center justify-between gap-4"
       >
         <a
           href={`#${data.contactSectionId}`}
-          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--surface)] transition-opacity hover:opacity-90 sm:text-sm"
+          class="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--surface)] transition-opacity hover:opacity-90 sm:text-sm"
         >
           <span>{data.hero.primaryCta}</span>
         </a>
 
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-5 text-sm font-semibold">
           <a
             href={localizePath('/cv/', locale)}
-            class="text-xs font-semibold text-[var(--accent)] hover:underline"
+            class="text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
           >
             {data.hero.viewCv}
           </a>
           <a
             href={localizePath('/posts/', locale)}
-            class="text-xs font-semibold text-[var(--accent)] hover:underline"
+            class="text-[var(--accent)] underline-offset-4 transition-colors hover:underline"
           >
             {data.hero.readBlog}
           </a>
@@ -87,43 +93,55 @@ const breadcrumbs = [
       </div>
     </header>
 
-    {/* How It Works */}
-    <section aria-labelledby="mentoring-how-heading" class="space-y-4">
+    {/* How It Works — Numbered Editorial Principles */}
+    <section aria-labelledby="mentoring-how-heading" class="space-y-6">
       <div class="border-b border-[var(--border)] pb-3">
         <h2
           id="mentoring-how-heading"
-          class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+          class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]"
         >
           {data.how.heading}
         </h2>
-        <p class="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+        <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)]">
           {data.how.intro}
         </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        {data.how.items.map((item) => (
-          <article class="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
-            <span
-              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-lg"
-              aria-hidden="true"
-            >
-              {item.emoji}
-            </span>
-            <h3 class="mt-3.5 text-base font-bold text-[var(--ink)]">{item.title}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">{item.description}</p>
+      <div class="grid gap-8 md:grid-cols-3">
+        {data.how.items.map((item, idx) => (
+          <article class="flex flex-col border-t border-[var(--border)] pt-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-medium tabular-nums text-[var(--accent)]">
+                0{idx + 1}
+              </span>
+              <svg
+                class="h-4 w-4 text-[var(--ink-muted)]"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={iconPaths[item.icon]} />
+              </svg>
+            </div>
+            <h3 class="font-display mt-3 text-xl font-medium tracking-[-0.015em] text-[var(--ink)]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{item.description}</p>
           </article>
         ))}
       </div>
     </section>
 
     {/* Topics & Requirements */}
-    <div class="grid gap-6 lg:grid-cols-3">
-      <section aria-labelledby="mentoring-topics-heading" class="space-y-4 lg:col-span-2">
+    <div class="grid gap-10 lg:grid-cols-3">
+      <section aria-labelledby="mentoring-topics-heading" class="space-y-6 lg:col-span-2">
         <div class="border-b border-[var(--border)] pb-3">
           <h2
             id="mentoring-topics-heading"
-            class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+            class="font-display text-[clamp(1.6rem,2.8vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--ink)]"
           >
             {data.topics.heading}
           </h2>
@@ -132,12 +150,24 @@ const breadcrumbs = [
           </p>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {data.topics.items.map((topic) => (
-            <article class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <article class="border-b border-[var(--border)] pb-5">
               <div class="flex items-center gap-2.5">
-                <span class="text-lg" aria-hidden="true">{topic.emoji}</span>
-                <h3 class="text-base font-bold text-[var(--ink)]">{topic.title}</h3>
+                <svg
+                  class="h-4 w-4 shrink-0 text-[var(--accent)]"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={iconPaths[topic.icon]} />
+                </svg>
+                <h3 class="font-display text-lg font-medium text-[var(--ink)]">{topic.title}</h3>
               </div>
               <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{topic.description}</p>
             </article>
@@ -147,58 +177,56 @@ const breadcrumbs = [
 
       <section
         aria-labelledby="mentoring-requirements-heading"
-        class="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+        class="self-start rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
       >
-        <div>
-          <span class="inline-flex items-center rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider uppercase text-[var(--accent)]">
-            Checklist
-          </span>
-          <h2
-            id="mentoring-requirements-heading"
-            class="mt-3 text-xl font-bold tracking-tight text-[var(--ink)]"
-          >
-            {data.requirements.heading}
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-            {data.requirements.intro}
-          </p>
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--accent)]">
+          Checklist
+        </span>
+        <h2
+          id="mentoring-requirements-heading"
+          class="font-display mt-2 text-2xl font-medium tracking-[-0.018em] text-[var(--ink)]"
+        >
+          {data.requirements.heading}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          {data.requirements.intro}
+        </p>
 
-          <ul class="mt-5 space-y-3">
-            {data.requirements.items.map((req) => (
-              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]">
-                <svg
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  class="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-                <span>{req}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul class="mt-5 space-y-3">
+          {data.requirements.items.map((req) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]">
+              <svg
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+                class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span>{req}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
 
-    {/* Contact CTA Card */}
+    {/* Contact CTA Band */}
     <section
       id={data.contactSectionId}
       aria-labelledby="mentoring-contact-heading"
-      class="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8"
+      class="scroll-mt-24 rounded-b-lg border-x border-b border-t-2 border-[var(--border)] border-t-[var(--accent)] bg-[var(--surface-elevated)] p-6 sm:p-8"
     >
       <h2
         id="mentoring-contact-heading"
-        class="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl"
+        class="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-[-0.02em] text-[var(--ink)]"
       >
         {data.contact.heading}
       </h2>
-      <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+      <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
         {data.contact.intro}
       </p>
 
@@ -209,7 +237,7 @@ const breadcrumbs = [
             target="_blank"
             rel="noopener noreferrer"
             class:list={[
-              'inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
+              'inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
               item.primary
                 ? 'bg-[var(--accent)] text-[var(--surface)] hover:opacity-90'
                 : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
@@ -234,11 +262,11 @@ const breadcrumbs = [
         ))}
       </div>
 
-      <div class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-4">
-        <p class="text-xs font-bold tracking-wider uppercase text-[var(--accent)]">
+      <div class="mt-6 border-t border-[var(--border)] pt-4">
+        <p class="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--accent)]">
           {data.contact.firstDmTip.label}
         </p>
-        <p class="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+        <p class="mt-1 max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)]">
           {data.contact.firstDmTip.text}
         </p>
       </div>

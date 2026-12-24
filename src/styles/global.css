@@ -4,6 +4,38 @@
 @custom-variant high-contrast (&:where(.high-contrast, .high-contrast *));
 
 @font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 400;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-display: optional;
+  font-weight: 400;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 500;
+  src: url('@fontsource/newsreader/files/newsreader-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 600;
+  src: url('@fontsource/newsreader/files/newsreader-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-display: optional;
@@ -52,31 +84,32 @@
 }
 
 :root {
-  --surface: #e4e9ef;
-  --surface-elevated: #f4f7fa;
-  --surface-subtle: #dbe2ea;
-  --ink: #0c1421;
-  --ink-muted: #334155;
-  --accent: #0b5e57;
-  --accent-soft: #cdebe6;
-  --border: #bec9d6;
-  --border-strong: #9fb0c4;
-  --card-shadow: 0 1px 2px rgb(12 20 33 / 0.06), 0 4px 14px -4px rgb(12 20 33 / 0.07);
-  --card-shadow-hover: 0 2px 6px rgb(12 20 33 / 0.08), 0 10px 24px -8px rgb(12 20 33 / 0.11);
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --surface: #f7f5f0;
+  --surface-elevated: #fcfbf8;
+  --surface-subtle: #efece4;
+  --ink: #181715;
+  --ink-muted: #57534c;
+  --accent: #0f5c4d;
+  --accent-soft: #ddeee8;
+  --border: #dfdbd2;
+  --border-strong: #c5bfb3;
+  --card-shadow: 0 1px 2px rgb(24 23 21 / 0.04);
+  --card-shadow-hover: 0 4px 16px -6px rgb(24 23 21 / 0.08);
 }
 
 .dark {
-  --surface: #0b1120;
-  --surface-elevated: #111827;
-  --surface-subtle: #1e293b;
-  --ink: #f1f5f9;
-  --ink-muted: #94a3b8;
-  --accent: #2dd4bf;
-  --accent-soft: #134e4a;
-  --border: #1e293b;
-  --border-strong: #334155;
-  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  --card-shadow-hover: 0 6px 18px -6px rgb(0 0 0 / 0.4);
+  --surface: #111110;
+  --surface-elevated: #181816;
+  --surface-subtle: #22211e;
+  --ink: #f2efe9;
+  --ink-muted: #a8a298;
+  --accent: #4fd1b5;
+  --accent-soft: #13332c;
+  --border: #2a2925;
+  --border-strong: #3f3d37;
+  --card-shadow: none;
+  --card-shadow-hover: none;
 }
 
 .high-contrast {
@@ -141,36 +174,28 @@ html:not([data-theme-pref]) [data-theme-icon="system"] {
   }
 }
 
-/* Light-mode ambient studio sheen & tactile card elevation */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Light-mode whisper-subtle warm pine top wash */
 html:not(.dark):not(.high-contrast)[data-season="none"] body,
 html:not(.dark):not(.high-contrast):not([data-season]) body {
-  background-image: radial-gradient(ellipse 80% 42% at 50% -10%, rgb(11 94 87 / 0.07), transparent 72%);
+  background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgb(15 92 77 / 0.045), transparent 72%);
   background-repeat: no-repeat;
-}
-
-:root:not(.dark):not(.high-contrast) :is(article, section, div)[class*="bg-[var(--surface-elevated)]"][class*="rounded-"] {
-  box-shadow: var(--card-shadow);
-}
-
-:root:not(.dark):not(.high-contrast) article[class*="bg-[var(--surface-elevated)]"]:hover {
-  box-shadow: var(--card-shadow-hover);
-  border-color: var(--border-strong);
-}
-
-:root:not(.dark):not(.high-contrast) header.sticky {
-  box-shadow: 0 1px 3px rgb(12 20 33 / 0.06);
 }
 
 /* Shiki dual-theme support */
 :root:not(.dark):not(.high-contrast) .astro-code {
   background-color: var(--surface-elevated) !important;
   border-color: var(--border);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), var(--card-shadow);
+  box-shadow: var(--card-shadow);
 }
 
 :root:not(.dark):not(.high-contrast) .astro-code span[style*="#6A737D" i],
 :root:not(.dark):not(.high-contrast) .astro-code span[style*="#6E7781" i] {
-  color: #475569 !important;
+  color: #57534c !important;
 }
 
 .dark .astro-code,
@@ -179,9 +204,21 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
   background-color: var(--shiki-dark-bg) !important;
 }
 
+.dark .astro-code {
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--border);
+}
+
+.dark .astro-code span[style*="#6A737D" i],
+.dark .astro-code span[style*="#6E7781" i] {
+  color: #9e978d !important;
+}
+
 /* Editorial prose tuning */
 .prose-editorial {
   max-width: 65ch;
+  font-size: 1.03125rem;
+  line-height: 1.75;
   --tw-prose-body: var(--ink);
   --tw-prose-headings: var(--ink);
   --tw-prose-links: var(--accent);
@@ -193,9 +230,26 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
   --tw-prose-quote-borders: var(--accent);
   --tw-prose-captions: var(--ink-muted);
   --tw-prose-code: var(--ink);
-  --tw-prose-pre-bg: var(--surface-subtle);
+  --tw-prose-pre-bg: var(--surface-elevated);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
+}
+
+.prose-editorial :is(h2, h3, h4) {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+.prose-editorial h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  line-height: 1.22;
+}
+
+.prose-editorial h3 {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.28;
 }
 
 .prose-editorial a {
@@ -209,13 +263,14 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
 
 .prose-editorial blockquote {
   background-color: var(--surface-subtle);
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.75rem 1.25rem;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0.875rem 1.25rem;
   font-style: normal;
 }
 
 .prose-editorial img {
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid var(--border);
   cursor: zoom-in;
   transition: transform 150ms ease, box-shadow 150ms ease;
@@ -223,7 +278,7 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
 
 .prose-editorial img:hover {
   transform: scale(1.005);
-  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+  box-shadow: 0 8px 24px -12px rgb(24 23 21 / 0.22);
 }
 
 .prose-editorial figure {
@@ -239,14 +294,15 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
 
 .prose-editorial pre {
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
 }
 
 .prose-editorial :not(pre) > code {
   background-color: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
+  border-radius: 0.25rem;
   padding: 0.1rem 0.35rem;
+  font-size: 0.875em;
   font-weight: 500;
 }
 
@@ -280,49 +336,51 @@ html:not(.dark):not(.high-contrast):not([data-season]) body {
    ========================================================================== */
 
 html[data-season="christmas"]:not(.dark):not(.high-contrast) {
-  --surface: #e1e9e5;
-  --surface-elevated: #f3f7f5;
-  --surface-subtle: #d5e1db;
-  --ink: #0e1b16;
-  --ink-muted: #31473e;
-  --accent: #0a5440;
-  --accent-soft: #cbe8dc;
-  --border: #b8cbc1;
-  --border-strong: #96b2a4;
+  --surface: #f3f5f1;
+  --surface-elevated: #fafbf9;
+  --surface-subtle: #e6ece6;
+  --ink: #121b17;
+  --ink-muted: #44564e;
+  --accent: #0b5642;
+  --accent-soft: #d5eae1;
+  --border: #d3ddd6;
+  --border-strong: #b4c6bb;
 }
 
 html.dark[data-season="christmas"]:not(.high-contrast) {
-  --surface: #071116;
-  --surface-elevated: #0d1a20;
-  --surface-subtle: #152830;
-  --ink: #f1f6f4;
-  --ink-muted: #9eb5b0;
-  --accent: #34d399;
-  --accent-soft: #0c3329;
-  --border: #1c333b;
+  --surface: #0d1311;
+  --surface-elevated: #141c19;
+  --surface-subtle: #1c2824;
+  --ink: #f1f5f2;
+  --ink-muted: #9fb3a9;
+  --accent: #4cd6a8;
+  --accent-soft: #12352a;
+  --border: #24342e;
+  --border-strong: #344a42;
 }
 
 html[data-season="summer"]:not(.dark):not(.high-contrast) {
-  --surface: #e9e5dd;
-  --surface-elevated: #f7f4ee;
-  --surface-subtle: #ded8cc;
-  --ink: #161412;
-  --ink-muted: #423c35;
-  --accent: #095567;
-  --accent-soft: #cce7ee;
-  --border: #c8bfb0;
-  --border-strong: #aea391;
+  --surface: #f8f4ec;
+  --surface-elevated: #fdfbf7;
+  --surface-subtle: #efe7da;
+  --ink: #1a1713;
+  --ink-muted: #574f45;
+  --accent: #0d5b69;
+  --accent-soft: #d9ecef;
+  --border: #e0d7c8;
+  --border-strong: #c7baa5;
 }
 
 html.dark[data-season="summer"]:not(.high-contrast) {
-  --surface: #0b1220;
-  --surface-elevated: #121b2e;
-  --surface-subtle: #1c2840;
-  --ink: #f8fafc;
-  --ink-muted: #a3b3cc;
-  --accent: #38bdf8;
-  --accent-soft: #0f3047;
-  --border: #23324d;
+  --surface: #121316;
+  --surface-elevated: #191b20;
+  --surface-subtle: #23262e;
+  --ink: #f5f3ee;
+  --ink-muted: #a9abb5;
+  --accent: #56c2e6;
+  --accent-soft: #13303d;
+  --border: #2c303a;
+  --border-strong: #404553;
 }
 
 .season-atmosphere {
@@ -339,33 +397,29 @@ html.dark[data-season="summer"]:not(.high-contrast) {
 html[data-season="christmas"]:not(.dark):not(.high-contrast) .season-atmosphere {
   display: block;
   background-image:
-    radial-gradient(ellipse 68% 72% at 16% -12%, rgb(16 185 129 / 0.11), transparent 72%),
-    radial-gradient(ellipse 58% 64% at 84% -8%, rgb(56 189 248 / 0.09), transparent 70%),
-    radial-gradient(ellipse 46% 52% at 52% 0%, rgb(245 158 11 / 0.07), transparent 68%);
+    radial-gradient(ellipse 68% 72% at 16% -12%, rgb(11 86 66 / 0.08), transparent 72%),
+    radial-gradient(ellipse 52% 58% at 84% -8%, rgb(217 155 38 / 0.07), transparent 70%);
 }
 
 html.dark[data-season="christmas"]:not(.high-contrast) .season-atmosphere {
   display: block;
   background-image:
-    radial-gradient(ellipse 72% 76% at 18% -10%, rgb(52 211 153 / 0.16), transparent 72%),
-    radial-gradient(ellipse 60% 66% at 82% -12%, rgb(56 189 248 / 0.13), transparent 70%),
-    radial-gradient(ellipse 48% 54% at 50% -4%, rgb(253 230 138 / 0.09), transparent 68%);
+    radial-gradient(ellipse 72% 76% at 18% -10%, rgb(76 214 168 / 0.12), transparent 72%),
+    radial-gradient(ellipse 56% 62% at 84% -12%, rgb(253 230 138 / 0.08), transparent 70%);
 }
 
 html[data-season="summer"]:not(.dark):not(.high-contrast) .season-atmosphere {
   display: block;
   background-image:
-    radial-gradient(ellipse 62% 74% at 86% -12%, rgb(251 191 36 / 0.16), transparent 70%),
-    radial-gradient(ellipse 48% 58% at 62% -14%, rgb(251 146 60 / 0.09), transparent 68%),
-    radial-gradient(ellipse 58% 64% at 14% -10%, rgb(14 165 233 / 0.09), transparent 70%);
+    radial-gradient(ellipse 62% 74% at 86% -12%, rgb(217 155 38 / 0.12), transparent 70%),
+    radial-gradient(ellipse 58% 64% at 14% -10%, rgb(13 91 105 / 0.07), transparent 70%);
 }
 
 html.dark[data-season="summer"]:not(.high-contrast) .season-atmosphere {
   display: block;
   background-image:
-    radial-gradient(ellipse 64% 76% at 86% -10%, rgb(251 191 36 / 0.15), transparent 70%),
-    radial-gradient(ellipse 50% 58% at 64% -14%, rgb(251 146 60 / 0.09), transparent 68%),
-    radial-gradient(ellipse 60% 66% at 14% -12%, rgb(56 189 248 / 0.14), transparent 72%);
+    radial-gradient(ellipse 64% 76% at 86% -10%, rgb(251 191 36 / 0.11), transparent 70%),
+    radial-gradient(ellipse 60% 66% at 14% -12%, rgb(86 194 230 / 0.11), transparent 72%);
 }
 
 body[data-season-density="subtle"] .season-atmosphere {
@@ -468,38 +522,25 @@ body[data-season-density="subtle"] .season-header-summer {
   animation: season-wave-drift 26s linear infinite reverse;
 }
 
-/* Home hero subtle top accent & ambient sheen */
+/* Open editorial hero subtle seasonal hairline rule */
 html[data-season="christmas"]:not(.high-contrast) .season-hero::before,
 html[data-season="summer"]:not(.high-contrast) .season-hero::before {
   content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  display: block;
+  width: 100%;
   height: 2px;
+  margin-bottom: 1.5rem;
   pointer-events: none;
 }
 
 html[data-season="christmas"]:not(.high-contrast) .season-hero::before {
-  background: linear-gradient(90deg, #0f5c47 0%, #34d399 35%, #f59e0b 55%, #38bdf8 85%, #0f5c47 100%);
+  background: linear-gradient(90deg, #0b5642 0%, #4cd6a8 38%, #d99b26 68%, transparent 100%);
   opacity: 0.78;
 }
 
 html[data-season="summer"]:not(.high-contrast) .season-hero::before {
-  background: linear-gradient(90deg, #f59e0b 0%, #fb923c 38%, #06b6d4 72%, #38bdf8 100%);
-  opacity: 0.82;
-}
-
-html[data-season="christmas"]:not(.high-contrast) .season-hero {
-  background-image:
-    radial-gradient(circle at 96% 8%, rgb(253 230 138 / 0.14), transparent 38%),
-    radial-gradient(circle at 6% 96%, rgb(52 211 153 / 0.08), transparent 36%);
-}
-
-html[data-season="summer"]:not(.high-contrast) .season-hero {
-  background-image:
-    radial-gradient(circle at 96% 6%, rgb(251 191 36 / 0.16), transparent 40%),
-    radial-gradient(circle at 4% 96%, rgb(56 189 248 / 0.09), transparent 36%);
+  background: linear-gradient(90deg, #d99b26 0%, #ea580c 32%, #0d5b69 68%, transparent 100%);
+  opacity: 0.78;
 }
 
 /* Footer horizon hairline */
@@ -515,15 +556,15 @@ html[data-season="summer"]:not(.high-contrast) .season-hero {
 
 html[data-season="christmas"]:not(.high-contrast) .season-footer-accent {
   display: block;
-  background: linear-gradient(90deg, transparent 0%, rgb(52 211 153 / 0.55) 28%, rgb(245 158 11 / 0.55) 50%, rgb(56 189 248 / 0.5) 72%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(76 214 168 / 0.5) 30%, rgb(217 155 38 / 0.5) 55%, transparent 100%);
 }
 
 html[data-season="summer"]:not(.high-contrast) .season-footer-accent {
   display: block;
-  background: linear-gradient(90deg, transparent 0%, rgb(251 191 36 / 0.65) 32%, rgb(56 189 248 / 0.55) 68%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(217 155 38 / 0.55) 32%, rgb(86 194 230 / 0.5) 68%, transparent 100%);
 }
 
-/* Seasonal greeting pill badges on Home */
+/* Seasonal greeting badges on Home */
 .season-badge-xmas,
 .season-badge-summer {
   display: none;
@@ -600,10 +641,6 @@ html[data-season="summer"]:not(.high-contrast) .brand-season-summer {
   .season-badge-xmas,
   .season-badge-summer {
     display: none !important;
-  }
-
-  .season-hero {
-    background-image: none !important;
   }
 
   .season-hero::before {

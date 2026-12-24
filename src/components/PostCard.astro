@@ -10,9 +10,10 @@ interface Props {
   post: PostEntry;
   headingLevel?: 'h2' | 'h3';
   locale?: Locale;
+  featured?: boolean;
 }
 
-const { post, headingLevel = 'h2', locale = 'es' } = Astro.props;
+const { post, headingLevel = 'h2', locale = 'es', featured = false } = Astro.props;
 const t = getTranslations(locale);
 const HeadingTag = headingLevel;
 const { title, description, date, slug, language, tags, series, seriesOrder } = post.data;
@@ -21,16 +22,26 @@ const languageLabel = t.posts.languages[language];
 const postLangAttr = language !== locale ? language : undefined;
 ---
 
-<article class="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-sm">
-  <div class="flex items-start justify-between gap-3 text-xs font-medium text-[var(--ink-muted)]">
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<article
+  class:list={[
+    'group relative',
+    featured
+      ? 'rounded-r-lg border-y border-r border-l-2 border-[var(--border)] border-l-[var(--accent)] bg-[var(--surface-elevated)] px-5 py-6 sm:px-7 sm:py-7'
+      : 'py-6',
+  ]}
+>
+  <div class="flex items-start justify-between gap-3 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
       <time datetime={date.toISOString()}>{formatDate(date, locale)}</time>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
       <span>{readingTime}</span>
       {series && seriesOrder && (
-        <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-          {series} · {t.posts.part(seriesOrder)}
-        </span>
+        <>
+          <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+          <span class="font-medium text-[var(--accent)]">
+            {series} · {t.posts.part(seriesOrder)}
+          </span>
+        </>
       )}
     </div>
     <span title={`${t.posts.languagePrefix}: ${languageLabel}`} class="inline-flex shrink-0 items-center pt-0.5">
@@ -38,23 +49,37 @@ const postLangAttr = language !== locale ? language : undefined;
       <LanguageFlag language={language} />
     </span>
   </div>
+
   <HeadingTag
     lang={postLangAttr}
-    class="mt-2 text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]"
+    class:list={[
+      'font-display font-medium tracking-[-0.018em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]',
+      featured
+        ? 'mt-3 text-[clamp(1.55rem,3vw,2.1rem)] leading-[1.16]'
+        : 'mt-2.5 text-[clamp(1.3rem,2.4vw,1.65rem)] leading-[1.24]',
+    ]}
   >
     <a href={localizePath(`/posts/${slug}/`, locale)} class="rounded-sm">
       {title}
     </a>
   </HeadingTag>
-  <p lang={postLangAttr} class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+
+  <p
+    lang={postLangAttr}
+    class:list={[
+      'max-w-[65ch] leading-relaxed text-[var(--ink-muted)]',
+      featured ? 'mt-3 text-[0.9375rem] sm:text-base' : 'mt-2 text-sm sm:text-[0.9375rem]',
+    ]}
+  >
     {description}
   </p>
+
   {tags.length > 0 && (
-    <div class="mt-4 flex flex-wrap gap-2">
+    <div class="mt-3.5 flex flex-wrap gap-x-3 gap-y-1">
       {tags.map((tag) => (
         <a
           href={localizePath(`/tags/${tag}/`, locale)}
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          class="font-mono text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)] hover:underline underline-offset-4"
         >
           #{tag}
         </a>

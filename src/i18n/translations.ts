@@ -67,7 +67,7 @@ export interface Translations {
     };
     greeting: string;
     cards: Array<{
-      emoji: string;
+      icon: 'code' | 'layers' | 'sparkles' | 'book';
       html: string;
     }>;
     exploreAiClub: string;
@@ -303,22 +303,22 @@ export const translations: Record<Locale, Translations> = {
         christmas: '✦ Felices fiestas',
         summer: '☀ Modo verano',
       },
-      greeting: '¡Hola! 👋🏻 Soy Marcos',
+      greeting: '¡Hola! Soy Marcos',
       cards: [
         {
-          emoji: '☕',
+          icon: 'code',
           html: 'He desarrollado mi carrera con <strong class="text-[var(--ink)]">Java / Spring</strong> y actualmente trabajo con <strong class="text-[var(--ink)]">Kotlin</strong> junto a tecnologías como Postgres, Kafka o Redis.',
         },
         {
-          emoji: '🦄',
+          icon: 'layers',
           html: 'Me encantan la <strong class="text-[var(--ink)]">arquitectura y la automatización</strong>: no dudes en charlar conmigo sobre arquitecturas limpias, SOLID, DDD, CI/CD, GitHub Actions o AWS.',
         },
         {
-          emoji: '🤖',
+          icon: 'sparkles',
           html: 'Exploro la <strong class="text-[var(--ink)]">IA y la ingeniería agéntica</strong> en mi día a día usando <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM y agent harnesses</strong>.',
         },
         {
-          emoji: '🤯',
+          icon: 'book',
           html: 'Más allá del código, soy un apasionado de la tecnología, un <strong class="text-[var(--ink)]">ávido lector</strong> de casi cualquier tema y un profesional del sarcasmo.',
         },
       ],
@@ -349,7 +349,7 @@ export const translations: Record<Locale, Translations> = {
       seriesAria: (name) => `Serie ${name}`,
       partOf: (current, total) => `Parte ${current} de ${total}`,
       readingNow: 'Leyendo',
-      tocMobileTitle: '📑 Tabla de contenidos',
+      tocMobileTitle: 'Tabla de contenidos',
       tocDesktopTitle: 'En este artículo',
       explore: 'Explorar:',
       postNavLabel: 'Navegación entre entradas',
@@ -608,22 +608,22 @@ export const translations: Record<Locale, Translations> = {
         christmas: '✦ Happy Holidays',
         summer: '☀ Summer Mode',
       },
-      greeting: "Hi! 👋🏻 I'm Marcos",
+      greeting: "Hi, I'm Marcos",
       cards: [
         {
-          emoji: '☕',
+          icon: 'code',
           html: 'I built my career on <strong class="text-[var(--ink)]">Java and Spring</strong> and now work mostly with <strong class="text-[var(--ink)]">Kotlin</strong> alongside Postgres, Kafka, and Redis.',
         },
         {
-          emoji: '🦄',
+          icon: 'layers',
           html: 'I enjoy <strong class="text-[var(--ink)]">architecture and automation</strong>—always happy to talk Clean Architecture, SOLID, DDD, CI/CD, GitHub Actions, or AWS.',
         },
         {
-          emoji: '🤖',
+          icon: 'sparkles',
           html: 'I explore <strong class="text-[var(--ink)]">AI and agentic engineering</strong> day to day, working with <strong class="text-[var(--ink)]">Claude Code, Antigravity, LiteLLM, and agent harnesses</strong>.',
         },
         {
-          emoji: '🤯',
+          icon: 'book',
           html: 'Outside of code, I am a tech enthusiast, an <strong class="text-[var(--ink)]">avid reader</strong> across all kinds of subjects, and fluent in sarcasm.',
         },
       ],
@@ -654,7 +654,7 @@ export const translations: Record<Locale, Translations> = {
       seriesAria: (name) => `Series ${name}`,
       partOf: (current, total) => `Part ${current} of ${total}`,
       readingNow: 'Reading',
-      tocMobileTitle: '📑 Table of contents',
+      tocMobileTitle: 'Table of contents',
       tocDesktopTitle: 'In this article',
       explore: 'Explore:',
       postNavLabel: 'Post navigation',
