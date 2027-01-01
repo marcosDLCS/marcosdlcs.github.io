@@ -12,8 +12,9 @@ interface Props {
 
 const { locale = 'es' } = Astro.props;
 const t = getTranslations(locale);
+const HOME_POSTS_LIMIT = 5;
 const posts = await getPublishedPosts();
-const [featuredPost, ...otherPosts] = posts;
+const [featuredPost, ...otherPosts] = posts.slice(0, HOME_POSTS_LIMIT);
 
 const bioIconPaths: Record<'code' | 'layers' | 'sparkles' | 'book', string> = {
   code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
