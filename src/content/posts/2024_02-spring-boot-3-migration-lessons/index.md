@@ -10,7 +10,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 29 de febrero de 2024 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 29 de febrero de 2024 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 Tras varios meses (casi años) actualizando decenas de servicios y artefactos de **Spring Boot 2.x a 3.x** puedo afirmar que:
 

@@ -10,7 +10,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 31 de diciembre de 2026 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 31 de diciembre de 2026 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 Mis deseos en el panorama laboral e IT para 2027:
 

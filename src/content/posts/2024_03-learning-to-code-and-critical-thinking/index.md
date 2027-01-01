@@ -10,7 +10,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 24 de marzo de 2024 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 24 de marzo de 2024 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 No quería dejar pasar la oportunidad de hacer una mención a las declaraciones de Huang, CEO de NVIDIA, sobre la necesidad o no de seguir aprendiendo programación.
 

@@ -10,7 +10,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 27 de abril de 2025 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 27 de abril de 2025 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 Hoy, leyendo un artículo de un conocido creador de software, me he quedado pensando al ver esta frase:
 

@@ -10,7 +10,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 30 de abril de 2023 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 30 de abril de 2023 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 Para finalizar mi serie de posts sobre eventos IT, quería hablar de un tema importante:
 

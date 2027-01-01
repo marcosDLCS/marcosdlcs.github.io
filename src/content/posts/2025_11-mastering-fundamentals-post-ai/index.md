@@ -11,7 +11,7 @@ language: "es"
 draft: false
 ---
 
-> 📝 **Nota:** Este artículo se publicó originalmente el 10 de noviembre de 2025 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/). Lo traigo también aquí para conservarlo en mi blog personal.
+> 📝 **Nota:** Este artículo se publicó originalmente el 10 de noviembre de 2025 en mi perfil de [**LinkedIn**](https://www.linkedin.com/in/marcosdlcs/).
 
 Yo lo tengo claro:
 
