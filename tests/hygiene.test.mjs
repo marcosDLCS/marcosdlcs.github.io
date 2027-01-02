@@ -267,4 +267,44 @@ describe('Static HTML, Link, hreflang & Metadata Hygiene', () => {
       assert.ok(person, `${relFile}: missing Person node`);
     }
   });
+
+  it('blog index pages render default pagination (10 per page) and size selector', () => {
+    for (const relFile of ['posts/index.html', 'en/posts/index.html']) {
+      const fullPath = path.join(DIST_DIR, relFile);
+      const html = htmlByFile.get(fullPath);
+      assert.ok(html, `${relFile}: missing in dist/`);
+
+      const buttons = extractTags(html, 'button');
+      const sizeButtons = buttons.filter((b) => 'data-page-size' in b);
+      assert.deepEqual(
+        sizeButtons.map((b) => [b['data-page-size'], b['aria-pressed']]),
+        [
+          ['10', 'true'],
+          ['25', 'false'],
+          ['all', 'false'],
+        ],
+        `${relFile}: expected 10 (default), 25, and all page-size buttons`,
+      );
+
+      const navs = extractTags(html, 'nav');
+      assert.ok(
+        navs.some((n) => 'data-blog-pagination' in n),
+        `${relFile}: missing data-blog-pagination nav`,
+      );
+
+      const divs = extractTags(html, 'div');
+      const postItems = divs.filter((d) => 'data-post-item' in d);
+      assert.ok(postItems.length > 0, `${relFile}: expected at least one data-post-item`);
+
+      const visibleCount = postItems.filter(
+        (d) => !new Set((d.class || '').split(/\s+/).filter(Boolean)).has('hidden'),
+      ).length;
+      const expectedVisible = Math.min(10, postItems.length);
+      assert.equal(
+        visibleCount,
+        expectedVisible,
+        `${relFile}: expected ${expectedVisible} visible post items by default, found ${visibleCount}`,
+      );
+    }
+  });
 });

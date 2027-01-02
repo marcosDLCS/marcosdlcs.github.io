@@ -4,6 +4,13 @@ import PostCard from '../components/PostCard.astro';
 import type { Locale } from '../i18n/config';
 import { getTranslations } from '../i18n/translations';
 import { localizePath } from '../i18n/utils';
+import {
+  DEFAULT_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
+  computePagination,
+  formatRange,
+  getPaginationItems,
+} from '../utils/pagination';
 import { getPublishedPosts } from '../utils/posts';
 
 interface Props {
@@ -13,10 +20,15 @@ interface Props {
 const { locale = 'es' } = Astro.props;
 const t = getTranslations(locale);
 const posts = await getPublishedPosts();
+const initial = computePagination(posts.length, DEFAULT_PAGE_SIZE, 1);
+const initialPages = getPaginationItems(initial.currentPage, initial.totalPages);
 const breadcrumbs = [
   { name: t.nav.links.home, path: localizePath('/', locale) },
   { name: t.nav.links.blog, path: localizePath('/posts/', locale) },
 ];
+const initialSummary = t.posts.pagination.pageOfTemplate
+  .replace('{current}', String(initial.currentPage))
+  .replace('{total}', String(initial.totalPages));
 ---
 
 <BaseLayout
@@ -26,15 +38,154 @@ const breadcrumbs = [
   structuredDataType="collection"
   breadcrumbs={breadcrumbs}
 >
-  <header class="mb-4 border-b border-[var(--border)] pb-6">
-    <h1 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.022em] text-[var(--ink)]">
-      {t.posts.blogHeading}
-    </h1>
-    <p class="mt-2.5 font-mono text-xs tabular-nums text-[var(--ink-muted)] sm:text-sm">
-      {t.posts.publishedCount(posts.length)} · <a href={localizePath('/tags/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.tags}</a> · <a href={localizePath('/categories/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.categories}</a>
-    </p>
-  </header>
-  <div class="divide-y divide-[var(--border)] border-b border-[var(--border)]">
-    {posts.map((post) => <PostCard post={post} locale={locale} />)}
+  <div
+    data-blog-pagination-root
+    data-label-page-of={t.posts.pagination.pageOfTemplate}
+    data-label-go-to-page={t.posts.pagination.goToPageTemplate}
+  >
+    <header class="border-b border-[var(--border)] pb-6">
+      <h1 class="font-display text-[clamp(2rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.022em] text-[var(--ink)]">
+        {t.posts.blogHeading}
+      </h1>
+      <p class="mt-2.5 font-mono text-xs tabular-nums text-[var(--ink-muted)] sm:text-sm">
+        {t.posts.publishedCount(posts.length)} · <a href={localizePath('/tags/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.tags}</a> · <a href={localizePath('/categories/', locale)} class="text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-4 hover:decoration-[var(--accent)]">{t.posts.categories}</a>
+      </p>
+    </header>
+
+    <div
+      data-blog-controls
+      data-pagefind-ignore
+      class="flex scroll-mt-20 flex-col gap-3 border-b border-[var(--border)] py-4 sm:flex-row sm:items-center sm:justify-between print:hidden"
+    >
+      <p
+        id="blog-result-count"
+        aria-live="polite"
+        class="font-mono text-xs tabular-nums text-[var(--ink-muted)]"
+      >
+        {t.posts.pagination.showingPrefix}<strong data-pagination-range class="font-semibold text-[var(--ink)]">{formatRange(initial.rangeStart, initial.rangeEnd)}</strong>{t.posts.pagination.showingMiddle}{posts.length}{t.posts.pagination.showingSuffix(posts.length)}
+      </p>
+
+      <div class="flex items-center justify-between gap-3 sm:justify-end">
+        <span
+          id="posts-per-page-label"
+          class="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ink-muted)]"
+        >
+          {t.posts.pagination.perPageLabel}
+        </span>
+        <div
+          class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-1"
+          role="group"
+          aria-labelledby="posts-per-page-label"
+        >
+          {PAGE_SIZE_OPTIONS.map((option) => {
+            const isDefault = option === DEFAULT_PAGE_SIZE;
+            const label = option === 'all' ? t.posts.pagination.allOption : String(option);
+            return (
+              <button
+                type="button"
+                data-page-size={String(option)}
+                aria-pressed={isDefault ? 'true' : 'false'}
+                class:list={[
+                  'min-h-[40px] min-w-[44px] sm:min-h-[32px] sm:min-w-[38px] cursor-pointer rounded px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors',
+                  isDefault
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
+                ]}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <div id="blog-posts-list">
+      {posts.map((post, index) => (
+        <div
+          data-post-item
+          class:list={['border-b border-[var(--border)]', index >= initial.endIndex && 'hidden']}
+        >
+          <PostCard post={post} locale={locale} />
+        </div>
+      ))}
+    </div>
+
+    <nav
+      data-blog-pagination
+      data-pagefind-ignore
+      aria-label={t.posts.pagination.navLabel}
+      class:list={[
+        'mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row print:hidden',
+        initial.totalPages <= 1 && 'hidden',
+      ]}
+    >
+      <p data-pagination-summary class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+        {initialSummary}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <button
+          type="button"
+          data-page-prev
+          disabled={initial.currentPage <= 1}
+          class="inline-flex min-h-[44px] sm:min-h-[36px] cursor-pointer items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          {t.posts.pagination.previous}
+        </button>
+
+        <div data-page-numbers class="flex items-center gap-1">
+          {initialPages.map((token) =>
+            token === 'ellipsis' ? (
+              <span aria-hidden="true" class="px-1.5 font-mono text-xs text-[var(--ink-muted)]">
+                …
+              </span>
+            ) : (
+              <button
+                type="button"
+                data-page-number={String(token)}
+                aria-label={t.posts.pagination.goToPageTemplate.replace('{page}', String(token))}
+                aria-current={token === initial.currentPage ? 'page' : undefined}
+                class:list={[
+                  'min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] cursor-pointer rounded-md px-2.5 font-mono text-xs tabular-nums transition-colors',
+                  token === initial.currentPage
+                    ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]/30'
+                    : 'border border-[var(--border)] bg-[var(--surface-elevated)] font-medium text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]',
+                ]}
+              >
+                {token}
+              </button>
+            ),
+          )}
+        </div>
+
+        <button
+          type="button"
+          data-page-next
+          disabled={initial.currentPage >= initial.totalPages}
+          class="inline-flex min-h-[44px] sm:min-h-[36px] cursor-pointer items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          {t.posts.pagination.next}
+        </button>
+      </div>
+    </nav>
+
+    <noscript>
+      <style>
+        [data-post-item].hidden {
+          display: block !important;
+        }
+        [data-blog-controls],
+        [data-blog-pagination] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </div>
+
+  <script>
+    import { initBlogPagination } from '../scripts/blogPagination';
+
+    initBlogPagination();
+  </script>
 </BaseLayout>

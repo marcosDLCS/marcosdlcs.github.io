@@ -105,6 +105,18 @@ export interface Translations {
     lightboxDialogLabel: string;
     lightboxCloseAria: string;
     lightboxClose: string;
+    pagination: {
+      perPageLabel: string;
+      allOption: string;
+      showingPrefix: string;
+      showingMiddle: string;
+      showingSuffix: (total: number) => string;
+      navLabel: string;
+      pageOfTemplate: string;
+      previous: string;
+      next: string;
+      goToPageTemplate: string;
+    };
   };
   taxonomies: {
     tagsTitle: string;
@@ -361,6 +373,18 @@ export const translations: Record<Locale, Translations> = {
       lightboxDialogLabel: 'Vista ampliada de imagen',
       lightboxCloseAria: 'Cerrar imagen ampliada',
       lightboxClose: 'Cerrar',
+      pagination: {
+        perPageLabel: 'Por página',
+        allOption: 'Todas',
+        showingPrefix: 'Mostrando ',
+        showingMiddle: ' de ',
+        showingSuffix: (total) => (total === 1 ? ' entrada' : ' entradas'),
+        navLabel: 'Paginación de entradas',
+        pageOfTemplate: 'Página {current} de {total}',
+        previous: '← Anterior',
+        next: 'Siguiente →',
+        goToPageTemplate: 'Ir a la página {page}',
+      },
     },
     taxonomies: {
       tagsTitle: 'Etiquetas',
@@ -666,6 +690,18 @@ export const translations: Record<Locale, Translations> = {
       lightboxDialogLabel: 'Expanded image view',
       lightboxCloseAria: 'Close expanded image',
       lightboxClose: 'Close',
+      pagination: {
+        perPageLabel: 'Per page',
+        allOption: 'All',
+        showingPrefix: 'Showing ',
+        showingMiddle: ' of ',
+        showingSuffix: (total) => (total === 1 ? ' post' : ' posts'),
+        navLabel: 'Posts pagination',
+        pageOfTemplate: 'Page {current} of {total}',
+        previous: '← Previous',
+        next: 'Next →',
+        goToPageTemplate: 'Go to page {page}',
+      },
     },
     taxonomies: {
       tagsTitle: 'Tags',

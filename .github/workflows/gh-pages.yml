@@ -37,8 +37,8 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: npx astro check && npm run build
 
-      - name: Run seasonal and static hygiene tests
-        run: npm run test:season && npm run test:hygiene
+      - name: Run unit and static hygiene tests
+        run: npm run test:season && npm run test:pagination && npm run test:hygiene
 
       - name: Audit accessibility and performance (Lighthouse 100/100)
         run: npm run test:audit
